@@ -25,8 +25,9 @@ async function main() {
     });
     await page.goto(site, { waitUntil: 'networkidle' });
     await page.waitForSelector('.catalog-card');
-    assert.equal(await page.locator('#catalog-size').textContent(), '90');
-    assert.match(await page.locator('#catalog-summary').textContent(), /Showing 9 of 90 sites/);
+    const { catalog } = await import('../catalog.mjs');
+    assert.equal(await page.locator('#catalog-size').textContent(), String(catalog.length));
+    assert.equal(await page.locator('#catalog-summary').textContent(), `Showing 9 of ${catalog.length} sites`);
     assert.equal(await page.locator('.catalog-card').count(), 9);
     assert.deepEqual(external, [], 'default page should load only from origin');
     await page.locator('#catalog-more').click();
@@ -60,7 +61,7 @@ async function main() {
     assert.equal(await search.inputValue(), '');
     assert.equal(await page.locator('.catalog-card').count(), 9);
     assert.deepEqual(external, []);
-    console.log('PASS: default first-party load, 90-site catalog, 9-to-18 pagination with focus, topic filtering, typo match, no URL query, zero-result reset');
+    console.log('PASS: first-party catalog, pagination and focus, topic filters, typo match, local search, and zero-result reset');
 
     const firstCard = page.locator('.catalog-card').first();
     const firstId = await firstCard.getAttribute('data-site-id');
@@ -91,6 +92,40 @@ async function main() {
     await page.locator('#catalog-saved').click();
     console.log('PASS: local save and remove, empty list focus, export and merged import');
 
+    await filter.fill('The Marginalian');
+    const marginalian = page.locator('[data-site-id="marginalian"]');
+    await marginalian.locator('[data-save-site]').click();
+    await page.waitForFunction(() => document.querySelector('#catalog-saved-count').textContent === '2');
+    await page.locator('#catalog-saved').click();
+    const titles = () => page.locator('.catalog-card h3').allTextContents();
+    const sort = page.getByLabel('Sort saved sites', { exact: true });
+    assert.deepEqual(await titles(), ['The Marginalian', 'Cosmos']);
+    await sort.selectOption('name');
+    assert.deepEqual(await titles(), ['Cosmos', 'The Marginalian']);
+    await sort.selectOption('topic');
+    assert.deepEqual(await titles(), ['The Marginalian', 'Cosmos']);
+    await filter.fill('cosmos');
+    assert.deepEqual(await titles(), ['Cosmos']);
+    await page.locator('#catalog-saved').click();
+    assert.equal(await sort.isVisible(), false);
+
+    const openCosmos = page.getByRole('button', { name: 'Open site Cosmos', exact: true });
+    await openCosmos.click();
+    assert.equal(await page.locator('#address-title').textContent(), 'Cosmos');
+    assert.ok((await page.locator('#address-description').textContent()).length > 15);
+    const related = page.locator('#related-sites-list button');
+    assert.ok(await related.count() > 0 && await related.count() <= 3);
+    const suggestion = await related.first().locator('.related-site-name').textContent();
+    await related.first().click();
+    assert.equal(await page.locator('#address-title').textContent(), suggestion);
+    await page.locator('#address-back').click();
+    assert.equal(await page.locator('#address-title').textContent(), 'Cosmos');
+    assert.equal(await page.locator('#address-back').isVisible(), false);
+    await page.keyboard.press('Escape');
+    assert.equal(await openCosmos.evaluate(button => document.activeElement === button), true);
+    assert.deepEqual(external, [], 'related sites do not connect until a visitor follows a link');
+    console.log('PASS: saved-site ordering and filtering, local suggestions, preview history, and keyboard focus');
+
     const address = 'https://example.org/a?utm_source=x&id=2&fbclid=abc#here';
     const expected = 'https://example.org/a?id=2#here';
     await search.fill(address);
@@ -101,6 +136,7 @@ async function main() {
     assert.equal(await page.locator('#visit-address').getAttribute('href'), expected);
     assert.equal(await page.locator('#visit-address').getAttribute('referrerpolicy'), 'no-referrer');
     assert.equal(await page.locator('#address-cleaned').isVisible(), true);
+    assert.equal(await page.locator('#related-sites').isVisible(), false, 'arbitrary URLs receive no suggestions');
     await page.locator('#copy-address').click();
     await page.waitForFunction(() => document.querySelector('#address-status').textContent === 'Link copied.');
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
@@ -114,10 +150,21 @@ async function main() {
     assert.equal(await reader.locator('.reader-card:visible').count(), 4);
     const readButton = reader.locator('.reader-open').first();
     const title = await readButton.textContent();
+    const readFilter = reader.getByRole('searchbox', { name: 'Find a read', exact: true });
+    await readFilter.fill(title);
+    assert.equal(await reader.locator('.reader-card:visible').count(), 1);
+    await reader.getByRole('button', { name: 'Clear filters', exact: true }).click();
+    assert.equal(await reader.locator('.reader-card:visible').count(), 4);
     await readButton.click();
     await focus('#reader-dialog-title');
     assert.equal(await page.locator('#reader-dialog-title').textContent(), title);
-    assert.ok(await page.locator('.reader-content p').count() >= 2);
+    const articleText = page.locator('.reader-content p');
+    assert.ok(await articleText.count() >= 2);
+    const fontSize = () => articleText.first().evaluate(node => parseFloat(getComputedStyle(node).fontSize));
+    const standardSize = await fontSize();
+    await page.getByLabel('Text size').selectOption('large');
+    assert.ok(await fontSize() > standardSize);
+    assert.equal(await page.locator('#reader-dialog').getAttribute('data-text-size'), 'large');
     assert.equal(await page.locator('.reader-source-link').getAttribute('referrerpolicy'), 'no-referrer');
     await page.keyboard.press('Escape');
     await focus('#reader .reader-card:first-child .reader-open');

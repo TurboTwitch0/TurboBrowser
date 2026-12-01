@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#f6f3eb" />
-    <meta name="description" content="Search 90 handpicked websites, explore daily reads, and save useful links. TurboBrowser searches its own catalog right in your browser." />
+    <meta name="description" content="Search handpicked websites, explore daily reads, and save useful links. TurboBrowser searches its own catalog right in your browser." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="TurboBrowser — Make room for curiosity" />
     <meta property="og:description" content="Find independent websites and good reads. Search locally and save your favorite links." />
@@ -44,7 +44,7 @@
             <button class="submit-button" type="submit" aria-label="Search catalog or open address"><span class="submit-copy">Search</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
           </form>
           <div class="search-tools">
-            <span class="catalog-mode">Local search · <span id="catalog-size">90</span> sites</span>
+            <span class="catalog-mode">Local search · <span id="catalog-size">120</span> sites</span>
             <button class="surprise-button" id="lucky-button" type="button"><span aria-hidden="true">✦</span> Surprise me</button>
           </div>
           <p id="search-status" class="search-note" role="status" hidden></p>
@@ -73,6 +73,7 @@
           <input id="catalog-filter" type="search" placeholder="Name, domain, or keyword" maxlength="200" autocomplete="off" />
           <button id="clear-catalog-filter" class="action-button" type="button" hidden>Clear filter</button>
         </div>
+        <div class="catalog-sort" id="catalog-sort" hidden><label for="saved-sort">Sort saved sites</label><select id="saved-sort"><option value="recent">Recently saved</option><option value="name">Name</option><option value="topic">Topic</option></select></div>
         <p id="catalog-summary" role="status" aria-live="polite"></p>
         <div id="catalog-grid" class="catalog-grid"></div>
         <div id="catalog-empty" class="catalog-empty" hidden><p id="catalog-empty-message">No sites match. Try a simpler search or pick another topic.</p><button class="action-button" id="reset-catalog" type="button">Show all sites</button></div>
@@ -125,12 +126,18 @@
     <dialog id="reader-dialog" class="reader-dialog" aria-labelledby="reader-dialog-title"></dialog>
     <dialog id="address-dialog" class="address-dialog" aria-labelledby="address-title">
       <div class="dialog-heading"><h2 id="address-title" tabindex="-1">Open website</h2><button id="close-address" class="icon-button" type="button" aria-label="Close website dialog">×</button></div>
+      <button id="address-back" class="action-button" type="button" hidden>← Previous site</button>
+      <p id="address-description" hidden></p>
       <p>Opens in a new tab. The destination can see your connection.</p>
       <label for="address-preview">Website address</label>
       <input id="address-preview" type="text" readonly />
       <p id="address-cleaned" hidden>Common tracking parameters were removed.</p>
       <div class="dialog-actions"><a id="visit-address" class="action-button primary" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Visit website ↗</a><button id="save-address" class="action-button" type="button">Add shortcut</button><button id="copy-address" class="action-button" type="button">Copy link</button></div>
       <p id="address-status" class="backup-status" role="status"></p>
+      <section id="related-sites" class="related-sites" aria-labelledby="related-sites-title" hidden>
+        <h3 id="related-sites-title">Related sites</h3>
+        <div id="related-sites-list" class="related-sites-list"></div>
+      </section>
     </dialog>
     <dialog id="shortcut-dialog" aria-labelledby="shortcut-dialog-title">
       <form id="shortcut-form"><div class="dialog-heading"><h2 id="shortcut-dialog-title">One less click.</h2><button id="close-dialog" class="icon-button" type="button" aria-label="Close shortcut dialog">×</button></div><p id="shortcut-dialog-description">Add a favorite place to your everyday launchpad.</p><label for="shortcut-name">Name</label><input id="shortcut-name" name="name" maxlength="32" placeholder="e.g. My favorite site" required autofocus /><label for="shortcut-url">Website address</label><input id="shortcut-url" name="url" inputmode="url" placeholder="example.com" maxlength="2048" required aria-describedby="shortcut-error" /><p id="shortcut-error" class="field-error" role="alert"></p><div class="dialog-actions"><button class="action-button" id="cancel-shortcut" type="button">Cancel</button><button class="action-button primary" type="submit"><span id="shortcut-submit-label">Add shortcut</span> <span aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button></div></form>

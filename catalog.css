@@ -41,13 +41,28 @@
   line-height: 1.7;
 }
 
-.catalog-tools,
 .catalog-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   flex-shrink: 0;
   justify-content: flex-end;
+  gap: 10px;
+  min-width: 0;
 }
 
-.catalog-section .action-button,
+.catalog-section .action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  border-color: #c5ccb9;
+  color: #43583c;
+  background: #fffdf5;
+  line-height: 1.5;
+}
+
 .catalog-section .action-button.primary {
   color: #fff;
   border-color: var(--ink, #1b2940);
@@ -56,6 +71,7 @@
 
 .catalog-section .action-button:hover {
   border-color: #788b6b;
+  color: #43583c;
   background: #eaf0e0;
 }
 
@@ -553,4 +569,183 @@
   color: var(--ink);
   font: inherit;
   font-size: 16px;
+}
+
+
+/* Website details keep the next useful discovery within reach. */
+#address-description {
+  margin: 12px 0 20px;
+  color: #52624b;
+  font-size: 14px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.address-dialog .dialog-heading h2 {
+  min-width: 0;
+}
+
+.address-dialog .dialog-heading .icon-button {
+  flex-shrink: 0;
+}
+
+.related-sites {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #d9decd;
+}
+
+.related-sites h3 {
+  margin: 0 0 12px;
+  color: var(--ink, #1b2940);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -.15px;
+}
+
+.related-sites-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  min-width: 0;
+}
+
+.related-sites-list button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  padding: 11px 13px;
+  border: 1px solid #cbd5bf;
+  border-radius: 10px;
+  color: var(--ink, #1b2940);
+  background: #eef2e6;
+  font: inherit;
+  text-align: left;
+}
+
+.related-sites-list button:hover {
+  border-color: #a3b994;
+  background: #e1edd6;
+}
+
+.related-site-name,
+.related-site-domain {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.related-site-name {
+  color: var(--ink, #1b2940);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 650;
+}
+
+.related-site-domain {
+  color: #53664b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.related-sites-list button:focus-visible,
+.catalog-sort select:focus-visible {
+  outline: 3px solid #275cd4;
+  outline-offset: 3px;
+}
+
+/* A native select keeps ordering accessible to keyboard and touch users. */
+.catalog-sort {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 10px;
+  min-width: 0;
+  max-width: min(100%, 28rem);
+  margin-top: 12px;
+  color: #4a5b43;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+.catalog-sort label {
+  display: block;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.catalog-sort select {
+  flex: 1 1 170px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 9px 30px 9px 12px;
+  border: 1px solid #b9c5ac;
+  border-radius: 9px;
+  color: var(--ink, #1b2940);
+  background-color: #fffdf5;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.catalog-sort select:hover {
+  border-color: #7c966b;
+}
+
+.catalog-sort select:disabled {
+  opacity: .65;
+  cursor: default;
+}
+
+@media (max-width: 540px) {
+  .catalog-sort {
+    width: 100%;
+  }
+
+  .catalog-sort select {
+    width: 100%;
+  }
+
+  .catalog-card-actions .action-button {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .related-sites-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .address-dialog {
+    padding: 22px;
+  }
+
+  .address-dialog .dialog-actions > .action-button {
+    flex: 1 1 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .catalog-sort {
+    align-items: stretch;
+  }
+
+  .catalog-sort select {
+    flex-basis: 100%;
+  }
 }

@@ -2,19 +2,20 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `turbobrowser:${scope.pathname}:`;
 // Change this revision when the app shell changes so older tabs retain their full prior copy.
-const shellCache = `${cachePrefix}shell-v4`;
+const shellCache = `${cachePrefix}shell-v5`;
 const feedCache = `${cachePrefix}public-feed-v1`;
 const assetPaths = [
   'index.html',
   'styles.css', 'brand.css', 'showcase.css', 'catalog.css', 'reader.css',
-  'app.js', 'browser-core.mjs', 'catalog.mjs', 'catalog-search.mjs', 'catalog-view.mjs',
+  'app.js', 'browser-core.mjs', 'catalog.mjs', 'catalog-order.mjs', 'catalog-search.mjs', 'catalog-view.mjs',
   'collection-backup.mjs', 'collection-store.mjs', 'daily-media.mjs',
-  'reader-content.mjs', 'reader-library.mjs', 'reader.mjs', 'showcase.mjs', 'offline.mjs',
+  'reader-content.mjs', 'reader-library.mjs', 'reader.mjs', 'related-sites.mjs', 'showcase.mjs', 'offline.mjs',
   'manifest.webmanifest', 'favicon.svg', 'brand/icon-orange-512.svg',
 ];
 const shellURLs = new Set(assetPaths.map(path => new URL(path, scope).href));
 const indexURL = new URL('index.html', scope).href;
 const picksURL = new URL('daily-content.json', scope).href;
+const shellFallbackDelay = 2500;
 
 function publicRequest(url, signal) {
   return new Request(url, { credentials: 'omit', cache: 'reload', redirect: 'error', referrerPolicy: 'no-referrer', signal });
@@ -79,12 +80,53 @@ self.addEventListener('activate', event => {
 });
 
 async function networkFirst(request, offlineURL) {
+  const caller = request.signal;
+  if (caller?.aborted) return Response.error();
+
+  const controller = new AbortController();
+  let snapshot;
+  const readSnapshot = () => snapshot ??= cached(shellCache, offlineURL);
+  let timer;
+  let cancel;
+
+  async function fromNetwork() {
+    let serverError;
+    try {
+      const response = await fetch(request, { signal: controller.signal });
+      if (response.type !== 'error' && response.status < 500) {
+        // These are small, allowlisted static files. Read a clone so a server that
+        // sends headers and then stalls can't displace the installed copy.
+        await response.clone().arrayBuffer();
+        return response;
+      }
+      serverError = response;
+    } catch {
+      // A failed connection or body can still be replaced by the offline copy.
+    }
+    return (await readSnapshot()) || serverError || Response.error();
+  }
+
+  const whenCancelled = new Promise(resolve => {
+    cancel = () => {
+      resolve(Response.error());
+      controller.abort(caller.reason);
+    };
+    caller?.addEventListener('abort', cancel, { once: true });
+  });
+  const whenSlow = new Promise(resolve => {
+    timer = setTimeout(async () => {
+      const offline = await readSnapshot();
+      if (!offline || caller?.aborted) return;
+      resolve(offline);
+      controller.abort();
+    }, shellFallbackDelay);
+  });
+
   try {
-    const response = await fetch(request);
-    if (response.status < 500) return response;
-    return (await cached(shellCache, offlineURL)) || response;
-  } catch {
-    return (await cached(shellCache, offlineURL)) || Response.error();
+    return await Promise.race([fromNetwork(), whenSlow, whenCancelled]);
+  } finally {
+    clearTimeout(timer);
+    caller?.removeEventListener('abort', cancel);
   }
 }
 

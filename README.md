@@ -1,15 +1,15 @@
 # TurboBrowser
 
-[Open TurboBrowser](https://turbobrowserv2.vercel.app/). Search a bundled catalog of 90 handpicked websites, explore Wikipedia’s daily picks, and read short guides and classics inside the app. Search runs on your device. TurboBrowser has no account system, ad scripts, or search provider integration.
+[Open TurboBrowser](https://turbobrowserv2.vercel.app/). Search a bundled catalog of 120 handpicked websites, explore Wikipedia’s daily picks, and read short guides and classics inside the app. Search runs on your device. TurboBrowser has no account system, ad scripts, or search provider integration.
 
 ## Get around
 
 - **Search:** Enter a topic, title, or URL. `/` or `Ctrl+K` / `Cmd+K` brings you back to the search box. Use **Filter sites** to search within a topic or your saved sites. Searches stay in the current tab and out of the address bar.
-- **Open a website:** The address dialog shows the full destination before opening a new tab. Visit, copy a link with common tracking parameters removed, or add it to your launchpad.
-- **Save a site:** Keep a catalog site in **Saved sites** without using one of your eight launchpad slots. Open **Reading list** to find saved Wikipedia picks. Your existing shortcuts and reading list are preserved.
-- **Read here:** The Reader includes 10 bundled pieces with attribution and source links. The article opens without contacting the source website.
+- **Open a website:** The address dialog shows the full destination before opening a new tab. Visit, copy a link with common tracking parameters removed, or add it to your launchpad. Catalog previews also show related sites when they share a specific topic.
+- **Save a site:** Keep a catalog site in **Saved sites** and sort by recently saved, name, or topic. Open **Reading list** to find saved Wikipedia picks. Your existing shortcuts and reading list are preserved.
+- **Read here:** Search or filter the 10 bundled Reader pieces, and change the text size in the reading dialog. Each piece has attribution and a source link. The article opens without contacting the source website.
 - **Move your saves:** Import or export a JSON backup in **Privacy and backups**. It includes catalog site IDs plus shortcut and reading-list addresses. Imports merge into your existing collections and accept older backups.
-- **Use offline:** After the app prepares its offline copy, you can reopen the catalog and Reader without a connection. Previously downloaded daily picks may still be available. External destinations require a connection.
+- **Use offline:** After the app prepares its offline copy, you can reopen the catalog and Reader without a connection. A stalled page request can fall back to the saved copy after about 2.5 seconds. Previously downloaded daily picks may still be available. External destinations require a connection.
 
 ## Privacy
 

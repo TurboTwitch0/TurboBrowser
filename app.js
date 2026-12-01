@@ -1,5 +1,6 @@
 import { cleanDestination, parseAddressInput, normalizeUrl, normalizeArticle, normalizeShortcuts } from './browser-core.mjs';
 import { catalog } from './catalog.mjs';
+import { relatedSites } from './related-sites.mjs';
 import { createCatalogView } from './catalog-view.mjs';
 import { createReaderLibrary } from './reader-library.mjs';
 import { registerOffline } from './offline.mjs';
@@ -74,13 +75,18 @@ reader.render();
 $('#catalog-size').textContent = catalog.length;
 const addressDialog = $('#address-dialog');
 const addressPreview = $('#address-preview');
+const addressDescription = $('#address-description');
+const addressBack = $('#address-back');
+const relatedPanel = $('#related-sites');
+const relatedList = $('#related-sites-list');
 const searchStatus = $('#search-status');
 let activeAddress;
 let addressOpener;
+const addressHistory = [];
 let passingToShortcut = false;
 const localCatalog = createCatalogView({
   root: $('#catalog'),
-  openSite: (site, opener) => openAddress(cleanDestination(site.url), { name: site.name, opener }),
+  openSite: openCatalogAddress,
   openReader: (id, opener) => reader.open(id, opener),
   addShortcut: (site, opener) => suggestShortcut({ name: site.name, url: cleanDestination(site.url).url }, opener),
   hasShortcut: url => shortcuts.some(item => item.url === cleanDestination(url)?.url),
@@ -107,19 +113,51 @@ async function toggleCatalogSave(id) {
   }
 }
 
-function openAddress(destination, { name, opener } = {}) {
+function openCatalogAddress(site, opener) {
+  openAddress(cleanDestination(site.url), { site, opener });
+}
+
+function renderRelatedSites(site) {
+  const suggestions = site ? relatedSites(site, catalog) : [];
+  relatedPanel.hidden = suggestions.length === 0;
+  relatedList.replaceChildren(...suggestions.map(suggestion => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.append(makeSpan('related-site-name', suggestion.name), makeSpan('related-site-domain', suggestion.domain));
+    button.addEventListener('click', () => {
+      addressHistory.push(site);
+      openCatalogAddress(suggestion);
+    });
+    return button;
+  }));
+}
+
+function openAddress(destination, { site, opener } = {}) {
   if (!destination) return;
-  activeAddress = { name: name || new URL(destination.url).hostname, url: destination.url };
-  addressOpener = opener || document.activeElement;
-  passingToShortcut = false;
-  $('#address-title').textContent = name || 'Open website';
+  if (!addressDialog.open) {
+    addressOpener = opener || document.activeElement;
+    addressHistory.length = 0;
+    passingToShortcut = false;
+  }
+  activeAddress = { name: site?.name || new URL(destination.url).hostname, url: destination.url };
+  $('#address-title').textContent = site?.name || 'Open website';
+  addressBack.hidden = addressHistory.length === 0;
+  addressDescription.textContent = site?.description || '';
+  addressDescription.hidden = !site?.description;
   addressPreview.value = destination.url;
   $('#visit-address').href = destination.url;
   $('#address-cleaned').hidden = !destination.removed;
   $('#address-status').textContent = '';
-  addressDialog.showModal();
+  renderRelatedSites(site);
+  if (!addressDialog.open) addressDialog.showModal();
+  addressDialog.scrollTop = 0;
   $('#address-title').focus({ preventScroll: true });
 }
+
+addressBack.addEventListener('click', () => {
+  const site = addressHistory.pop();
+  if (site) openCatalogAddress(site);
+});
 
 function suggestShortcut(site, opener) {
   if (shortcuts.some(item => item.url === site.url)) {

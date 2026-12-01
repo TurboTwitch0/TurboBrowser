@@ -14,9 +14,17 @@ const savedDate = new Date(Date.now() - 60 * 60 * 1000).toISOString();
 const freshDate = new Date().toISOString();
 let feed = { title: 'Saved fixture article', updatedAt: savedDate };
 let outageRequests = 0;
+let stalledPageRequests = 0;
+let stallPage = false;
 
 const server = createServer(async (request, response) => {
   const path = new URL(request.url, 'http://localhost').pathname;
+  if (stallPage && path === '/') {
+    stalledPageRequests++;
+    response.writeHead(200, { 'Content-Type': 'text/html' });
+    response.flushHeaders();
+    return;
+  }
   if (path === '/daily-content.json') {
     if (!feed) {
       outageRequests++;
@@ -63,7 +71,15 @@ async function run() {
     await page.goto(address);
     await waitForTitle(page, 'Saved fixture article');
     await page.getByText(/last saved daily picks.*are available offline/).waitFor();
+    await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
     const savedTimestamp = await page.locator('#daily-date').getAttribute('title');
+
+    stallPage = true;
+    await page.reload({ waitUntil: 'domcontentloaded', timeout: 9000 });
+    assert.ok(stalledPageRequests > 0, 'the origin started a page response and then stalled');
+    await page.waitForSelector('.catalog-card');
+    await waitForTitle(page, 'Saved fixture article');
+    stallPage = false;
 
     feed = null;
     await page.reload();
@@ -108,7 +124,7 @@ async function run() {
     await waitForTitle(emptyPage, 'Recovered fixture article');
     assert.equal(await emptyPage.locator('#refresh-feed').isEnabled(), true);
     assert.equal(await emptyPage.locator('#feed-notice').isVisible(), false);
-    console.log('Feed refresh passed: cached initial load, cached refresh failure, no-cache failure, and successful retries.');
+    console.log('Offline recovery passed: stalled page fallback, cached initial load, failed refresh with and without cache, and successful retries.');
   } finally {
     await browser?.close();
     server.close();

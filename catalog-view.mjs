@@ -1,8 +1,10 @@
 import { catalog } from './catalog.mjs';
+import { orderSavedSites } from './catalog-order.mjs';
 import { catalogTopics, rankCatalog } from './catalog-search.mjs';
 import { readerArticlesForSite } from './reader.mjs';
 
 const pageSize = 9;
+const savedSortKey = 'turbobrowser-saved-site-order';
 
 /** Render the bundled catalog without sending searches or loading page previews. */
 export function createCatalogView({ root, openSite, openReader, addShortcut, hasShortcut, savedSites, toggleSaved }) {
@@ -18,6 +20,12 @@ export function createCatalogView({ root, openSite, openReader, addShortcut, has
   const mix = root.querySelector('#catalog-mix');
   const savedFilter = root.querySelector('#catalog-saved');
   const savedCount = root.querySelector('#catalog-saved-count');
+  const sortControl = root.querySelector('#catalog-sort');
+  const sortSelect = root.querySelector('#saved-sort');
+  try {
+    const preferredOrder = document.defaultView.localStorage.getItem(savedSortKey);
+    if ([...sortSelect.options].some(option => option.value === preferredOrder)) sortSelect.value = preferredOrder;
+  } catch { /* Sorting still works for this visit. */ }
   let ordered = catalog;
   let topic = 'All';
   let savedOnly = false;
@@ -128,15 +136,17 @@ export function createCatalogView({ root, openSite, openReader, addShortcut, has
   }
 
   function render() {
-    const ids = savedOnly ? new Set(savedSites()) : null;
-    matches = rankCatalog(ids ? ordered.filter(site => ids.has(site.id)) : ordered, query, topic);
+    const savedIds = savedOnly ? savedSites() : [];
+    const candidates = savedOnly ? orderSavedSites(catalog, savedIds, sortSelect.value) : ordered;
+    matches = rankCatalog(candidates, query, topic);
     visible = 0;
     heading.textContent = savedOnly ? 'Saved sites' : query ? 'Search results' : topic === 'All' ? 'Find your next favorite' : `${topic} websites`;
     savedFilter.setAttribute('aria-pressed', String(savedOnly));
+    sortControl.hidden = !savedOnly;
     clearFilter.hidden = !filterInput.value;
     filterInput.labels[0].textContent = savedOnly ? 'Filter saved sites' : 'Filter sites';
     topicButtons[0].textContent = savedOnly ? 'All topics' : 'All sites';
-    root.querySelector('#catalog-empty-message').textContent = savedOnly && !ids.size
+    root.querySelector('#catalog-empty-message').textContent = savedOnly && savedIds.length === 0
       ? 'Save any site in the catalog to keep it here.'
       : 'No sites match. Try a simpler search or pick another topic.';
     topicButtons.forEach((button, index) => {
@@ -161,6 +171,11 @@ export function createCatalogView({ root, openSite, openReader, addShortcut, has
     filterInput.value = '';
     filterCatalog();
     filterInput.focus();
+  });
+
+  sortSelect.addEventListener('change', () => {
+    try { document.defaultView.localStorage.setItem(savedSortKey, sortSelect.value); } catch { /* Sorting still works. */ }
+    render();
   });
 
   more.addEventListener('click', () => showMore({ focus: true }));

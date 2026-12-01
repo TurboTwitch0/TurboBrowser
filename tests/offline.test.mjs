@@ -16,9 +16,9 @@ function createHost() {
   let fetcher = request => request.url === url(picksPath)
     ? jsonResponse({ items: [{ title: 'A cached pick' }] })
     : new Response(`Installed ${request.url}`);
-  const fetch = async request => {
+  const fetch = async (request, options) => {
     requests.push(request);
-    return fetcher(request);
+    return fetcher(request, options);
   };
   const caches = {
     async open(name) {
@@ -56,9 +56,33 @@ function createHost() {
       listeners.get(type)({ ...fields, waitUntil: capture, respondWith: capture });
       return response;
     },
-    request(path, mode = 'cors', method = 'GET', headers = new Headers()) {
-      return this.dispatch('fetch', { request: { url: url(path), mode, method, headers } });
+    request(path, mode = 'cors', method = 'GET', headers = new Headers(), signal) {
+      return this.dispatch('fetch', { request: { url: url(path), mode, method, headers, signal } });
     },
+  };
+}
+
+async function createClockedHost() {
+  const host = createHost();
+  const timers = new Map();
+  Object.assign(host.world, {
+    setTimeout(callback, delay) {
+      const id = Symbol();
+      timers.set(id, { callback, delay });
+      return id;
+    },
+    clearTimeout(id) { timers.delete(id); },
+  });
+  const source = await readFile(new URL('../service-worker.js', import.meta.url), 'utf8');
+  vm.runInNewContext(source, host.world);
+  return {
+    ...host,
+    elapsed() {
+      const pending = [...timers.values()];
+      assert.ok(pending.every(timer => timer.delay > 0 && timer.delay <= 3000), 'the shell wait is bounded');
+      for (const { callback } of pending) callback();
+    },
+    timerCount: () => timers.size,
   };
 }
 
@@ -150,4 +174,67 @@ test('the daily feed identifies cached fallback and leaves successful retries un
   const refreshedFallback = await host.request(picksPath);
   assert.equal(refreshedFallback.headers.get(marker), 'cache');
   assert.equal((await refreshedFallback.json()).items[0].title, 'Refreshed pick');
+});
+
+test('the installed shell recovers from stalled headers and bodies, then cancels those requests', async () => {
+  const host = await createClockedHost();
+  await host.dispatch('install');
+  const signals = [];
+  host.setFetcher((request, { signal }) => {
+    signals.push(signal);
+    if (request.mode === 'navigate') {
+      return new Promise((resolve, reject) => {
+        signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+      });
+    }
+    return new Response(new ReadableStream({
+      start(body) {
+        body.enqueue(new TextEncoder().encode('A body that never finishes'));
+        signal.addEventListener('abort', () => body.error(signal.reason), { once: true });
+      },
+    }));
+  });
+  const opening = host.request('./', 'navigate');
+  const loadingScript = host.request('app.js');
+  assert.equal(host.timerCount(), 2);
+  host.elapsed();
+  assert.equal(await (await opening).text(), `Installed ${url('index.html')}`);
+  assert.equal(await (await loadingScript).text(), `Installed ${url('app.js')}`);
+  assert.equal(signals.length, 2);
+  assert.ok(signals.every(signal => signal.aborted));
+  assert.equal(host.timerCount(), 0);
+});
+
+test('a missing shell keeps waiting online, and caller abort does not serve a cached page', async () => {
+  const host = await createClockedHost();
+  let finish;
+  let networkSignal;
+  host.setFetcher((request, { signal }) => {
+    networkSignal = signal;
+    return new Promise(resolve => { finish = resolve; });
+  });
+  const noSnapshot = host.request('./', 'navigate');
+  host.elapsed();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(networkSignal.aborted, false, 'a timeout with no backup cannot cancel the network');
+  finish(new Response('Late but usable page'));
+  assert.equal(await (await noSnapshot).text(), 'Late but usable page');
+  assert.equal(host.timerCount(), 0);
+
+  host.setFetcher(request => request.url === url(picksPath)
+    ? jsonResponse({ items: [{ title: 'A cached pick' }] })
+    : new Response(`Installed ${request.url}`));
+  await host.dispatch('install');
+  host.setFetcher((request, { signal }) => {
+    networkSignal = signal;
+    return new Promise((resolve, reject) => {
+      signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+    });
+  });
+  const caller = new AbortController();
+  const cancelled = host.request('./', 'navigate', 'GET', new Headers(), caller.signal);
+  caller.abort();
+  assert.equal((await cancelled).type, 'error');
+  assert.equal(networkSignal.aborted, true);
+  assert.equal(host.timerCount(), 0);
 });
