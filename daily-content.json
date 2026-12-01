@@ -1,55 +1,56 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-11-29T20:37:11.909Z",
+  "updatedAt": "2026-12-01T01:00:56.577Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "1927 World Snooker Championship",
-      "url": "https://en.wikipedia.org/wiki/1927_World_Snooker_Championship",
-      "description": "The 1927 World Snooker Championship was a snooker tournament held at several venues in England from 29 November 1926 to 12 May 1927. At the time, it was titled the Professional Championship of Snooker, but it is now recognised as the inaugural edition of the World Snooker Championship. The impetus for the championship came from professional English billiards"
+      "title": "Archie MacLaren",
+      "url": "https://en.wikipedia.org/wiki/Archie_MacLaren",
+      "description": "Archibald Campbell MacLaren was an English cricketer who captained the England cricket team at various times between 1898 and 1909. A right-handed batsman, he played 35 Test matches for England, as captain in 22 of those games, and led the team to defeat in four Ashes series against Australia. An amateur, MacLaren played first-class cricket for Lancashire, c",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/8/82/Archie_MacLaren.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
-      "kind": "Most read",
-      "title": "Bronson Reed",
-      "url": "https://en.wikipedia.org/wiki/Bronson_Reed",
-      "description": "Jermaine Haley, better known by his ring name Bronson Reed, was an Australian professional wrestler. He was best known for his two tenures with the American professional wrestling promotion WWE from 2019 to 2021 and 2022 to 2026.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Bronson_Reed_2022.jpg/330px-Bronson_Reed_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "In the news",
+      "title": "2026 Spanish general election",
+      "url": "https://en.wikipedia.org/wiki/2026_Spanish_general_election",
+      "description": "A general election was held in Spain on 29 November 2026 to elect the members of the 16th Cortes Generales under the Spanish Constitution of 1978. All 350 seats in the Congress of Deputies were up for election, as well as 209 of 267 seats in the Senate.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Alberto_N%C3%BA%C3%B1ez_Feij%C3%B3o_2025b_%28cropped%29.jpg/330px-Alberto_N%C3%BA%C3%B1ez_Feij%C3%B3o_2025b_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "Most read",
-      "title": "Archaic smile",
-      "url": "https://en.wikipedia.org/wiki/Archaic_smile",
-      "description": "The archaic smile was used by sculptors in Archaic Greece, especially in the second quarter of the sixth century BCE, possibly to suggest that their subject was alive and infused with a sense of well-being. One of the most famous examples of the archaic smile is the Kroisos Kouros, and the Peplos Kore is another.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Kouros_of_Tenea_560-550_BC%2C_Glyptothek_Munich_168_120292x.jpg/330px-Kouros_of_Tenea_560-550_BC%2C_Glyptothek_Munich_168_120292x.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "In the news",
+      "title": "2026 Copa Libertadores final",
+      "url": "https://en.wikipedia.org/wiki/2026_Copa_Libertadores_final",
+      "description": "The 2026 Copa Libertadores final was the decisive match of the 2026 Copa Libertadores, the 67th edition of South America's premier club association football tournament organized by CONMEBOL. The match was played by Brazilian club Palmeiras and Argentine team Estudiantes de La Plata on 28 November 2026 at Estadio Centenario in Montevideo, Uruguay.",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/9/9c/2026_Copa_Libertadores_final_%28Promotional_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
-      "kind": "Most read",
-      "title": "Ramayana: Part 1",
-      "url": "https://en.wikipedia.org/wiki/Ramayana%3A_Part_1",
-      "description": "Ramayana: Part 1 is a 2026 Indian Hindi-language epic mythological film directed by Nitesh Tiwari, who co-wrote the screenplay with Shridhar Raghavan. Produced by Namit Malhotra and Yash, the film is based on the Hindu epic Ramayana by Valmiki. It is the first instalment of a two-part film series, with Part 1 being based on the first three kāṇḍa (chapters) o",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/4/48/Ramayana_Part_1_%28poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "kind": "In the news",
+      "title": "Results of the 2026 New Zealand general election",
+      "url": "https://en.wikipedia.org/wiki/Results_of_the_2026_New_Zealand_general_election",
+      "description": "This article summarises results of the 7 November 2026 New Zealand general election, including both party vote and electorate vote outcomes.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/2026_New_Zealand_general_election_%E2%80%93_Candidate_vote_share_of_elected_MPs_by_electorate.svg/330px-2026_New_Zealand_general_election_%E2%80%93_Candidate_vote_share_of_elected_MPs_by_electorate.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "Most read",
-      "title": "P. J. Gallagher (comedian)",
-      "url": "https://en.wikipedia.org/wiki/P._J._Gallagher_(comedian)",
-      "description": "Paul Joseph Gallagher was an Irish stand-up comedian, actor, radio presenter and co-creator of the television show Naked Camera. His various characters in the programme include a mentally unstable taxi driver, ladies' man Jake Stevens and a \"Dirty Auld One\", an old woman who makes sexual comments.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/PJ_Gallagher_2014.jpg/330px-PJ_Gallagher_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "In the news",
+      "title": "2025 Africa Cup of Nations final",
+      "url": "https://en.wikipedia.org/wiki/2025_Africa_Cup_of_Nations_final",
+      "description": "The final match of the 2025 Africa Cup of Nations, a men's association football tournament, was played on 18 January 2026 at the Prince Moulay Abdellah Stadium in Rabat, Morocco. It determined the winners of the 35th edition of Africa Cup of Nations, organised by the Confederation of African Football (CAF), and was contested between Senegal and Morocco.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Moulay_Abdellah_Stadium.jpg/330px-Moulay_Abdellah_Stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "Most read",
-      "title": "Elizabeth Holmes",
-      "url": "https://en.wikipedia.org/wiki/Elizabeth_Holmes",
-      "description": "Elizabeth Anne Holmes is an American businesswoman convicted of fraud in connection with her health technology company Theranos. Holmes founded Theranos in 2003, and its valuation soared in the early 2010s after it claimed to have revolutionized blood testing by developing methods that needed only very small volumes of blood, such as from a fingerprick. In 2",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Elizabeth_Holmes_2014_%28cropped_2%29.jpg/330px-Elizabeth_Holmes_2014_%28cropped_2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "On this day",
+      "title": "Vivianne Miedema",
+      "url": "https://en.wikipedia.org/wiki/Vivianne_Miedema",
+      "description": "Anna Margaretha Marina Astrid \"Vivianne\" Miedema is a Dutch professional footballer who plays as a striker or attacking midfielder for Women's Super League club Manchester City and the Netherlands national team. She previously played for Arsenal, Bayern Munich, and SC Heerenveen.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Miedemavliverpool.jpg/330px-Miedemavliverpool.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "Most read",
-      "title": "Survivor Series: WarGames (2026)",
-      "url": "https://en.wikipedia.org/wiki/Survivor_Series%3A_WarGames_(2026)",
-      "description": "The 2026 Survivor Series: WarGames, also promoted as Survivor Series: WarGames Houston, was a professional wrestling premium live event (PLE) produced by WWE, held for wrestlers from the promotion's main roster brands, Raw and SmackDown. It was the 40th annual Survivor Series event, and the fifth annual branded as \"WarGames\", and took place during Thanksgivi",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/b/bd/Survivor_Series_2026_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "kind": "On this day",
+      "title": "1991 Ukrainian independence referendum",
+      "url": "https://en.wikipedia.org/wiki/1991_Ukrainian_independence_referendum",
+      "description": "A referendum on the Act of Declaration of Independence was held in Ukraine on 1 December 1991. An overwhelming majority of 92% of voters approved the declaration of independence made by the Verkhovna Rada on 24 August 1991. The public vote was held in response to the failed August coup and the New Union Treaty not being signed.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/1991_Ukrainian_independence_referendum_results.png/330px-1991_Ukrainian_independence_referendum_results.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     }
   ]
 }
