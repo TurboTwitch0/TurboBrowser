@@ -14,6 +14,22 @@ test('the address field keeps ordinary phrases local and recognizes exact web ad
   }
 });
 
+test('subject labels with colons stay local while address prefixes keep their validation', () => {
+  for (const query of ['design: typography', 'Visual design: typography', 'science: 3D printing', 'Culture: “public domain”']) {
+    assert.deepEqual(parseAddressInput(query), { kind: 'search' }, query);
+  }
+  for (const address of [
+    'javascript: alert(1)', 'data: text/plain,hello', 'file: local.txt', 'FTP: example.com',
+    'mailto: address@example.com', 'HTTPS: example.com', 'http: //example.com', 'blob: hello',
+    'about: blank', 'localhost: 8080', 'other-scheme:opaque', 'other-scheme: //example.com',
+  ]) {
+    assert.deepEqual(parseAddressInput(address), { kind: 'invalid' }, address);
+  }
+  assert.deepEqual(parseAddressInput('https://example.com'), {
+    kind: 'address', url: 'https://example.com/', removed: false,
+  });
+});
+
 test('cleaning a destination preserves significant encoding, fragments, and unknown keys', () => {
   assert.deepEqual(cleanDestination('https://example.com/a?q=a%20b&%75tm_campaign=test&x=3&fbclid=123#item'), {
     url: 'https://example.com/a?q=a%20b&x=3#item', removed: true,

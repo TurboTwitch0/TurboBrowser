@@ -68,6 +68,11 @@
           <div class="catalog-tools"><button id="catalog-saved" class="action-button" type="button" aria-pressed="false">Saved sites <span id="catalog-saved-count">0</span></button><button id="catalog-mix" class="action-button" type="button">Mix it up <span aria-hidden="true">↻</span></button></div>
         </div>
         <div id="catalog-topics" class="catalog-filters" role="group" aria-label="Filter catalog by topic"></div>
+        <div class="catalog-refine">
+          <label for="catalog-filter">Filter sites</label>
+          <input id="catalog-filter" type="search" placeholder="Name, domain, or keyword" maxlength="200" autocomplete="off" />
+          <button id="clear-catalog-filter" class="action-button" type="button" hidden>Clear filter</button>
+        </div>
         <p id="catalog-summary" role="status" aria-live="polite"></p>
         <div id="catalog-grid" class="catalog-grid"></div>
         <div id="catalog-empty" class="catalog-empty" hidden><p id="catalog-empty-message">No sites match. Try a simpler search or pick another topic.</p><button class="action-button" id="reset-catalog" type="button">Show all sites</button></div>

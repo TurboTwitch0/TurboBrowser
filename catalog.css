@@ -525,3 +525,32 @@
 }
 .catalog-tools button[aria-pressed='true'] { border-color: #438062; background: #def0e5; color: #214e3a; }
 #catalog-saved-count { margin-left: 4px; font-variant-numeric: tabular-nums; }
+
+.catalog-refine {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) auto;
+  justify-content: start;
+  align-items: center;
+  gap: 7px 10px;
+  margin-top: 16px;
+}
+
+.catalog-refine label {
+  grid-column: 1 / -1;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.catalog-refine input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid #b7c0af;
+  border-radius: 9px;
+  background: #fffdf5;
+  padding: 9px 12px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}

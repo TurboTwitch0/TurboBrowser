@@ -10,6 +10,8 @@ export function createCatalogView({ root, openSite, openReader, addShortcut, has
   const heading = root.querySelector('#catalog-title');
   const filters = root.querySelector('#catalog-topics');
   const summary = root.querySelector('#catalog-summary');
+  const filterInput = root.querySelector('#catalog-filter');
+  const clearFilter = root.querySelector('#clear-catalog-filter');
   const grid = root.querySelector('#catalog-grid');
   const empty = root.querySelector('#catalog-empty');
   const more = root.querySelector('#catalog-more');
@@ -116,9 +118,9 @@ export function createCatalogView({ root, openSite, openReader, addShortcut, has
     empty.hidden = matches.length > 0;
     more.hidden = visible >= matches.length;
     if (!more.hidden) more.textContent = `Show ${Math.min(pageSize, matches.length - visible)} more sites`;
-    const scope = [savedOnly ? 'saved' : '', topic === 'All' ? '' : topic.toLowerCase(), 'sites'].filter(Boolean).join(' ');
+    const scope = `${savedOnly ? 'saved ' : ''}${topic === 'All' ? '' : `${topic.toLowerCase()} `}sites`;
     summary.textContent = query
-      ? `${matches.length} ${matches.length === 1 ? 'match' : 'matches'} for “${query}”${topic === 'All' ? '' : ` in ${topic}`}${visible < matches.length ? ` · Showing ${visible}` : ''}`
+      ? `${matches.length} ${matches.length === 1 ? 'match' : 'matches'} for “${query}”${!savedOnly && topic === 'All' ? '' : ` in ${scope}`}${visible < matches.length ? ` · Showing ${visible}` : ''}`
       : `Showing ${visible} of ${matches.length} ${scope}`;
     syncShortcuts();
     syncSavedButtons();
@@ -131,6 +133,9 @@ export function createCatalogView({ root, openSite, openReader, addShortcut, has
     visible = 0;
     heading.textContent = savedOnly ? 'Saved sites' : query ? 'Search results' : topic === 'All' ? 'Find your next favorite' : `${topic} websites`;
     savedFilter.setAttribute('aria-pressed', String(savedOnly));
+    clearFilter.hidden = !filterInput.value;
+    filterInput.labels[0].textContent = savedOnly ? 'Filter saved sites' : 'Filter sites';
+    topicButtons[0].textContent = savedOnly ? 'All topics' : 'All sites';
     root.querySelector('#catalog-empty-message').textContent = savedOnly && !ids.size
       ? 'Save any site in the catalog to keep it here.'
       : 'No sites match. Try a simpler search or pick another topic.';
@@ -144,9 +149,24 @@ export function createCatalogView({ root, openSite, openReader, addShortcut, has
     showMore();
   }
 
+  function filterCatalog() {
+    query = filterInput.value.trim();
+    render();
+  }
+  filterInput.addEventListener('input', event => {
+    if (!event.isComposing) filterCatalog();
+  });
+  filterInput.addEventListener('compositionend', filterCatalog);
+  clearFilter.addEventListener('click', () => {
+    filterInput.value = '';
+    filterCatalog();
+    filterInput.focus();
+  });
+
   more.addEventListener('click', () => showMore({ focus: true }));
   savedFilter.addEventListener('click', () => {
     savedOnly = !savedOnly;
+    filterInput.value = '';
     query = '';
     topic = 'All';
     root.dispatchEvent(new Event('catalog-reset'));
@@ -168,6 +188,7 @@ export function createCatalogView({ root, openSite, openReader, addShortcut, has
 
   function search(value, { reveal = true } = {}) {
     query = value.slice(0, 200).trim();
+    filterInput.value = query;
     savedOnly = false;
     topic = 'All';
     render();

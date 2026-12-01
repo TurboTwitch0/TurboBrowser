@@ -18,11 +18,14 @@ export function normalizeUrl(value, allowBareHost = false) {
 }
 const hostAddress = /^(?:localhost|[^\s./:@?#]+(?:\.[^\s./:@?#]+)+|\[[a-f\d:]+\])(?::\d+)?(?:[/?#]|$)/i;
 const addressScheme = /^[a-z][a-z\d+.-]*:/i;
+const subjectSearch = /^\p{L}[\p{L}\p{M}\p{N}-]*: +[\p{L}\p{N}"'“‘]/u;
+const reservedAddressPrefix = /^(?:https?|localhost|ftp|ftps|sftp|ssh|smb|file|mailto|tel|sms|data|javascript|vbscript|blob|about|view-source|chrome|chrome-extension|moz-extension|resource|wss?|intent|magnet|ipfs|ipns|urn|webcal):/i;
 const trackingParameter = /^(?:utm_[\w-]+|fbclid|gclid|dclid|msclkid|mc_cid|mc_eid|igshid|twclid|ttclid|yclid)$/i;
 
 /** Distinguish a direct address from ordinary catalog search words. */
 export function parseAddressInput(value) {
   const text = typeof value === 'string' ? value.trim() : '';
+  if (subjectSearch.test(text) && !reservedAddressPrefix.test(text)) return { kind: 'search' };
   if ((!hostAddress.test(text) && !addressScheme.test(text)) || /^\d+(?:\.\d+){1,2}$/.test(text)) return { kind: 'search' };
   if (/[\s\\\u0000-\u001f\u007f]/u.test(text)) return { kind: 'invalid' };
   const normalized = normalizeUrl(text, true);

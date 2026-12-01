@@ -4,7 +4,7 @@
 
 ## Get around
 
-- **Search:** Enter a topic, title, or URL. `/` or `Ctrl+K` / `Cmd+K` brings you back to the search box. Topic filters narrow the matching catalog results. Searches stay in the current tab and out of the address bar.
+- **Search:** Enter a topic, title, or URL. `/` or `Ctrl+K` / `Cmd+K` brings you back to the search box. Use **Filter sites** to search within a topic or your saved sites. Searches stay in the current tab and out of the address bar.
 - **Open a website:** The address dialog shows the full destination before opening a new tab. Visit, copy a link with common tracking parameters removed, or add it to your launchpad.
 - **Save a site:** Keep a catalog site in **Saved sites** without using one of your eight launchpad slots. Open **Reading list** to find saved Wikipedia picks. Your existing shortcuts and reading list are preserved.
 - **Read here:** The Reader includes 10 bundled pieces with attribution and source links. The article opens without contacting the source website.
