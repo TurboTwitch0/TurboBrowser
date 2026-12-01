@@ -20,7 +20,7 @@ export function createCatalogView({ root, openSite, openReader, addShortcut, has
   const mix = root.querySelector('#catalog-mix');
   const savedFilter = root.querySelector('#catalog-saved');
   const savedCount = root.querySelector('#catalog-saved-count');
-  const sortControl = root.querySelector('#catalog-sort');
+  const savedTools = root.querySelector('#catalog-saved-tools');
   const sortSelect = root.querySelector('#saved-sort');
   try {
     const preferredOrder = document.defaultView.localStorage.getItem(savedSortKey);
@@ -142,7 +142,7 @@ export function createCatalogView({ root, openSite, openReader, addShortcut, has
     visible = 0;
     heading.textContent = savedOnly ? 'Saved sites' : query ? 'Search results' : topic === 'All' ? 'Find your next favorite' : `${topic} websites`;
     savedFilter.setAttribute('aria-pressed', String(savedOnly));
-    sortControl.hidden = !savedOnly;
+    savedTools.hidden = !savedOnly;
     clearFilter.hidden = !filterInput.value;
     filterInput.labels[0].textContent = savedOnly ? 'Filter saved sites' : 'Filter sites';
     topicButtons[0].textContent = savedOnly ? 'All topics' : 'All sites';

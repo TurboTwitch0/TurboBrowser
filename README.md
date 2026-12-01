@@ -17,7 +17,7 @@ The default page only loads from its own host. Wikipedia thumbnails are optional
 
 Shortcuts, catalog bookmarks, reading-list entries, and your thumbnail setting stay in browser storage. When collection storage is unavailable, edits work for the current visit. Cooperating tabs use Web Locks where supported to apply changes to the latest saved state. Browser storage may be cleared by the user or evicted by the browser. Export keeps a portable copy.
 
-If a saved collection contains unreadable JSON, TurboBrowser keeps that original storage value for recovery and switches that collection to changes for the current visit. A new edit will not replace the damaged value automatically. Reload after repairing the browser storage to read the repaired collection.
+If a saved collection contains unreadable JSON, TurboBrowser keeps that original storage value for recovery and switches that collection to changes for the current visit. A new edit will not replace the damaged value automatically. The affected shortcut or saved view explains the temporary state. Backups include the entries currently available in this tab. Reload after repairing the browser storage to read the repaired collection.
 
 ## Run and check locally
 
@@ -33,6 +33,7 @@ Optional browser regressions use Playwright and Chromium. Set `CHROMIUM_PATH` to
 
 ```sh
 TURBO_TEST_URL=http://127.0.0.1:8000/ node scripts/catalog-browser-check.cjs
+TURBO_TEST_URL=http://127.0.0.1:8000/ node scripts/collection-recovery-check.cjs
 TURBO_TEST_URL=http://127.0.0.1:8000/ node scripts/reading-navigation-check.cjs
 TURBO_TEST_URL=http://127.0.0.1:8000/ node scripts/shortcut-focus-check.cjs
 ```

@@ -55,6 +55,33 @@ let shortcuts = shortcutsStore.read();
 let saved = savedStore.read();
 let savedCatalog = siteStore.read();
 const pendingCatalogSaves = new Set();
+function storageIssueMessage(issue) {
+  if (issue === 'unreadable') return 'The saved copy couldn’t be read. TurboBrowser kept it in place. Changes last for this visit.';
+  return issue === 'unavailable' ? visitOnlyMessage : '';
+}
+
+function showStorageNotice(selector, message) {
+  const notice = $(selector);
+  if (notice.textContent !== message) notice.textContent = message;
+  notice.hidden = !message;
+}
+
+function updateCollectionNotices() {
+  const shortcutIssue = shortcutsStore.getStorageIssue();
+  const siteIssue = siteStore.getStorageIssue();
+  const readingIssue = savedStore.getStorageIssue();
+  $('#shortcut-local-note').hidden = Boolean(shortcutIssue);
+  showStorageNotice('#shortcut-storage-status', storageIssueMessage(shortcutIssue));
+  showStorageNotice('#catalog-storage-status', storageIssueMessage(siteIssue));
+  let backupNotice = '';
+  if ([shortcutIssue, siteIssue, readingIssue].includes('unreadable')) {
+    backupNotice = 'Some saved links couldn’t be read. A backup includes only shortcuts and saves currently available in this tab.';
+  } else if (shortcutIssue || siteIssue || readingIssue) {
+    backupNotice = 'Some changes only last for this visit. Export a backup to keep them.';
+  }
+  showStorageNotice('#backup-storage-status', backupNotice);
+}
+
 let editingShortcuts = false;
 const pendingShortcutRemovals = new Set();
 let editingShortcut = null;
@@ -104,6 +131,7 @@ async function toggleCatalogSave(id) {
     }));
     savedCatalog = siteStore.read();
     localCatalog.syncSaved();
+    updateCollectionNotices();
     const message = shouldSave ? 'Site saved.' : 'Site removed from saved sites.';
     notify(result.stored ? message : `${message} ${visitOnlyMessage}`);
   } catch {
@@ -263,6 +291,7 @@ function makeArrow() {
 }
 
 function renderShortcuts() {
+  updateCollectionNotices();
   const active = document.activeElement;
   const focusedShortcut = active?.closest('.shortcut-wrap');
   const focusedIndex = focusedShortcut ? [...shortcutList.children].indexOf(focusedShortcut) : -1;
@@ -596,13 +625,14 @@ function readingFocus() {
   };
 }
 function renderPicks({ focus = readingFocus() } = {}) {
+  updateCollectionNotices();
   $('#daily-eyebrow').textContent = showSaved ? 'YOUR PERSONAL SHELF' : 'A FRESH PERSPECTIVE';
   $('#daily-title').textContent = showSaved ? 'Good reads. Kept close.' : 'A little discovery. Every day.';
-  $('#daily-description').textContent = showSaved ? 'A reading list for your curious side. Saved in this browser, ready when you are.' : dailyDescription;
+  $('#daily-description').textContent = showSaved ? 'Find and revisit the articles you’ve saved.' : dailyDescription;
   $('#daily-date').hidden = showSaved || !dailyItems.length;
   $('#refresh-feed').hidden = showSaved;
-  $('#feed-notice').hidden = showSaved || !feedMessage;
-  $('#feed-notice').textContent = feedMessage;
+  const readingNotice = showSaved ? storageIssueMessage(savedStore.getStorageIssue()) : feedMessage;
+  showStorageNotice('#feed-notice', readingNotice);
   $('#reading-tools').hidden = !showSaved || !saved.length;
   cards.dataset.view = showSaved ? 'saved' : feedState;
   showcaseRoot.hidden = showSaved || feedState !== 'ready' || dailyItems.length === 0;
@@ -725,6 +755,7 @@ exportButton.addEventListener('click', () => {
     const shortcuts = shortcutsStore.read();
     const saved = savedStore.read();
     const sites = siteStore.read();
+    updateCollectionNotices();
     const json = serializeCollectionBackup({ shortcuts, saved, sites });
     const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
     const download = document.createElement('a');
@@ -781,7 +812,11 @@ window.addEventListener('storage', (event) => {
     showcase.syncImage();
   }
   if (event.key === storageKeys.saved || event.key === null) { saved = savedStore.read(); updateSavedCounts(); renderPicks(); }
-  if (event.key === storageKeys.sites || event.key === null) { savedCatalog = siteStore.read(); localCatalog.syncSaved(); }
+  if (event.key === storageKeys.sites || event.key === null) {
+    savedCatalog = siteStore.read();
+    localCatalog.syncSaved();
+    updateCollectionNotices();
+  }
   if (event.key === storageKeys.shortcuts || event.key === null) { shortcuts = shortcutsStore.read(); renderShortcuts(); }
 });
 renderShortcuts();

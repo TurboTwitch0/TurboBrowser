@@ -22,7 +22,9 @@ test('unreadable saved JSON survives edits and a later repaired collection is no
   const damaged = '[{"name":"Original saved item"';
   data.set('items', damaged);
   const store = createCollectionStore(options);
+  assert.equal(store.getStorageIssue(), null);
   assert.deepEqual(store.read(), []);
+  assert.equal(store.getStorageIssue(), 'unreadable');
   const edited = await store.update(add('Visit item'));
   assert.equal(edited.stored, false);
   assert.deepEqual(store.read(), ['Visit item']);
@@ -30,6 +32,7 @@ test('unreadable saved JSON survives edits and a later repaired collection is no
   data.set('items', JSON.stringify(['Repaired item']));
   assert.equal((await store.update(add('Another visit item'))).stored, false);
   assert.deepEqual(store.read(), ['Visit item', 'Another visit item']);
+  assert.equal(store.getStorageIssue(), 'unreadable');
   assert.deepEqual(createCollectionStore(options).read(), ['Repaired item']);
 });
 
@@ -38,10 +41,12 @@ test('a collection damaged after a successful read retains its last readable ite
   data.set('items', JSON.stringify(['Existing item']));
   const store = createCollectionStore(options);
   assert.deepEqual(store.read(), ['Existing item']);
+  assert.equal(store.getStorageIssue(), null);
   data.set('items', '{broken');
   const edited = await store.update(add('Visit item'));
   assert.equal(edited.stored, false);
   assert.deepEqual(store.read(), ['Existing item', 'Visit item']);
+  assert.equal(store.getStorageIssue(), 'unreadable');
   assert.equal(data.get('items'), '{broken');
 });
 
@@ -60,12 +65,15 @@ test('a failed write stays visit-only after storage recovers and preserves remot
   const { data, options, fail } = fixture();
   const store = createCollectionStore(options);
   await store.update(add('Stored'));
+  assert.equal(store.getStorageIssue(), null);
   fail(true);
   assert.equal((await store.update(add('Visit'))).stored, false);
+  assert.equal(store.getStorageIssue(), 'unavailable');
   fail(false);
   data.set('items', JSON.stringify(['Stored', 'Remote']));
   assert.equal((await store.update(add('Another visit item'))).stored, false);
   assert.deepEqual(store.read(), ['Stored', 'Visit', 'Another visit item']);
+  assert.equal(store.getStorageIssue(), 'unavailable');
   assert.deepEqual(JSON.parse(data.get('items')), ['Stored', 'Remote']);
   assert.deepEqual(createCollectionStore(options).read(), ['Stored', 'Remote']);
 });
@@ -73,16 +81,23 @@ test('a failed write stays visit-only after storage recovers and preserves remot
 test('a blocked first read uses visit-only defaults without overwriting later permanent data', async () => {
   const { data, storage, options } = fixture();
   let blocked = true;
+  let attempts = 0;
   const store = createCollectionStore({ ...options, storage: () => {
+    attempts++;
     if (blocked) throw new Error('Storage access denied');
     return storage;
   } });
+  assert.equal(store.getStorageIssue(), null);
+  assert.equal(attempts, 0, 'checking the issue must not access storage');
   assert.deepEqual(store.read(), []);
+  assert.equal(store.getStorageIssue(), 'unavailable');
   blocked = false;
   data.set('items', JSON.stringify(['Remote']));
   const result = await store.update(add('Visit'));
   assert.equal(result.stored, false);
   assert.deepEqual(store.read(), ['Visit']);
+  assert.equal(store.getStorageIssue(), 'unavailable');
+  assert.equal(attempts, 1, 'visit-only changes must not retry storage');
   assert.deepEqual(JSON.parse(data.get('items')), ['Remote']);
 });
 
