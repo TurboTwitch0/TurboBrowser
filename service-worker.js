@@ -2,7 +2,7 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `turbobrowser:${scope.pathname}:`;
 // Change this revision when the app shell changes so older tabs retain their full prior copy.
-const shellCache = `${cachePrefix}shell-v3`;
+const shellCache = `${cachePrefix}shell-v4`;
 const feedCache = `${cachePrefix}public-feed-v1`;
 const assetPaths = [
   'index.html',

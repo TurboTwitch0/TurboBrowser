@@ -11,7 +11,13 @@ export function createCollectionStore({ key, normalize, storage = () => globalTh
       try {
         const raw = storage().getItem(key);
         let value = null;
-        try { value = JSON.parse(raw); } catch { /* Invalid stored data uses normal defaults. */ }
+        try { value = JSON.parse(raw); }
+        catch {
+          // Preserve the original damaged value for recovery. A later edit must
+          // not silently replace unreadable saved collections with defaults.
+          memoryOnly = true;
+          return normalize(current);
+        }
         current = normalize(value);
       } catch {
         memoryOnly = true;

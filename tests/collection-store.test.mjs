@@ -17,6 +17,34 @@ function fixture(locks) {
 }
 const add = item => items => ({ items: items.includes(item) ? items : [...items, item] });
 
+test('unreadable saved JSON survives edits and a later repaired collection is not overwritten', async () => {
+  const { data, options } = fixture();
+  const damaged = '[{"name":"Original saved item"';
+  data.set('items', damaged);
+  const store = createCollectionStore(options);
+  assert.deepEqual(store.read(), []);
+  const edited = await store.update(add('Visit item'));
+  assert.equal(edited.stored, false);
+  assert.deepEqual(store.read(), ['Visit item']);
+  assert.equal(data.get('items'), damaged, 'editing must preserve the original damaged bytes');
+  data.set('items', JSON.stringify(['Repaired item']));
+  assert.equal((await store.update(add('Another visit item'))).stored, false);
+  assert.deepEqual(store.read(), ['Visit item', 'Another visit item']);
+  assert.deepEqual(createCollectionStore(options).read(), ['Repaired item']);
+});
+
+test('a collection damaged after a successful read retains its last readable items for the visit', async () => {
+  const { data, options } = fixture();
+  data.set('items', JSON.stringify(['Existing item']));
+  const store = createCollectionStore(options);
+  assert.deepEqual(store.read(), ['Existing item']);
+  data.set('items', '{broken');
+  const edited = await store.update(add('Visit item'));
+  assert.equal(edited.stored, false);
+  assert.deepEqual(store.read(), ['Existing item', 'Visit item']);
+  assert.equal(data.get('items'), '{broken');
+});
+
 test('rapid operations and stale store instances preserve the latest collection', async () => {
   const { data, options } = fixture();
   const first = createCollectionStore(options);
