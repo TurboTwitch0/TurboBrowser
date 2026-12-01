@@ -1,72 +1,44 @@
 # TurboBrowser
 
-A responsive search homepage with a choice of DuckDuckGo, Google, Yahoo and Bing; Web, Images, Videos and News search; editable shortcuts; and a daily Wikipedia discovery feed with a saved reading list.
+[Open TurboBrowser](https://turbobrowserv2.vercel.app/). Search a bundled catalog of 90 handpicked websites, explore Wikipedia’s daily picks, and read short guides and classics inside the app. Search runs on your device. TurboBrowser has no account system, ad scripts, or search provider integration.
 
-Searches open the selected provider directly in a new tab. TurboBrowser does not proxy or store search queries. Shortcuts, search preferences and saved articles stay in browser-local storage; there is no account, backend, paid API or cross-device sync. If a collection cannot read or write browser storage, search and discovery still work and that collection stays in memory for the rest of the visit. Reload after storage is available to read the latest permanent list; temporary changes are not written over changes made in another tab.
+## Get around
 
-## Run locally
+- **Search:** Enter a topic, title, or URL. `/` or `Ctrl+K` / `Cmd+K` brings you back to the search box. Topic filters narrow the matching catalog results. Searches stay in the current tab and out of the address bar.
+- **Open a website:** The address dialog shows the full destination before opening a new tab. Visit, copy a link with common tracking parameters removed, or add it to your launchpad.
+- **Save a site:** Keep a catalog site in **Saved sites** without using one of your eight launchpad slots. Open **Reading list** to find saved Wikipedia picks. Your existing shortcuts and reading list are preserved.
+- **Read here:** The Reader includes 10 bundled pieces with attribution and source links. The article opens without contacting the source website.
+- **Move your saves:** Import or export a JSON backup in **Privacy and backups**. It includes catalog site IDs plus shortcut and reading-list addresses. Imports merge into your existing collections and accept older backups.
+- **Use offline:** After the app prepares its offline copy, you can reopen the catalog and Reader without a connection. Previously downloaded daily picks may still be available. External destinations require a connection.
 
-Serve this directory with any static server, for example:
+## Privacy
+
+The default page only loads from its own host. Wikipedia thumbnails are optional. Enabling them connects directly to Wikimedia, with common UTM parameters removed and the referrer withheld. Visiting a website shares your connection with that site, which can use its own trackers. TurboBrowser does not keep a search or browsing history. Your browser can keep its own history of the sites you visit. The host can process access logs for the app’s public files.
+
+Shortcuts, catalog bookmarks, reading-list entries, and your thumbnail setting stay in browser storage. When collection storage is unavailable, edits work for the current visit. Cooperating tabs use Web Locks where supported to apply changes to the latest saved state. Browser storage may be cleared by the user or evicted by the browser. Export keeps a portable copy.
+
+## Run and check locally
+
+Serve the repository root over HTTP. No build step, application package dependencies, or API keys are required.
 
 ```sh
 python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000`. There is no build step or package dependency. Use a server rather than opening `index.html` as a file, because discovery and JavaScript modules load over HTTP.
-
-## Use
-
-- Choose a search category and provider, type a query, then press Enter. Press `/` outside a text field or `Ctrl+K` / `Cmd+K` to focus search. Your provider and category are remembered; your query is not saved.
-- Add up to eight shortcuts. Use **Edit** to change a shortcut's name or address in place, or remove it. Removal offers **Undo**, preserving newer shortcuts received from another tab.
-- Bookmark an article, then open **Reading list** or **Saved** to return to it. Keyboard removal keeps the next saved read focused; changes from another tab retain the current read or its nearest neighbor. The `#reading-list` link opens that view directly, and Back/Forward restores the selected reading view. Search saved titles, topics, descriptions and article types; removal offers **Undo**. Up to 100 articles are stored in the current browser.
-- Use **Refresh** to reload the latest published Wikipedia picks. A failed refresh keeps loaded articles available, and older snapshots display a delayed-update notice.
-- **Surprise me** searches the entered query or a suggested topic with the selected provider and category.
-- **In focus** lets you browse real daily reading picks with Previous/Next buttons or Left/Right/Home/End when the stage or its navigation buttons are focused. Open the selected article or save it to the same reading list. Nothing advances automatically. Other daily picks stay in the grid below.
-
-Collection changes re-read and merge the storage visible to each tab. Web Locks coordinate cooperating tabs where available, but cross-tab preservation remains best effort even with locks. Undo restores its removed item alongside newer data, and conflicting shortcut edits keep the draft open for review.
-
-## Checks
-
-Node.js 22 or later runs the dependency-free tests:
-
-```sh
 node --test tests/*.test.mjs
 node --check app.js
 ```
 
-The tests cover all 16 provider/category search routes, query encoding, safe URL handling, stored data validation, Wikipedia feed normalization, partial-feed recovery, request retries and serialized collection updates with storage failure/recovery. Browser checks should include delayed cross-tab events, queued writes, shortcut edit conflicts and dialog reopening, as well as provider keyboard controls, shortcut add/remove/persistence, reading list persistence, feed failure/retry, storage restrictions and mobile layout.
-
-Optional real-browser regressions use Playwright with a locally served site:
+Optional browser regressions use Playwright and Chromium. Set `CHROMIUM_PATH` to select the executable.
 
 ```sh
+TURBO_TEST_URL=http://127.0.0.1:8000/ node scripts/catalog-browser-check.cjs
 TURBO_TEST_URL=http://127.0.0.1:8000/ node scripts/reading-navigation-check.cjs
 TURBO_TEST_URL=http://127.0.0.1:8000/ node scripts/shortcut-focus-check.cjs
 ```
 
-The checks use Playwright and Chromium. `CHROMIUM_PATH` can select the local browser. They cover keyboard removal, filtered and empty reading lists, peer-tab focus changes, waiting writes, 390px/320px layouts, and launchpad focus and conflict recovery.
+The service worker caches a list of public static resources and the last valid daily feed. It leaves search text, personal collections, and third-party requests out of the cache. Update the shell version in `service-worker.js` when changing assets included in the offline copy.
 
-## Daily content refresh
+## Daily content and publishing
 
-GitHub Actions refreshes `daily-content.json` at 12:23 UTC each day and when the updater changes. The workflow can also be started from the repository's **Actions** tab. It runs feed tests before fetching Wikipedia's English featured feed, then commits to `main`. Connected Vercel projects deploy from that push.
+GitHub Actions refreshes `daily-content.json` at 12:23 UTC and when the updater changes. The workflow runs feed tests first. A failed refresh leaves the previous feed in place. The updater uses Wikipedia’s English featured feed, with accurately labeled news or history entries when fewer most-read entries are available. Refresh manually with `node scripts/update-daily-content.mjs`.
 
-If Wikipedia omits most-read data, the updater fills remaining slots with clearly labeled **In the news** and **On this day** articles from the same feed. Requests have timeouts and retry transient failures. A failed or empty response keeps the previous feed intact. Readable titles, descriptions and available Wikimedia thumbnails are included; each article links to its Wikipedia source. The displayed update date reflects the actual refresh, not a promise of current data.
-
-To refresh manually:
-
-```sh
-node scripts/update-daily-content.mjs
-```
-
-## Publishing
-
-The established public link is https://turbobrowserv2.vercel.app/. This repository uses its existing GitHub-to-Vercel connection. Push reviewed changes to `main`, then verify Vercel's status for that exact commit. Three existing Vercel projects are connected; preserve these connections and the public link.
-
-## Visual identity
-
-TurboBrowser uses a warm launchpad identity: cream `#F6F3EB`, ink `#1B2940`, Turbo orange `#F47732`, mint `#CFE9DA` and sand `#F7E8B2`. Cobalt `#275CD4` identifies keyboard focus. The original T and launch-arrow icon is retained. `brand.css` applies these shared tokens to the working product, dialogs, reading-list empty state, loading cards and recovery actions. Motion is limited to a short arrival, hover feedback and loading placeholders; reduced-motion preference disables it.
-
-`showcase.css` adds an editorial Georgia italic accent, a dimensional shortcut composition and a reading stage with original CSS lighting/rings. `showcase.mjs` only controls the view of real feed entries; it owns no storage, network requests or autoplay. The stage has explicit touch-sized controls, visible focus and optional-image fallbacks. Touch and reduced-motion layouts flatten decorative depth; reduced motion also disables the brief user-triggered selection transition.
-
-The product promise, “Make room for curiosity,” describes direct provider search, editable shortcuts and browser-local reading lists. No account or cross-device capability is implied. Reusable brand and launch assets are in the task's `outputs/turbobrowser-launch-kit` directory; the public social preview is `brand/social-preview.png`.
-
-Legacy `ads.js` and `ads-config.js` are retained in the repository but are not loaded by the homepage. The homepage has no ad placements or advertising requests.
+GitHub `main` deploys through the existing Vercel connections. The production link is https://turbobrowserv2.vercel.app/. Verify the `turbobrowserv2` commit status and the live page after shipping a change.

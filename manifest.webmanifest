@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "TurboBrowser",
+  "short_name": "TurboBrowser",
+  "description": "A website catalog, a reading room, and a launchpad for a more curious web.",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#f6f3eb",
+  "background_color": "#f6f3eb",
+  "icons": [
+    {
+      "src": "./brand/icon-orange-512.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

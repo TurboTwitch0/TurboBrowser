@@ -1,61 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildSearchUrl, normalizeUrl, normalizeArticle, normalizeShortcuts } from '../browser-core.mjs';
+import { parseAddressInput, cleanDestination, normalizeUrl, normalizeArticle, normalizeShortcuts } from '../browser-core.mjs';
 
-const routes = {
-  duckduckgo: [
-    ['https://duckduckgo.com/', 'q', null],
-    ['https://duckduckgo.com/', 'q', ['ia', 'images']],
-    ['https://duckduckgo.com/', 'q', ['ia', 'videos']],
-    ['https://duckduckgo.com/', 'q', ['ia', 'news']],
-  ],
-  google: [
-    ['https://www.google.com/search', 'q', null],
-    ['https://www.google.com/search', 'q', ['tbm', 'isch']],
-    ['https://www.google.com/search', 'q', ['tbm', 'vid']],
-    ['https://www.google.com/search', 'q', ['tbm', 'nws']],
-  ],
-  yahoo: [
-    ['https://search.yahoo.com/search', 'p', null],
-    ['https://images.search.yahoo.com/search/images', 'p', null],
-    ['https://video.search.yahoo.com/search/video', 'p', null],
-    ['https://news.search.yahoo.com/search', 'p', null],
-  ],
-  bing: [
-    ['https://www.bing.com/search', 'q', null],
-    ['https://www.bing.com/images/search', 'q', null],
-    ['https://www.bing.com/videos/search', 'q', null],
-    ['https://www.bing.com/news/search', 'q', null],
-  ],
-};
-const categories = ['web', 'images', 'videos', 'news'];
-
-for (const [provider, expectedRoutes] of Object.entries(routes)) {
-  categories.forEach((category, index) => {
-    test(`${provider} ${category} search keeps the correct route and exact query`, () => {
-      const [base, parameter, vertical] = expectedRoutes[index];
-      const result = buildSearchUrl(provider, category, '  café & tea / 東京 + #1?  ');
-      assert.equal(`${result.origin}${result.pathname}`, base);
-      assert.equal(result.searchParams.get(parameter), 'café & tea / 東京 + #1?');
-      assert.equal(result.hash, '');
-      assert.equal(result.searchParams.size, vertical ? 2 : 1);
-      if (vertical) assert.equal(result.searchParams.get(vertical[0]), vertical[1]);
-    });
+test('the address field keeps ordinary phrases local and recognizes exact web addresses', () => {
+  for (const query of ['radio garden', 'neal.fun games', 'café & tea', '3.14', '']) {
+    assert.deepEqual(parseAddressInput(query), { kind: 'search' });
+  }
+  assert.deepEqual(parseAddressInput('example.com:8443/read?utm_source=feed&id=7#here'), {
+    kind: 'address', url: 'https://example.com:8443/read?id=7#here', removed: true,
   });
-}
-
-test('unknown and inherited provider keys fall back to DuckDuckGo web search', () => {
-  for (const provider of ['missing', '__proto__', 'constructor', 'toString', null, undefined]) {
-    const result = buildSearchUrl(provider, 'unknown', 'test');
-    assert.equal(result.href, 'https://duckduckgo.com/?q=test');
+  for (const bad of ['javascript:alert(1)', 'https://user:secret@example.com', 'https://', 'example.com/path?q=two words', 'https://example.com\\elsewhere']) {
+    assert.deepEqual(parseAddressInput(bad), { kind: 'invalid' });
   }
 });
 
-test('invalid category cannot select an inherited route or carry over a vertical', () => {
-  for (const category of ['__proto__', 'constructor', 'toString', null, undefined]) {
-    assert.equal(buildSearchUrl('yahoo', category, 'test').href, 'https://search.yahoo.com/search?p=test');
-    assert.equal(buildSearchUrl('google', category, 'test').href, 'https://www.google.com/search?q=test');
-  }
+test('cleaning a destination preserves significant encoding, fragments, and unknown keys', () => {
+  assert.deepEqual(cleanDestination('https://example.com/a?q=a%20b&%75tm_campaign=test&x=3&fbclid=123#item'), {
+    url: 'https://example.com/a?q=a%20b&x=3#item', removed: true,
+  });
+  assert.deepEqual(cleanDestination('https://example.com/?id=keep'), { url: 'https://example.com/?id=keep', removed: false });
+  assert.equal(cleanDestination('https://user:pass@example.com/'), null);
 });
 
 test('URL normalization accepts explicit web addresses and optional bare hosts', () => {

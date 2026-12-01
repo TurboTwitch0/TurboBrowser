@@ -1,0 +1,243 @@
+.reader-library {
+  margin: 0 0 44px;
+  padding-top: 34px;
+  border-top: 1px solid var(--line, #dddcd3);
+  scroll-margin-top: 28px;
+}
+
+.reader-heading {
+  margin-bottom: 20px;
+}
+
+.reader-heading h2 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 34px);
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+
+.reader-heading p {
+  margin: 8px 0 0;
+  color: var(--muted, #62675f);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.reader-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.reader-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #d3dbd1;
+  border-radius: 14px;
+  background: #eaf2e9;
+}
+
+.reader-card[hidden] {
+  display: none;
+}
+
+.reader-card[data-type=poem] {
+  border-color: #e7daba;
+  background: #faf0d8;
+}
+
+.reader-card[data-type=excerpt] {
+  border-color: #ead5c7;
+  background: #f9e9df;
+}
+
+.reader-meta {
+  margin: 0;
+  color: #505e55;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .045em;
+  line-height: 1.5;
+}
+
+.reader-card-title {
+  margin: 9px 0 0;
+  font-size: 1.18rem;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+}
+
+.reader-open {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+
+.reader-open::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  content: '';
+}
+
+.reader-open:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.reader-open:focus-visible {
+  outline: none;
+}
+
+.reader-open:focus-visible::after {
+  outline: 3px solid var(--blue, #275cd4);
+  outline-offset: 3px;
+}
+
+.reader-summary {
+  margin: 8px 0 16px;
+  color: #4a554e;
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.reader-card-source {
+  margin: auto 0 0;
+  color: #526052;
+  font-size: .75rem;
+  font-weight: 650;
+}
+
+.reader-toggle,
+.reader-close,
+.reader-source-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #cbd3c4;
+  border-radius: 9px;
+  color: var(--ink, #1b2940);
+  background: #fffdf5;
+  font-size: .83rem;
+  font-weight: 650;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.reader-toggle {
+  margin-top: 14px;
+}
+
+.reader-toggle:hover,
+.reader-close:hover,
+.reader-source-link:hover {
+  background: #e6eee2;
+}
+
+.reader-dialog {
+  width: min(700px, calc(100% - 28px));
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #cdd5c7;
+  border-radius: 20px;
+  background: #fffdf5;
+}
+
+.reader-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px clamp(18px, 5vw, 38px);
+  border-bottom: 1px solid #dbe0d3;
+  background: #eff3e8;
+}
+
+.reader-page {
+  padding: clamp(22px, 5vw, 38px);
+}
+
+.reader-title {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+
+.reader-title:focus {
+  outline: none;
+}
+
+.reader-page .reader-byline {
+  margin: 9px 0 24px;
+  color: #4d5c55;
+  font-size: .9rem;
+}
+
+.reader-content p {
+  margin: 0 0 1.15em;
+  color: #24302b;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.06rem, 2.4vw, 1.2rem);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.reader-verse p {
+  white-space: pre-line;
+}
+
+.reader-source {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid #dedfd3;
+}
+
+.reader-page .reader-credit {
+  margin: 0 0 12px;
+  color: #526052;
+  font-size: .85rem;
+  line-height: 1.55;
+}
+
+.reader-new-tab {
+  margin-left: .35em;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .reader-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 430px) {
+  .reader-library {
+    padding-top: 24px;
+  }
+
+  .reader-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reader-card {
+    padding: 15px;
+  }
+}

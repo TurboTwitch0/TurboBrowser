@@ -1,4 +1,5 @@
 import { normalizeArticle } from './browser-core.mjs';
+import { applyDailyThumbnail, dailyThumbnailUrl } from './daily-media.mjs';
 
 /** Wrap a zero-based selection without allowing missing or invalid counts. */
 export function wrapShowcaseIndex(index, count) {
@@ -29,8 +30,8 @@ export function normalizeShowcaseItems(value) {
 }
 
 /** A user-controlled view of real feed entries. It owns no network or storage. */
-export function createShowcase({ root, onToggleSave, isSaved = () => false }) {
-  if (!root) return { setItems() {}, syncSaved() {} };
+export function createShowcase({ root, onToggleSave, isSaved = () => false, imagesEnabled = () => false }) {
+  if (!root) return { setItems() {}, syncSaved() {}, syncImage() {} };
   const find = (selector) => root.querySelector(selector);
   const stage = find('.showcase-stage');
   const slide = find('#showcase-slide');
@@ -48,7 +49,7 @@ export function createShowcase({ root, onToggleSave, isSaved = () => false }) {
   const rightPreview = find('#showcase-preview-right');
   if (![stage, slide, kind, title, description, image, open, save, previous, next, count, announcement].every(Boolean)) {
     root.hidden = true;
-    return { setItems() {}, syncSaved() {} };
+    return { setItems() {}, syncSaved() {}, syncImage() {} };
   }
 
   let items = [];
@@ -66,10 +67,16 @@ export function createShowcase({ root, onToggleSave, isSaved = () => false }) {
     if (!item) return;
     const selected = Boolean(isSaved(item));
     save.setAttribute('aria-pressed', String(selected));
-    save.setAttribute('aria-label', `${selected ? 'Remove from' : 'Save to'} reading list: ${item.title}`);
+    save.setAttribute('aria-label', selected ? `Saved: ${item.title}, remove from reading list` : `Save for later: ${item.title}`);
     save.title = selected ? 'Remove from reading list' : 'Save for later';
     const label = save.querySelector('.showcase-save-label');
     if (label) label.textContent = selected ? 'Saved' : 'Save for later';
+  }
+
+  function syncImage() {
+    const url = dailyThumbnailUrl(items[index]?.thumbnail);
+    const visible = applyDailyThumbnail(image, url, imagesEnabled() && !failedImages.has(url));
+    slide.classList.toggle('has-image', visible);
   }
 
   function render({ announce = false, direction = 'initial' } = {}) {
@@ -84,7 +91,7 @@ export function createShowcase({ root, onToggleSave, isSaved = () => false }) {
     description.textContent = item.description;
     description.hidden = !item.description;
     open.href = item.url;
-    open.setAttribute('aria-label', `Read ${item.title} (opens in a new tab)`);
+    open.setAttribute('aria-label', `Open article: ${item.title} (opens in a new tab)`);
     slide.setAttribute('aria-label', `${index + 1} of ${items.length}: ${item.title}`);
     count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
     previous.disabled = items.length < 2;
@@ -99,12 +106,7 @@ export function createShowcase({ root, onToggleSave, isSaved = () => false }) {
       (rightPreview.closest('.showcase-backcard') || rightPreview).hidden = items.length < 2;
     }
 
-    const hasImage = Boolean(item.thumbnail && !failedImages.has(item.thumbnail));
-    image.hidden = !hasImage;
-    slide.classList.toggle('has-image', hasImage);
-    if (hasImage) {
-      if (image.getAttribute('src') !== item.thumbnail) image.src = item.thumbnail;
-    } else image.removeAttribute('src');
+    syncImage();
     syncSaved();
     if (announce) announcement.textContent = `Pick ${index + 1} of ${items.length}: ${item.title}`;
   }
@@ -134,10 +136,10 @@ export function createShowcase({ root, onToggleSave, isSaved = () => false }) {
     }
   });
   image.addEventListener('error', () => {
-    if (!items[index] || image.getAttribute('src') !== items[index].thumbnail) return;
-    failedImages.add(items[index].thumbnail);
-    image.hidden = true;
-    slide.classList.remove('has-image');
+    const url = dailyThumbnailUrl(items[index]?.thumbnail);
+    if (!url || image.getAttribute('src') !== url) return;
+    failedImages.add(url);
+    syncImage();
   });
   root.addEventListener('keydown', (event) => {
     // Keep all links, Save, text fields and modified browser shortcuts native.
@@ -156,5 +158,6 @@ export function createShowcase({ root, onToggleSave, isSaved = () => false }) {
       render();
     },
     syncSaved,
+    syncImage,
   };
 }

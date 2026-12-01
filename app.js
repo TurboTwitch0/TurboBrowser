@@ -1,4 +1,10 @@
-import { providers, categoryNames, buildSearchUrl, normalizeUrl, normalizeArticle, normalizeShortcuts } from './browser-core.mjs';
+import { cleanDestination, parseAddressInput, normalizeUrl, normalizeArticle, normalizeShortcuts } from './browser-core.mjs';
+import { catalog } from './catalog.mjs';
+import { createCatalogView } from './catalog-view.mjs';
+import { createReaderLibrary } from './reader-library.mjs';
+import { registerOffline } from './offline.mjs';
+import { createDailyMediaPreference } from './daily-media.mjs';
+import { MAX_COLLECTION_BACKUP_BYTES, serializeCollectionBackup, parseCollectionBackup, mergeShortcuts, mergeSavedArticles, normalizeSiteBookmarks, mergeSiteBookmarks } from './collection-backup.mjs';
 import { createShowcase } from './showcase.mjs';
 import { createCollectionStore } from './collection-store.mjs';
 
@@ -6,14 +12,10 @@ const $ = (selector) => document.querySelector(selector);
 const form = $('#search-form');
 const input = $('#search-input');
 const clearButton = $('#clear-button');
-const categoryButtons = [...document.querySelectorAll('.category')];
-const providerToggle = $('#provider-toggle');
-const providerMenu = $('#provider-menu');
-const providerOptions = [...document.querySelectorAll('.provider-option')];
 const cards = $('#daily-cards');
 const shortcutList = $('#shortcuts');
 const dialog = $('#shortcut-dialog');
-const storageKeys = { provider: 'turbobrowser-provider', category: 'turbobrowser-category', shortcuts: 'turbobrowser-shortcuts', saved: 'turbobrowser-saved' };
+const storageKeys = { shortcuts: 'turbobrowser-shortcuts', saved: 'turbobrowser-saved', sites: 'turbobrowser-site-bookmarks' };
 const visitOnlyMessage = 'Browser storage is unavailable. Changes last for this visit.';
 let toastTimer;
 
@@ -41,28 +43,21 @@ function notify(message, undo, focusTarget) {
   if (!undo) toastTimer = setTimeout(() => { status.hidden = true; }, 6000);
 }
 
-function readRaw(key) {
-  try { return localStorage.getItem(key); } catch { return null; }
-}
-function persist(key, value) {
-  try { localStorage.setItem(key, value); return true; }
-  catch { notify(visitOnlyMessage); return false; }
-}
 function normalizedSaved(value) {
   return Array.isArray(value) ? [...new Map(value.map(normalizeArticle).filter(Boolean).map((item) => [item.url, item])).values()].slice(0, 100) : [];
 }
 
-const rememberedProvider = readRaw(storageKeys.provider);
-let activeProvider = Object.hasOwn(providers, rememberedProvider) ? rememberedProvider : 'duckduckgo';
-const rememberedCategory = readRaw(storageKeys.category);
-let activeCategory = categoryNames.includes(rememberedCategory) ? rememberedCategory : 'web';
 const shortcutsStore = createCollectionStore({ key: storageKeys.shortcuts, normalize: normalizeShortcuts });
 const savedStore = createCollectionStore({ key: storageKeys.saved, normalize: normalizedSaved });
+const siteStore = createCollectionStore({ key: storageKeys.sites, normalize: normalizeSiteBookmarks });
 let shortcuts = shortcutsStore.read();
 let saved = savedStore.read();
+let savedCatalog = siteStore.read();
+const pendingCatalogSaves = new Set();
 let editingShortcuts = false;
 const pendingShortcutRemovals = new Set();
 let editingShortcut = null;
+let shortcutOpener = null;
 let shortcutDialogSession = 0;
 let shortcutSubmitting = false;
 let dailyItems = [];
@@ -72,93 +67,135 @@ let refreshing = false;
 let feedMessage = '';
 let dailyDescription = 'Featured and popular articles from Wikipedia.';
 const showcaseRoot = $('#reading-showcase');
-const showcase = createShowcase({ root: showcaseRoot, onToggleSave: (item, button) => toggleSaved(item, button), isSaved });
+const media = createDailyMediaPreference();
+const showcase = createShowcase({ root: showcaseRoot, onToggleSave: (item, button) => toggleSaved(item, button), isSaved, imagesEnabled: media.getEnabled });
+const reader = createReaderLibrary({ root: $('#reader'), dialog: $('#reader-dialog') });
+reader.render();
+$('#catalog-size').textContent = catalog.length;
+const addressDialog = $('#address-dialog');
+const addressPreview = $('#address-preview');
+const searchStatus = $('#search-status');
+let activeAddress;
+let addressOpener;
+let passingToShortcut = false;
+const localCatalog = createCatalogView({
+  root: $('#catalog'),
+  openSite: (site, opener) => openAddress(cleanDestination(site.url), { name: site.name, opener }),
+  openReader: (id, opener) => reader.open(id, opener),
+  addShortcut: (site, opener) => suggestShortcut({ name: site.name, url: cleanDestination(site.url).url }, opener),
+  hasShortcut: url => shortcuts.some(item => item.url === cleanDestination(url)?.url),
+  savedSites: () => savedCatalog,
+  toggleSaved: toggleCatalogSave,
+});
 
-function updateSearchForm() {
-  const provider = providers[activeProvider];
-  const destination = buildSearchUrl(activeProvider, activeCategory, '');
-  form.action = destination.origin + destination.pathname;
-  input.name = provider.parameter;
-  input.placeholder = activeCategory === 'web' ? 'What are you curious about?' : `Search ${activeCategory} with ${provider.name}`;
-  const parameter = $('#category-parameter');
-  parameter.disabled = !provider.categories?.[activeCategory];
-  parameter.name = provider.categoryParameter || '';
-  parameter.value = provider.categories?.[activeCategory] || '';
+async function toggleCatalogSave(id) {
+  if (pendingCatalogSaves.has(id)) return;
+  const shouldSave = !savedCatalog.includes(id);
+  pendingCatalogSaves.add(id);
+  try {
+    const result = await siteStore.update(latest => ({
+      items: shouldSave ? [id, ...latest] : latest.filter(savedId => savedId !== id),
+    }));
+    savedCatalog = siteStore.read();
+    localCatalog.syncSaved();
+    const message = shouldSave ? 'Site saved.' : 'Site removed from saved sites.';
+    notify(result.stored ? message : `${message} ${visitOnlyMessage}`);
+  } catch {
+    notify('Couldn’t update your saved sites. Try again.');
+  } finally {
+    pendingCatalogSaves.delete(id);
+  }
 }
-function setProvider(key, remember = true) {
-  if (!Object.hasOwn(providers, key)) return;
-  activeProvider = key;
-  if (remember) persist(storageKeys.provider, key);
-  $('#provider-name').textContent = providers[key].name;
-  $('#provider-symbol').textContent = providers[key].symbol;
-  $('#provider-symbol').className = `provider-dot ${key}`;
-  providerOptions.forEach((option) => {
-    option.setAttribute('aria-checked', String(option.dataset.provider === key));
-    option.tabIndex = -1;
-  });
-  updateSearchForm();
-}
-function setCategory(category, remember = true) {
-  if (!categoryNames.includes(category)) return;
-  activeCategory = category;
-  categoryButtons.forEach((button) => {
-    const selected = button.dataset.category === category;
-    button.classList.toggle('active', selected);
-    button.setAttribute('aria-pressed', String(selected));
-  });
-  updateSearchForm();
-  if (remember) persist(storageKeys.category, category);
-}
-function closeProviderMenu(restoreFocus = false) {
-  providerMenu.hidden = true;
-  providerToggle.setAttribute('aria-expanded', 'false');
-  if (restoreFocus) providerToggle.focus();
-}
-function openProviderMenu() {
-  providerMenu.hidden = false;
-  providerToggle.setAttribute('aria-expanded', 'true');
-  providerOptions.find((option) => option.dataset.provider === activeProvider).focus();
-}
-providerToggle.addEventListener('click', () => providerMenu.hidden ? openProviderMenu() : closeProviderMenu());
-providerToggle.addEventListener('keydown', (event) => {
-  if (['ArrowDown', 'ArrowUp'].includes(event.key)) { event.preventDefault(); openProviderMenu(); }
-});
-providerOptions.forEach((option) => option.addEventListener('click', () => { setProvider(option.dataset.provider); closeProviderMenu(true); }));
-providerMenu.addEventListener('keydown', (event) => {
-  const index = providerOptions.indexOf(document.activeElement);
-  const moves = { ArrowDown: (index + 1) % providerOptions.length, ArrowUp: (index + providerOptions.length - 1) % providerOptions.length, Home: 0, End: providerOptions.length - 1 };
-  if (Object.hasOwn(moves, event.key)) { event.preventDefault(); providerOptions[moves[event.key]].focus(); }
-  if (event.key === 'Escape') { event.preventDefault(); closeProviderMenu(true); }
-  if (event.key === 'Tab') closeProviderMenu(true);
-});
-providerMenu.addEventListener('focusout', (event) => {
-  if (!event.relatedTarget || !event.relatedTarget.closest('.provider-picker')) closeProviderMenu();
-});
-document.addEventListener('click', (event) => { if (!event.target.closest('.provider-picker')) closeProviderMenu(); });
 
-form.addEventListener('submit', (event) => {
-  input.value = input.value.trim();
-  clearButton.hidden = !input.value;
-  if (!input.value) { event.preventDefault(); input.focus(); return; }
-  updateSearchForm();
+function openAddress(destination, { name, opener } = {}) {
+  if (!destination) return;
+  activeAddress = { name: name || new URL(destination.url).hostname, url: destination.url };
+  addressOpener = opener || document.activeElement;
+  passingToShortcut = false;
+  $('#address-title').textContent = name || 'Open website';
+  addressPreview.value = destination.url;
+  $('#visit-address').href = destination.url;
+  $('#address-cleaned').hidden = !destination.removed;
+  $('#address-status').textContent = '';
+  addressDialog.showModal();
+  $('#address-title').focus({ preventScroll: true });
+}
+
+function suggestShortcut(site, opener) {
+  if (shortcuts.some(item => item.url === site.url)) {
+    notify('That website is already in your shortcuts.');
+    return;
+  }
+  openShortcutDialog(null, { suggested: site, opener });
+}
+
+$('#close-address').addEventListener('click', () => addressDialog.close());
+addressDialog.addEventListener('close', () => {
+  if (!addressDialog.open && !passingToShortcut && addressOpener?.isConnected) addressOpener.focus({ preventScroll: true });
 });
-input.addEventListener('input', () => { clearButton.hidden = !input.value; });
-clearButton.addEventListener('click', () => { input.value = ''; clearButton.hidden = true; input.focus(); });
-categoryButtons.forEach((button) => button.addEventListener('click', () => {
-  setCategory(button.dataset.category);
-  input.focus();
-}));
-$('#lucky-button').addEventListener('click', () => {
-  const ideas = ['beautiful places to visit', 'how do solar panels work', 'easy weeknight dinner ideas', 'the history of the internet', 'new things to learn today'];
-  if (!input.value.trim()) input.value = ideas[Math.floor(Math.random() * ideas.length)];
-  form.requestSubmit();
+$('#save-address').addEventListener('click', () => {
+  if (shortcuts.some(item => item.url === activeAddress.url)) {
+    $('#address-status').textContent = 'This website is already in your shortcuts.';
+    return;
+  }
+  passingToShortcut = true;
+  addressDialog.close();
+  suggestShortcut(activeAddress, addressOpener);
 });
-document.addEventListener('keydown', (event) => {
+$('#copy-address').addEventListener('click', async () => {
+  const address = addressPreview.value;
+  try {
+    await navigator.clipboard.writeText(address);
+    if (addressDialog.open && addressPreview.value === address) $('#address-status').textContent = 'Link copied.';
+  } catch {
+    if (!addressDialog.open || addressPreview.value !== address) return;
+    addressPreview.focus();
+    addressPreview.select();
+    $('#address-status').textContent = 'Copy the selected address.';
+  }
+});
+
+function clearSearchStatus() {
+  searchStatus.hidden = true;
+  searchStatus.textContent = '';
+  input.removeAttribute('aria-invalid');
+}
+function clearSearch() {
+  input.value = '';
+  clearButton.hidden = true;
+  clearSearchStatus();
+}
+form.addEventListener('submit', event => {
+  event.preventDefault();
   if (event.isComposing) return;
+  clearSearchStatus();
+  const text = input.value.trim();
+  if (!text) { input.focus(); return; }
+  const destination = parseAddressInput(text);
+  if (destination.kind === 'address') openAddress(destination, { opener: input });
+  else if (destination.kind === 'invalid') {
+    searchStatus.textContent = 'Enter a valid web address, such as example.com.';
+    searchStatus.hidden = false;
+    input.setAttribute('aria-invalid', 'true');
+    input.focus();
+  } else localCatalog.search(text);
+});
+input.addEventListener('input', () => {
+  clearButton.hidden = !input.value;
+  clearSearchStatus();
+});
+clearButton.addEventListener('click', () => {
+  clearSearch();
+  localCatalog.search('', { reveal: false });
+  input.focus();
+});
+$('#catalog').addEventListener('catalog-reset', clearSearch);
+$('#lucky-button').addEventListener('click', event => localCatalog.surprise(event.currentTarget));
+document.addEventListener('keydown', (event) => {
+  if (event.isComposing || document.querySelector('dialog[open]')) return;
   const typing = event.target.closest('input, textarea, select, [contenteditable]');
   const searchShortcut = (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) || (event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey) && !event.altKey);
-  if (searchShortcut && !dialog.open) { event.preventDefault(); input.focus(); input.select(); }
-  if (event.key === 'Escape' && !providerMenu.hidden) closeProviderMenu(true);
+  if (searchShortcut) { event.preventDefault(); input.focus(); input.select(); }
 });
 
 function makeLink(url, className) {
@@ -166,6 +203,7 @@ function makeLink(url, className) {
   link.href = url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
+  link.referrerPolicy = 'no-referrer';
   link.className = className;
   return link;
 }
@@ -265,6 +303,7 @@ function renderShortcuts() {
   $('#edit-shortcuts').textContent = editingShortcuts ? 'Done' : 'Edit';
   $('#edit-shortcuts').setAttribute('aria-pressed', String(editingShortcuts));
   $('#edit-shortcuts').hidden = false;
+  localCatalog.syncShortcuts();
   const add = $('#add-shortcut');
   add.hidden = shortcuts.length >= 8;
   if (focusedIndex >= 0) {
@@ -277,7 +316,8 @@ function renderShortcuts() {
   }
 }
 $('#edit-shortcuts').addEventListener('click', () => { editingShortcuts = !editingShortcuts; renderShortcuts(); });
-function openShortcutDialog(item = null) {
+function openShortcutDialog(item = null, { suggested, opener } = {}) {
+  shortcutOpener = opener || null;
   shortcutDialogSession++;
   shortcutSubmitting = false;
   $('#shortcut-form button[type="submit"]').disabled = false;
@@ -286,8 +326,8 @@ function openShortcutDialog(item = null) {
   $('#shortcut-dialog-title').textContent = item ? 'Make it yours.' : 'One less click.';
   $('#shortcut-dialog-description').textContent = item ? 'Update this shortcut without moving it from your launchpad.' : 'Add a favorite place to your everyday launchpad.';
   $('#shortcut-submit-label').textContent = item ? 'Save changes' : 'Add shortcut';
-  $('#shortcut-name').value = item?.name || '';
-  $('#shortcut-url').value = item?.url || '';
+  $('#shortcut-name').value = (item?.name || suggested?.name || '').slice(0, 32);
+  $('#shortcut-url').value = item?.url || suggested?.url || '';
   $('#shortcut-error').textContent = '';
   $('#shortcut-url').removeAttribute('aria-invalid');
   dialog.showModal();
@@ -298,7 +338,9 @@ dialog.addEventListener('close', () => {
   if (dialog.open) return;
   shortcutDialogSession++;
   const target = editingShortcut || $('#add-shortcut').hidden ? '#edit-shortcuts' : '#add-shortcut';
-  $(target).focus();
+  if (shortcutOpener?.isConnected) shortcutOpener.focus();
+  else $(target).focus();
+  shortcutOpener = null;
 });
 $('#close-dialog').addEventListener('click', () => dialog.close());
 $('#cancel-shortcut').addEventListener('click', () => dialog.close());
@@ -306,7 +348,7 @@ $('#shortcut-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   if (shortcutSubmitting) return;
   const name = $('#shortcut-name').value.trim();
-  const url = normalizeUrl($('#shortcut-url').value, true);
+  const url = cleanDestination(normalizeUrl($('#shortcut-url').value, true))?.url;
   if (!name || !url) {
     $('#shortcut-error').textContent = !name ? 'Give your shortcut a name.' : 'Enter a valid website address, such as https://example.com.';
     $('#shortcut-url').setAttribute('aria-invalid', String(!url));
@@ -319,7 +361,7 @@ $('#shortcut-form').addEventListener('submit', async (event) => {
   $('#shortcut-form button[type="submit"]').disabled = true;
   const result = await shortcutsStore.update((latest) => {
     if (!dialog.open || session !== shortcutDialogSession) return { items: latest, cancelled: true };
-    if ($('#shortcut-name').value.trim() !== name || normalizeUrl($('#shortcut-url').value, true) !== url) {
+    if ($('#shortcut-name').value.trim() !== name || cleanDestination(normalizeUrl($('#shortcut-url').value, true))?.url !== url) {
       return { items: latest, error: 'Your draft changed while waiting. Review it and save again.' };
     }
     const editingIndex = original ? latest.findIndex((item) => item.url === original.url) : -1;
@@ -339,7 +381,7 @@ $('#shortcut-form').addEventListener('submit', async (event) => {
   if (result.cancelled) return;
   if (result.error) { $('#shortcut-error').textContent = result.error; $('#shortcut-url').focus(); return; }
   dialog.close();
-  if ($('#add-shortcut').hidden) $('#edit-shortcuts').focus();
+  if (!shortcutOpener && $('#add-shortcut').hidden) $('#edit-shortcuts').focus();
   const message = original ? `${name} shortcut updated.` : `${name} added to your shortcuts.`;
   notify(result.stored ? message : visitOnlyMessage);
 });
@@ -410,16 +452,6 @@ function makeArticle(item, index) {
     description.className = 'daily-card-description';
     description.textContent = item.description;
     link.append(description);
-  }
-  if (index === 0 && !showSaved && item.thumbnail) {
-    const image = document.createElement('img');
-    image.src = item.thumbnail;
-    image.alt = '';
-    image.loading = 'lazy';
-    image.referrerPolicy = 'no-referrer';
-    image.className = 'article-image';
-    image.addEventListener('error', () => image.remove());
-    link.append(image);
   }
   const bottom = document.createElement('div');
   bottom.className = 'card-bottom';
@@ -501,7 +533,7 @@ function renderLoading() {
   cards.replaceChildren(message, grid);
 }
 function revealCollectionFocus(target = document.activeElement) {
-  if (!target || (!cards.contains(target) && !target.closest('.launchpad'))) return;
+  if (!target || (!cards.contains(target) && !target.closest('.launchpad, .catalog-section'))) return;
   target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   const message = $('#status-message');
   if (message.hidden) return;
@@ -626,26 +658,88 @@ async function loadDailyPicks() {
   }
   refreshing = false;
   refreshButton.disabled = false;
-  refreshButton.setAttribute('aria-label', 'Reload the latest published Wikipedia picks');
+  refreshButton.setAttribute('aria-label', 'Refresh the latest published Wikipedia picks');
   $('#refresh-label').textContent = 'Refresh';
   renderPicks();
 }
 
-window.addEventListener('storage', (event) => {
-  if (event.key === storageKeys.provider || event.key === null) {
-    const key = readRaw(storageKeys.provider);
-    setProvider(Object.hasOwn(providers, key) ? key : 'duckduckgo', false);
+const mediaToggle = $('#daily-media-enabled');
+mediaToggle.checked = media.getEnabled();
+mediaToggle.addEventListener('change', () => {
+  if (!media.setEnabled(mediaToggle.checked)) notify(visitOnlyMessage);
+  showcase.syncImage();
+});
+
+const backupStatus = $('#backup-status');
+const backupFile = $('#collection-file');
+const exportButton = $('#export-collections');
+const importButton = $('#import-collections');
+exportButton.addEventListener('click', () => {
+  try {
+    const shortcuts = shortcutsStore.read();
+    const saved = savedStore.read();
+    const sites = siteStore.read();
+    const json = serializeCollectionBackup({ shortcuts, saved, sites });
+    const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+    const download = document.createElement('a');
+    download.href = url;
+    download.download = 'turbobrowser-links.json';
+    document.body.append(download);
+    download.click();
+    download.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    backupStatus.textContent = `Exported ${shortcuts.length} shortcuts, ${sites.length} sites, and ${saved.length} saved reads.`;
+  } catch (error) {
+    backupStatus.textContent = error.message || 'Couldn’t download this backup.';
   }
-  if (event.key === storageKeys.category || event.key === null) {
-    const category = readRaw(storageKeys.category);
-    setCategory(categoryNames.includes(category) ? category : 'web', false);
+});
+importButton.addEventListener('click', () => backupFile.click());
+backupFile.addEventListener('change', async () => {
+  const file = backupFile.files[0];
+  if (!file) return;
+  importButton.disabled = true;
+  try {
+    if (file.size > MAX_COLLECTION_BACKUP_BYTES) throw new Error('Choose a backup under 512 KB.');
+    const backup = parseCollectionBackup(await file.text());
+    const imports = await Promise.allSettled([
+      shortcutsStore.update(latest => mergeShortcuts(latest, backup.shortcuts)),
+      savedStore.update(latest => mergeSavedArticles(latest, backup.saved)),
+      siteStore.update(latest => mergeSiteBookmarks(latest, backup.sites)),
+    ]);
+    shortcuts = shortcutsStore.read();
+    saved = savedStore.read();
+    savedCatalog = siteStore.read();
+    renderShortcuts();
+    updateSavedCounts();
+    renderPicks();
+    localCatalog.syncSaved();
+    const results = imports.map(entry => entry.status === 'fulfilled' ? entry.value : null);
+    const added = results.reduce((count, result) => count + (result?.added || 0), 0);
+    const skipped = results.reduce((count, result) => count + (result?.duplicates || 0) + (result?.overflow || 0), backup.invalid);
+    const details = [`Added ${added} ${added === 1 ? 'entry' : 'entries'}.`];
+    if (skipped) details.push(`Skipped ${skipped} invalid, duplicate, or excess entries.`);
+    if (results.includes(null)) details.push('Part of the backup could not be imported.');
+    if (results.some(result => result && !result.stored)) details.push(visitOnlyMessage);
+    backupStatus.textContent = details.join(' ');
+  } catch (error) {
+    backupStatus.textContent = error.message || 'Couldn’t import this backup.';
+  } finally {
+    backupFile.value = '';
+    importButton.disabled = false;
+  }
+});
+
+window.addEventListener('storage', (event) => {
+  if (media.applyStorageEvent(event)) {
+    mediaToggle.checked = media.getEnabled();
+    showcase.syncImage();
   }
   if (event.key === storageKeys.saved || event.key === null) { saved = savedStore.read(); updateSavedCounts(); renderPicks(); }
+  if (event.key === storageKeys.sites || event.key === null) { savedCatalog = siteStore.read(); localCatalog.syncSaved(); }
   if (event.key === storageKeys.shortcuts || event.key === null) { shortcuts = shortcutsStore.read(); renderShortcuts(); }
 });
-setProvider(activeProvider, false);
-setCategory(activeCategory, false);
 renderShortcuts();
 updateSavedCounts();
 setFeedFilter(window.location.hash === '#reading-list', false);
 loadDailyPicks();
+void registerOffline({ status: $('#offline-status') });

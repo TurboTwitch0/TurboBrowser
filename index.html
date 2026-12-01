@@ -3,20 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#f6f3eb" />
-    <meta name="description" content="Make room for curiosity. Search with your favorite engine, keep your places close, and save a good read. Your everyday web launchpad, with no account needed." />
+    <meta name="description" content="Search 90 handpicked websites, explore daily reads, and save useful links. TurboBrowser searches its own catalog right in your browser." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="TurboBrowser — Make room for curiosity" />
-    <meta property="og:description" content="Search your way. Keep your places close. Save a good read." />
+    <meta property="og:description" content="Find independent websites and good reads. Search locally and save your favorite links." />
     <meta property="og:url" content="https://turbobrowserv2.vercel.app/" />
     <meta property="og:image" content="https://turbobrowserv2.vercel.app/brand/social-preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://turbobrowserv2.vercel.app/" />
     <title>TurboBrowser — Make room for curiosity</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="brand.css" />
     <link rel="stylesheet" href="showcase.css" />
+    <link rel="stylesheet" href="catalog.css" />
+    <link rel="stylesheet" href="reader.css" />
     <script src="app.js" type="module"></script>
   </head>
   <body>
@@ -24,63 +28,56 @@
     <header class="topbar page-width">
       <a class="brand" href="./" aria-label="TurboBrowser home"><img class="brand-mark" src="favicon.svg" width="38" height="38" alt="" /><span>Turbo<span class="brand-light">Browser</span></span></a>
       <span class="header-note"><span aria-hidden="true">✳</span> A little more web. A little less noise.</span>
-      <nav class="header-nav" aria-label="Main navigation"><a href="#discover" id="discover-nav">Discover</a><a href="#reading-list" id="saved-nav">Reading list <span id="saved-count">0</span></a></nav>
+      <nav class="header-nav" aria-label="Main navigation"><a href="#catalog">Sites</a><a href="#reader">Reader</a><a href="#discover" id="discover-nav">Discover</a><a href="#reading-list" id="saved-nav">Reading list <span id="saved-count">0</span></a></nav>
     </header>
     <main class="page-width">
       <section class="hero" aria-labelledby="page-title">
         <div class="search-panel">
           <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> YOUR EVERYDAY LAUNCHPAD</p>
           <h1 id="page-title">Make room<br />for <span class="editorial-word">curiosity.</span></h1>
-          <p class="tagline">Search your way. Keep your places close.<br class="desktop-break" /> Save a good read.</p>
-          <nav class="quick-links" aria-label="Search categories">
-            <button type="button" data-category="web" class="category active" aria-pressed="true">Web</button>
-            <button type="button" data-category="images" class="category" aria-pressed="false">Images</button>
-            <button type="button" data-category="videos" class="category" aria-pressed="false">Videos</button>
-            <button type="button" data-category="news" class="category" aria-pressed="false">News</button>
-          </nav>
-          <form id="search-form" class="search-form" action="https://duckduckgo.com/" method="get" target="_blank" rel="noopener noreferrer">
-            <label class="visually-hidden" for="search-input">Search the web</label>
+          <p class="tagline">Find a good corner of the web. Search the catalog or enter a website address.</p>
+          <form id="search-form" class="search-form" autocomplete="off">
+            <label class="visually-hidden" for="search-input">Search the catalog or enter a website address</label>
             <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-            <input id="search-input" name="q" type="search" placeholder="What are you curious about?" autocomplete="off" maxlength="2000" />
-            <input id="category-parameter" type="hidden" disabled />
+            <input id="search-input" type="search" aria-describedby="search-status" placeholder="Try astronomy, design, or example.com…" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2048" />
             <button class="clear-button" id="clear-button" type="button" aria-label="Clear search" hidden>×</button>
-            <button class="submit-button" type="submit" aria-label="Search in a new tab"><span class="submit-copy">Search</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+            <button class="submit-button" type="submit" aria-label="Search catalog or open address"><span class="submit-copy">Search</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
           </form>
           <div class="search-tools">
-            <div class="provider-picker">
-              <button class="provider-toggle" id="provider-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="provider-menu"><span class="provider-dot" id="provider-symbol" aria-hidden="true">D</span><span id="provider-name">DuckDuckGo</span><span class="chevron" aria-hidden="true">⌄</span></button>
-              <div class="provider-menu" id="provider-menu" role="menu" aria-label="Choose a search provider" hidden>
-                <p class="menu-heading">SEARCH WITH</p>
-                <button type="button" role="menuitemradio" aria-checked="true" data-provider="duckduckgo" class="provider-option"><span class="provider-dot duckduckgo" aria-hidden="true">D</span>DuckDuckGo<span class="provider-check" aria-hidden="true">✓</span></button>
-                <button type="button" role="menuitemradio" aria-checked="false" data-provider="google" class="provider-option"><span class="provider-dot google" aria-hidden="true">G</span>Google<span class="provider-check" aria-hidden="true">✓</span></button>
-                <button type="button" role="menuitemradio" aria-checked="false" data-provider="yahoo" class="provider-option"><span class="provider-dot yahoo" aria-hidden="true">Y</span>Yahoo<span class="provider-check" aria-hidden="true">✓</span></button>
-                <button type="button" role="menuitemradio" aria-checked="false" data-provider="bing" class="provider-option"><span class="provider-dot bing" aria-hidden="true">b</span>Bing<span class="provider-check" aria-hidden="true">✓</span></button>
-              </div>
-            </div>
-            <button class="surprise-button" id="lucky-button" type="button"><span aria-hidden="true">✦</span> Surprise me <span aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
+            <span class="catalog-mode">Local search · <span id="catalog-size">90</span> sites</span>
+            <button class="surprise-button" id="lucky-button" type="button"><span aria-hidden="true">✦</span> Surprise me</button>
           </div>
-          <p class="search-note"><span class="note-arrow" aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span> Straight to your search engine. Opens in a new tab. <span class="keyboard-hint">Press <kbd>/</kbd> or <kbd>⌘ / Ctrl K</kbd> to search.</span></p>
+          <p id="search-status" class="search-note" role="status" hidden></p>
+          <p class="search-note">Search stays on your device. <span class="keyboard-hint">Press <kbd>/</kbd> or <kbd>⌘ / Ctrl K</kbd> to search.</span></p>
         </div>
         <aside class="launchpad" aria-labelledby="shortcuts-title">
           <div class="launchpad-heading"><div><p class="eyebrow">YOUR CORNER OF THE WEB</p><h2 id="shortcuts-title">Your usual stops.</h2></div><button class="text-button" id="edit-shortcuts" type="button" hidden>Edit</button></div>
           <div class="shortcuts" id="shortcuts">
             <a class="shortcut" href="https://www.wikipedia.org/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon">W</span><span>Wikipedia</span><span class="shortcut-arrow" aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-            <a class="shortcut" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon">Y</span><span>YouTube</span><span class="shortcut-arrow" aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+            <a class="shortcut" href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon">O</span><span>OpenStreetMap</span><span class="shortcut-arrow" aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
             <a class="shortcut" href="https://github.com/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon">G</span><span>GitHub</span><span class="shortcut-arrow" aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-            <a class="shortcut" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon">M</span><span>Gmail</span><span class="shortcut-arrow" aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+            <a class="shortcut" href="https://www.gutenberg.org/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon">P</span><span>Project Gutenberg</span><span class="shortcut-arrow" aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
           </div>
           <button class="add-shortcut" id="add-shortcut" type="button" hidden><span aria-hidden="true">+</span> Add a shortcut</button>
           <p class="local-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Kept in this browser. No account needed.</p>
         </aside>
       </section>
-      <section class="product-notes" aria-label="Made for your everyday web">
-        <a href="#search-input" class="product-note"><span class="note-number" aria-hidden="true">01</span><div><h2>Your engine. Your way.</h2><p>Four search engines. Web, images, videos, and news.</p></div><span class="note-link-arrow" aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-        <a href="#shortcuts-title" class="product-note"><span class="note-number" aria-hidden="true">02</span><div><h2>A shortcut to your day.</h2><p>Keep up to eight favorite places a click away.</p></div><span class="note-link-arrow" aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-        <a href="#discover" class="product-note"><span class="note-number" aria-hidden="true">03</span><div><h2>Good reads. Kept close.</h2><p>Discover Wikipedia picks. Bookmark what catches you.</p></div><span class="note-link-arrow" aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+      <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <div><p class="eyebrow">THE OPEN WEB</p><h2 id="catalog-title" tabindex="-1">Find your next favorite</h2><p>Handpicked sites for learning, making, and exploring.</p></div>
+          <div class="catalog-tools"><button id="catalog-saved" class="action-button" type="button" aria-pressed="false">Saved sites <span id="catalog-saved-count">0</span></button><button id="catalog-mix" class="action-button" type="button">Mix it up <span aria-hidden="true">↻</span></button></div>
+        </div>
+        <div id="catalog-topics" class="catalog-filters" role="group" aria-label="Filter catalog by topic"></div>
+        <p id="catalog-summary" role="status" aria-live="polite"></p>
+        <div id="catalog-grid" class="catalog-grid"></div>
+        <div id="catalog-empty" class="catalog-empty" hidden><p id="catalog-empty-message">No sites match. Try a simpler search or pick another topic.</p><button class="action-button" id="reset-catalog" type="button">Show all sites</button></div>
+        <button id="catalog-more" class="catalog-more action-button" type="button" hidden>Show more sites</button>
+        <noscript><p>Enable JavaScript to search the website catalog and save shortcuts.</p></noscript>
       </section>
+      <section id="reader" class="reader-library" aria-labelledby="reader-library-title"></section>
       <section class="daily-section" id="discover" aria-labelledby="daily-title">
         <span id="reading-list" class="reading-list-anchor" aria-hidden="true"></span>
-        <div class="daily-heading"><div><p class="eyebrow" id="daily-eyebrow">A FRESH PERSPECTIVE</p><h2 id="daily-title" tabindex="-1">A little discovery. Every day.</h2><p class="daily-description" id="daily-description">Featured and popular articles from Wikipedia.</p></div><div class="discovery-controls"><div class="feed-update"><span class="daily-date" id="daily-date"></span><button id="refresh-feed" class="refresh-feed" type="button" aria-label="Reload the latest published Wikipedia picks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7" /></svg><span id="refresh-label">Refresh</span></button></div><div class="feed-filters" role="group" aria-label="Show articles"><button class="feed-filter active" id="all-filter" type="button" aria-pressed="true">Fresh picks</button><button class="feed-filter" id="saved-filter" type="button" aria-pressed="false">Saved <span id="filter-count">0</span></button></div></div></div>
+        <div class="daily-heading"><div><p class="eyebrow" id="daily-eyebrow">A FRESH PERSPECTIVE</p><h2 id="daily-title" tabindex="-1">A little discovery. Every day.</h2><p class="daily-description" id="daily-description">Featured and popular articles from Wikipedia.</p></div><div class="discovery-controls"><div class="feed-update"><span class="daily-date" id="daily-date"></span><button id="refresh-feed" class="refresh-feed" type="button" aria-label="Refresh the latest published Wikipedia picks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7" /></svg><span id="refresh-label">Refresh</span></button></div><div class="feed-filters" role="group" aria-label="Show articles"><button class="feed-filter active" id="all-filter" type="button" aria-pressed="true">Fresh picks</button><button class="feed-filter" id="saved-filter" type="button" aria-pressed="false">Saved <span id="filter-count">0</span></button></div></div></div>
         <p id="feed-notice" class="feed-notice" role="status" hidden></p>
         <div id="reading-tools" class="reading-tools" hidden>
           <label class="saved-search-wrap" for="saved-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span class="visually-hidden">Search your saved reading list</span><input id="saved-search" type="search" placeholder="Find a saved read…" maxlength="200" autocomplete="off" /></label>
@@ -97,17 +94,39 @@
               <img id="showcase-image" class="showcase-image" alt="" loading="lazy" referrerpolicy="no-referrer" hidden />
             </article>
           </div>
-          <div class="showcase-controls"><span class="showcase-keyboard-hint">Take a different path <span aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></span><div class="showcase-navigation"><button id="showcase-prev" class="showcase-nav" type="button" aria-label="Previous reading pick"><span class="showcase-nav-arrow" aria-hidden="true">←</span><span>Prev</span></button><output id="showcase-count" aria-label="Reading pick position" aria-live="off">01 / 07</output><button id="showcase-next" class="showcase-nav" type="button" aria-label="Next reading pick"><span>Next</span><span class="showcase-nav-arrow" aria-hidden="true">→</span></button></div></div>
+          <div class="showcase-controls"><span class="showcase-keyboard-hint">Take a different path <span aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></span><div class="showcase-navigation"><button id="showcase-prev" class="showcase-nav" type="button" aria-label="Previous reading pick"><span class="showcase-nav-arrow" aria-hidden="true">←</span><span>Previous</span></button><output id="showcase-count" aria-label="Reading pick position" aria-live="off">01 / 07</output><button id="showcase-next" class="showcase-nav" type="button" aria-label="Next reading pick"><span>Next</span><span class="showcase-nav-arrow" aria-hidden="true">→</span></button></div></div>
           <p id="showcase-announcement" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
         </section>
         <p class="more-picks-heading" id="more-picks-label" hidden>MORE TO EXPLORE <span aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" style="transform:rotate(180deg)" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></p>
         <div class="daily-cards" id="daily-cards" aria-live="polite" aria-busy="true"><p class="daily-state">Loading fresh picks…</p></div>
         <noscript><p class="daily-state">Enable JavaScript to see daily picks, or <a href="https://en.wikipedia.org/wiki/Main_Page" target="_blank" rel="noopener noreferrer">explore Wikipedia</a>.</p></noscript>
       </section>
-      <section class="about-strip" id="about" aria-label="About TurboBrowser"><span class="about-icon" aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span><div><p class="eyebrow">LESS FRICTION. MORE FINDING.</p><h2>A good place to start.</h2><p>Your searches go straight to your provider. Your shortcuts and reading list stay in this browser. No account. TurboBrowser doesn’t keep a query history.</p></div><a href="#search-input" class="back-to-search">Find something good <span aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a></section>
+      <section class="about-strip" id="about" aria-labelledby="privacy-title">
+        <div><h2 id="privacy-title">Privacy and backups</h2><p>Catalog searches stay in this tab. Shortcuts and saved reads stay in this browser. Visiting another website shares your connection with that site.</p></div>
+        <div class="privacy-controls">
+          <label class="media-setting"><input id="daily-media-enabled" type="checkbox" /> Load Wikipedia thumbnails <small>Images connect directly to Wikimedia when enabled.</small></label>
+          <p id="offline-status" class="backup-status" role="status" hidden></p>
+          <div class="backup-controls">
+            <button id="export-collections" class="action-button" type="button">Export saved links</button>
+            <button id="import-collections" class="action-button" type="button">Import saved links</button>
+            <input id="collection-file" type="file" accept=".json,application/json" hidden />
+          </div>
+          <p id="backup-status" class="backup-status" role="status">Backup files include shortcuts, saved sites, and reading-list addresses.</p>
+        </div>
+      </section>
     </main>
     <footer class="footer page-width"><span>TurboBrowser <span class="footer-dot" aria-hidden="true">/</span> Make room for curiosity.</span><a href="https://www.wikipedia.org/" target="_blank" rel="noopener noreferrer">Discovery powered by Wikipedia <span aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a></footer>
     <p id="status-message" class="toast" role="status" hidden></p>
+    <dialog id="reader-dialog" class="reader-dialog" aria-labelledby="reader-dialog-title"></dialog>
+    <dialog id="address-dialog" class="address-dialog" aria-labelledby="address-title">
+      <div class="dialog-heading"><h2 id="address-title" tabindex="-1">Open website</h2><button id="close-address" class="icon-button" type="button" aria-label="Close website dialog">×</button></div>
+      <p>Opens in a new tab. The destination can see your connection.</p>
+      <label for="address-preview">Website address</label>
+      <input id="address-preview" type="text" readonly />
+      <p id="address-cleaned" hidden>Common tracking parameters were removed.</p>
+      <div class="dialog-actions"><a id="visit-address" class="action-button primary" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Visit website ↗</a><button id="save-address" class="action-button" type="button">Add shortcut</button><button id="copy-address" class="action-button" type="button">Copy link</button></div>
+      <p id="address-status" class="backup-status" role="status"></p>
+    </dialog>
     <dialog id="shortcut-dialog" aria-labelledby="shortcut-dialog-title">
       <form id="shortcut-form"><div class="dialog-heading"><h2 id="shortcut-dialog-title">One less click.</h2><button id="close-dialog" class="icon-button" type="button" aria-label="Close shortcut dialog">×</button></div><p id="shortcut-dialog-description">Add a favorite place to your everyday launchpad.</p><label for="shortcut-name">Name</label><input id="shortcut-name" name="name" maxlength="32" placeholder="e.g. My favorite site" required autofocus /><label for="shortcut-url">Website address</label><input id="shortcut-url" name="url" inputmode="url" placeholder="example.com" maxlength="2048" required aria-describedby="shortcut-error" /><p id="shortcut-error" class="field-error" role="alert"></p><div class="dialog-actions"><button class="action-button" id="cancel-shortcut" type="button">Cancel</button><button class="action-button primary" type="submit"><span id="shortcut-submit-label">Add shortcut</span> <span aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button></div></form>
     </dialog>
