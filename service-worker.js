@@ -2,7 +2,7 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `turbobrowser:${scope.pathname}:`;
 // Change this revision when the app shell changes so older tabs retain their full prior copy.
-const shellCache = `${cachePrefix}shell-v1`;
+const shellCache = `${cachePrefix}shell-v2`;
 const feedCache = `${cachePrefix}public-feed-v1`;
 const assetPaths = [
   'index.html',
@@ -50,7 +50,15 @@ async function latestPicks() {
   } finally {
     clearTimeout(timer);
   }
-  return (await cached(feedCache, picksURL)) || networkResponse || Response.error();
+  const saved = await cached(feedCache, picksURL);
+  if (!saved) return networkResponse || Response.error();
+
+  const headers = new Headers(saved.headers);
+  // The cached response body is already decoded.
+  headers.delete('content-encoding');
+  headers.delete('content-length');
+  headers.set('X-TurboBrowser-Feed-Source', 'cache');
+  return new Response(saved.body, { status: saved.status, statusText: saved.statusText, headers });
 }
 
 self.addEventListener('install', event => {

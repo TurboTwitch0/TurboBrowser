@@ -46,7 +46,7 @@ function createHost() {
     addEventListener(type, callback) { listeners.set(type, callback); },
   };
   return {
-    world: { self, URL, Request, Response, AbortController, fetch, caches, setTimeout, clearTimeout },
+    world: { self, URL, Request, Response, Headers, AbortController, fetch, caches, setTimeout, clearTimeout },
     requests,
     stores,
     setFetcher(callback) { fetcher = callback; },
@@ -116,4 +116,38 @@ test('offline worker keeps a private, complete app snapshot and last valid daily
   snapshot.delete(url('app.js'));
   await requestStatus();
   assert.equal(replies[1].ready, false, 'the worker only reports ready for a complete shell');
+});
+
+test('the daily feed identifies cached fallback and leaves successful retries unmarked', async () => {
+  const source = await readFile(new URL('../service-worker.js', import.meta.url), 'utf8');
+  const marker = 'X-TurboBrowser-Feed-Source';
+  const host = createHost();
+  vm.runInNewContext(source, host.world);
+
+  const offline = () => { throw new TypeError('Offline'); };
+  host.setFetcher(offline);
+  const unavailable = await host.request(picksPath);
+  assert.equal(unavailable.ok, false);
+  assert.equal(unavailable.headers.get(marker), null);
+
+  host.setFetcher(() => jsonResponse({ items: [{ title: 'Initial pick' }] }));
+  const initial = await host.request(picksPath);
+  assert.equal(initial.headers.get(marker), null);
+  assert.equal((await initial.json()).items[0].title, 'Initial pick');
+
+  host.setFetcher(offline);
+  const fallback = await host.request(picksPath);
+  assert.equal(fallback.ok, true);
+  assert.equal(fallback.headers.get(marker), 'cache');
+  assert.equal((await fallback.json()).items[0].title, 'Initial pick');
+
+  host.setFetcher(() => jsonResponse({ items: [{ title: 'Refreshed pick' }] }));
+  const refreshed = await host.request(picksPath);
+  assert.equal(refreshed.headers.get(marker), null);
+  assert.equal((await refreshed.json()).items[0].title, 'Refreshed pick');
+
+  host.setFetcher(() => new Response('Service unavailable', { status: 503 }));
+  const refreshedFallback = await host.request(picksPath);
+  assert.equal(refreshedFallback.headers.get(marker), 'cache');
+  assert.equal((await refreshedFallback.json()).items[0].title, 'Refreshed pick');
 });

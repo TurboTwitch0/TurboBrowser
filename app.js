@@ -508,7 +508,10 @@ function renderState(title, text, kind) {
     button.type = 'button';
     button.className = 'action-button primary';
     button.textContent = 'Try again';
-    button.addEventListener('click', () => { $('#daily-title').focus({ preventScroll: true }); loadDailyPicks(); });
+    button.addEventListener('click', () => {
+      $('#daily-title').focus({ preventScroll: true });
+      loadDailyPicks({ explicitRefresh: true });
+    });
     actions.append(button);
     const fallback = makeLink('https://en.wikipedia.org/wiki/Main_Page', 'action-button');
     fallback.textContent = 'Explore Wikipedia ↗';
@@ -619,9 +622,9 @@ window.addEventListener('hashchange', () => {
   setFeedFilter(window.location.hash === '#reading-list', false);
 });
 $('#saved-search').addEventListener('input', renderPicks);
-$('#refresh-feed').addEventListener('click', loadDailyPicks);
+$('#refresh-feed').addEventListener('click', () => loadDailyPicks({ explicitRefresh: true }));
 
-async function loadDailyPicks() {
+async function loadDailyPicks({ explicitRefresh = false } = {}) {
   if (refreshing) return;
   refreshing = true;
   const refreshButton = $('#refresh-feed');
@@ -646,10 +649,15 @@ async function loadDailyPicks() {
     if (!Number.isNaN(updated.valueOf())) {
       label.textContent = `Updated ${new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(updated)}`;
       label.title = `Last refreshed ${updated.toLocaleString()}`;
-      if (Date.now() - updated.valueOf() > 48 * 60 * 60 * 1000) feedMessage = 'Showing the last available picks. The next daily update may be delayed.';
     } else {
       label.textContent = 'Update time unavailable';
       label.removeAttribute('title');
+    }
+    if (explicitRefresh && response.headers.get('X-TurboBrowser-Feed-Source') === 'cache') {
+      feedMessage = 'Couldn’t refresh. Showing saved picks.';
+    }
+    if (Date.now() - updated.valueOf() > 48 * 60 * 60 * 1000) {
+      feedMessage = `${feedMessage || 'Showing the last available picks.'} The next daily update may be delayed.`;
     }
     feedState = 'ready';
   } catch {
