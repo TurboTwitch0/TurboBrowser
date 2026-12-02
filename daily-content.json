@@ -1,56 +1,56 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-01T02:21:30.672Z",
+  "updatedAt": "2026-12-02T10:57:23.798Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "Archie MacLaren",
-      "url": "https://en.wikipedia.org/wiki/Archie_MacLaren",
-      "description": "Archibald Campbell MacLaren was an English cricketer who captained the England cricket team at various times between 1898 and 1909. A right-handed batsman, he played 35 Test matches for England, as captain in 22 of those games, and led the team to defeat in four Ashes series against Australia. An amateur, MacLaren played first-class cricket for Lancashire, c",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/8/82/Archie_MacLaren.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "Chilean cruiser Esmeralda (1883)",
+      "url": "https://en.wikipedia.org/wiki/Chilean_cruiser_Esmeralda_(1883)",
+      "description": "The Chilean cruiser Esmeralda was the first protected cruiser, a ship type named for an arched armoured deck that protected vital areas such as propulsion machinery and ammunition magazines. The British shipbuilder Armstrong Mitchell constructed Esmeralda in the early 1880s, and it was hailed by the company's founder \"the swiftest and most powerfully armed c",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/4/49/Crucero_Esmeralda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
-      "kind": "In the news",
-      "title": "2026 Spanish general election",
-      "url": "https://en.wikipedia.org/wiki/2026_Spanish_general_election",
-      "description": "A general election was held in Spain on 29 November 2026 to elect the members of the 16th Cortes Generales under the Spanish Constitution of 1978. All 350 seats in the Congress of Deputies were up for election, as well as 209 of 267 seats in the Senate.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Alberto_N%C3%BA%C3%B1ez_Feij%C3%B3o_2025b_%28cropped%29.jpg/330px-Alberto_N%C3%BA%C3%B1ez_Feij%C3%B3o_2025b_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "Most read",
+      "title": "Michael Caine",
+      "url": "https://en.wikipedia.org/wiki/Michael_Caine",
+      "description": "Sir Michael Caine was an English actor. Known for his distinctive Cockney accent, he appeared in more than 130 films over a career that spanned eight decades and was a major figure in modern British culture. He received numerous awards including two Academy Awards, two BAFTA Awards, three Golden Globe Awards, a People's Choice Award, a Satellite Award and a ",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Actor_Michael_Caine_1967_%28JOKAHBL3E_H04-1%29_%28cropped2%29.tif/lossy-page1-330px-Actor_Michael_Caine_1967_%28JOKAHBL3E_H04-1%29_%28cropped2%29.tif.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "In the news",
-      "title": "2026 Copa Libertadores final",
-      "url": "https://en.wikipedia.org/wiki/2026_Copa_Libertadores_final",
-      "description": "The 2026 Copa Libertadores final was the decisive match of the 2026 Copa Libertadores, the 67th edition of South America's premier club association football tournament organized by CONMEBOL. The match was played by Brazilian club Palmeiras and Argentine team Estudiantes de La Plata on 28 November 2026 at Estadio Centenario in Montevideo, Uruguay.",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/9/9c/2026_Copa_Libertadores_final_%28Promotional_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "kind": "Most read",
+      "title": "Michael Caine filmography",
+      "url": "https://en.wikipedia.org/wiki/Michael_Caine_filmography",
+      "description": "Michael Caine (1933–2026), was an English actor who appeared in over 130 films and had multiple television appearances. Caine's acting career began in the 1950s, when he was cast in many small, often uncredited roles in British films. Caine gained recognition as one of the most famous actors of the 1960s through his breakthrough role in the film Zulu (1964).",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Michael_Caine_-_Viennale_2012_b_cropped.jpg/330px-Michael_Caine_-_Viennale_2012_b_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "In the news",
-      "title": "Results of the 2026 New Zealand general election",
-      "url": "https://en.wikipedia.org/wiki/Results_of_the_2026_New_Zealand_general_election",
-      "description": "This article summarises results of the 7 November 2026 New Zealand general election, including both party vote and electorate vote outcomes.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/2026_New_Zealand_general_election_%E2%80%93_Candidate_vote_share_of_elected_MPs_by_electorate.svg/330px-2026_New_Zealand_general_election_%E2%80%93_Candidate_vote_share_of_elected_MPs_by_electorate.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "Most read",
+      "title": "Haloti Ngata",
+      "url": "https://en.wikipedia.org/wiki/Haloti_Ngata",
+      "description": "Etuini Haloti Ngata was an American professional football player who was a defensive tackle in the National Football League (NFL) for thirteen seasons. He played college football for the Oregon Ducks, earning consensus All-American honors. Ngata was selected by the Baltimore Ravens in the first round of the 2006 NFL draft, and was voted to the Pro Bowl five ",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Haloti_Ngata_2009_%28cropped%29.jpg/330px-Haloti_Ngata_2009_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "In the news",
-      "title": "2025 Africa Cup of Nations final",
-      "url": "https://en.wikipedia.org/wiki/2025_Africa_Cup_of_Nations_final",
-      "description": "The final match of the 2025 Africa Cup of Nations, a men's association football tournament, was played on 18 January 2026 at the Prince Moulay Abdellah Stadium in Rabat, Morocco. It determined the winners of the 35th edition of Africa Cup of Nations, organised by the Confederation of African Football (CAF), and was contested between Senegal and Morocco.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Moulay_Abdellah_Stadium.jpg/330px-Moulay_Abdellah_Stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "Most read",
+      "title": "Warren Buffett",
+      "url": "https://en.wikipedia.org/wiki/Warren_Buffett",
+      "description": "Warren Edward Buffett was an American investor and philanthropist who was the chairman and CEO of the conglomerate holding company Berkshire Hathaway. As a result of his success, Buffett was dubbed \"the greatest investor of all time\". According to Forbes, Buffett's estimated net worth in 2026 stood at US$157.5 billion, making him the seventh-richest person i",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_%28cropped%29.jpg/330px-Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "On this day",
-      "title": "Vivianne Miedema",
-      "url": "https://en.wikipedia.org/wiki/Vivianne_Miedema",
-      "description": "Anna Margaretha Marina Astrid \"Vivianne\" Miedema is a Dutch professional footballer who plays as a striker or attacking midfielder for Women's Super League club Manchester City and the Netherlands national team. She previously played for Arsenal, Bayern Munich, and SC Heerenveen.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Miedemavliverpool.jpg/330px-Miedemavliverpool.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "Most read",
+      "title": "Shakira Caine",
+      "url": "https://en.wikipedia.org/wiki/Shakira_Caine",
+      "description": "Shakira, Lady Caine is a Guyanese and British former actress, fashion model and beauty pageant titleholder who competed at Miss World 1967, where she was second runner-up. She was married to English actor Michael Caine until his death in 2026.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Shakira_Caine_Allan_Warren_%28cropped%29.jpg/330px-Shakira_Caine_Allan_Warren_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "On this day",
-      "title": "1991 Ukrainian independence referendum",
-      "url": "https://en.wikipedia.org/wiki/1991_Ukrainian_independence_referendum",
-      "description": "A referendum on the Act of Declaration of Independence was held in Ukraine on 1 December 1991. An overwhelming majority of 92% of voters approved the declaration of independence made by the Verkhovna Rada on 24 August 1991. The public vote was held in response to the failed August coup and the New Union Treaty not being signed.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/1991_Ukrainian_independence_referendum_results.png/330px-1991_Ukrainian_independence_referendum_results.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "Most read",
+      "title": "Patricia Haines",
+      "url": "https://en.wikipedia.org/wiki/Patricia_Haines",
+      "description": "Patricia Haines was an English actress, best known for her television work. She was married to Michael Caine from 1954 to 1958.",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/4/47/Actress_Patricia_Haines.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     }
   ]
 }
