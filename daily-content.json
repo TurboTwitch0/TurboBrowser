@@ -1,13 +1,14 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-03T15:06:03.102Z",
+  "updatedAt": "2026-12-04T20:55:35.846Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "Forever & Always",
-      "url": "https://en.wikipedia.org/wiki/Forever_%26_Always",
-      "description": "\"Forever & Always\" is a song written and recorded by the American singer-songwriter Taylor Swift for her second studio album, Fearless (2008). Inspired by her relationship with Joe Jonas, which lasted for several months in 2008, the lyrics are about an abrupt breakup that leaves the narrator angered and confused. Produced by Swift and Nathan Chapman, \"Foreve"
+      "title": "Crocodylia",
+      "url": "https://en.wikipedia.org/wiki/Crocodylia",
+      "description": "Crocodylia or Crocodilia is an order of semiaquatic, predatory reptiles that are known as crocodilians. The order includes the true crocodiles, the alligators and caimans, and the gharial and false gharial. Although the term \"crocodiles\" is sometimes used to refer to all these families, the term \"crocodilians\" is less ambiguous. Crocodilians appeared 83.5 mi",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Crocodilia_montage.jpg/960px-Crocodilia_montage.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
@@ -20,36 +21,36 @@
       "kind": "Most read",
       "title": "Michael Caine",
       "url": "https://en.wikipedia.org/wiki/Michael_Caine",
-      "description": "Sir Michael Caine was an English actor. Known for his distinctive Cockney accent, he appeared in more than 130 films over a career that spanned nine decades and was a major figure in British culture. He received numerous awards, including two Academy Awards, two BAFTA Awards, three Golden Globe Awards, a People's Choice Award, a Satellite Award and a Screen ",
+      "description": "Sir Michael Caine was an English actor. Known for his distinctive leading man roles, he acted in more than 130 films over a career that spanned nine decades and was a major figure in British culture. His accolades include two Academy Awards, an Actor Award, two BAFTA Awards and three Golden Globe Awards as well as nominations for three Emmy Awards. Caine was",
       "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Michael_Caine_1967_further_crop.tif/lossless-page1-330px-Michael_Caine_1967_further_crop.tif.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "kind": "Most read",
+      "title": "Prairie madness",
+      "url": "https://en.wikipedia.org/wiki/Prairie_madness",
+      "description": "Prairie madness or prairie fever was an affliction that affected European settlers in the Great Plains during their migration to, and settlement of, the prairies of Canada and the Western United States in the 19th century. Settlers moving from urbanized or relatively settled areas in the East faced the risk of mental breakdown caused by the harsh living cond",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/A_Typical_Iowa_Prairie_-_History_of_Iowa.jpg/330px-A_Typical_Iowa_Prairie_-_History_of_Iowa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "kind": "Most read",
+      "title": "Chi McBride",
+      "url": "https://en.wikipedia.org/wiki/Chi_McBride",
+      "description": "Kenneth \"Chi\" McBride was an American actor. He appeared in several films, where he was known primarily as a character actor, and in television, where he had numerous starring roles.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Chi_McBride_2.jpg/330px-Chi_McBride_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
       "title": "Shakira Caine",
       "url": "https://en.wikipedia.org/wiki/Shakira_Caine",
-      "description": "Shakira Caine, Lady Caine is a Guyanese and British former actress, fashion model and beauty pageant titleholder who competed at Miss World 1967, where she was second runner-up. She was married to English actor Sir Michael Caine until his death in 2026.",
+      "description": "Shakira, Lady Caine, is a Guyanese and British former actress, fashion model and beauty pageant titleholder who competed at Miss World 1967, where she was second runner-up. She was married to English actor Michael Caine until his death in 2026.",
       "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Shakira_Caine_Allan_Warren_%28cropped%29.jpg/330px-Shakira_Caine_Allan_Warren_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
-      "title": "Michael Caine filmography",
-      "url": "https://en.wikipedia.org/wiki/Michael_Caine_filmography",
-      "description": "Sir Michael Caine (1933–2026) was an English actor who appeared in over 130 films and had multiple television appearances. Caine's acting career began in the 1950s, when he was cast in many small, often uncredited roles in British films. Caine gained recognition as one of the most famous actors of the 1960s through his breakthrough role in the film Zulu (196",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Michael_Caine_-_Viennale_2012_b_cropped.jpg/330px-Michael_Caine_-_Viennale_2012_b_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "kind": "Most read",
-      "title": "Susan Buffett",
-      "url": "https://en.wikipedia.org/wiki/Susan_Buffett",
-      "description": "Susan Thompson Buffett was an American activist for the causes of civil rights, abortion rights and birth control, and the first wife of investor Warren Buffett. She was a director of Berkshire Hathaway, owning 2.2 percent of the company worth about $3 billion at the time of her death, making her the 153rd richest person in the world. Buffett was also presid",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/90/Susan_Buffet_interview_clip.jpg/330px-Susan_Buffet_interview_clip.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "kind": "Most read",
-      "title": "Patricia Haines",
-      "url": "https://en.wikipedia.org/wiki/Patricia_Haines",
-      "description": "Patricia Haines was an English actress, best known for her television work. She was married to Michael Caine from 1954 to 1958.",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/4/47/Actress_Patricia_Haines.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "Jensen Huang",
+      "url": "https://en.wikipedia.org/wiki/Jensen_Huang",
+      "description": "Jen-Hsun \"Jensen\" Huang is a Taiwanese and American electrical engineer and business executive who is the co-founder, president, and chief executive officer (CEO) of Nvidia, one of the world's most valuable companies. As of December 2026, Forbes estimates his net worth at US$132.4 billion, making him the 13th-wealthiest person in the world.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Jensen_Huang_Stanford_2026-04-30_010_%28cropped%29.jpg/330px-Jensen_Huang_Stanford_2026-04-30_010_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     }
   ]
 }
