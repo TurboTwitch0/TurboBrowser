@@ -4,10 +4,10 @@
 
 ## Get around
 
-- **Search:** Enter a topic, title, or URL. `/` or `Ctrl+K` / `Cmd+K` brings you back to the search box. Use **Filter sites** to search within a topic or your saved sites. Searches stay in the current tab and out of the address bar.
+- **Search:** Enter a topic, title, or URL. `/` brings you back to the search box. `Ctrl+K` / `Cmd+K` opens **Quick launch** for sites, shortcuts, and actions. Use arrow keys and Enter to choose. Use **Filter sites** to search within a topic or your saved sites. Searches stay in the current tab and out of the address bar.
 - **Open a website:** The address dialog shows the full destination before opening a new tab. Visit, copy a link with common tracking parameters removed, or add it to your launchpad. Catalog previews also show related sites when they share a specific topic.
 - **Save a site:** Keep a catalog site in **Saved sites** and sort by recently saved, name, or topic. Open **Reading list** to find saved Wikipedia picks. Your existing shortcuts and reading list are preserved.
-- **Read here:** Search or filter the 10 bundled Reader pieces, and change the text size in the reading dialog. Each piece has attribution and a source link. The article opens without contacting the source website.
+- **Read here:** Search or filter the 10 bundled Reader pieces, and change the text size in the reading dialog. Each built-in piece has attribution and a source link. Use **Import article** for a saved HTML or text file up to 2 MB. Mozilla Readability extracts the article from HTML on your device. The imported text stays in the current tab until you reload or close it.
 - **Move your saves:** Import or export a JSON backup in **Privacy and backups**. It includes catalog site IDs plus shortcut and reading-list addresses. Imports merge into your existing collections and accept older backups.
 - **Use offline:** After the app prepares its offline copy, you can reopen the catalog and Reader without a connection. A stalled page request can fall back to the saved copy after about 2.5 seconds. Previously downloaded daily picks may still be available. External destinations require a connection.
 
@@ -21,7 +21,7 @@ If a saved collection contains unreadable JSON, TurboBrowser keeps that original
 
 ## Run and check locally
 
-Serve the repository root over HTTP. No build step, application package dependencies, or API keys are required.
+Serve the repository root over HTTP. The checked-in browser modules keep routine hosting and local use static. No API keys are required.
 
 ```sh
 python3 -m http.server 8000
@@ -29,9 +29,12 @@ node --test tests/*.test.mjs
 node --check app.js
 ```
 
+Catalog search uses Orama. Quick launch uses cmdk and its bundled React runtime. Reader imports use Mozilla Readability. To regenerate the three browser modules after changing their source or dependencies, run `npm ci` and `npm run build:vendor`. The [third-party notices](vendor/THIRD-PARTY-NOTICES.txt) list the bundled packages and licenses.
+
 Optional browser regressions use Playwright and Chromium. Set `CHROMIUM_PATH` to select the executable.
 
 ```sh
+node scripts/browser-integrations-check.cjs
 TURBO_TEST_URL=http://127.0.0.1:8000/ node scripts/catalog-browser-check.cjs
 TURBO_TEST_URL=http://127.0.0.1:8000/ node scripts/collection-recovery-check.cjs
 TURBO_TEST_URL=http://127.0.0.1:8000/ node scripts/reading-navigation-check.cjs

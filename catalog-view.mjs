@@ -179,14 +179,15 @@ export function createCatalogView({ root, openSite, openReader, addShortcut, has
   });
 
   more.addEventListener('click', () => showMore({ focus: true }));
-  savedFilter.addEventListener('click', () => {
-    savedOnly = !savedOnly;
+  function setSavedView(enabled) {
+    savedOnly = enabled;
     filterInput.value = '';
     query = '';
     topic = 'All';
     root.dispatchEvent(new Event('catalog-reset'));
     render();
-  });
+  }
+  savedFilter.addEventListener('click', () => setSavedView(!savedOnly));
   root.querySelector('#reset-catalog').addEventListener('click', () => {
     root.dispatchEvent(new Event('catalog-reset'));
     savedOnly = false;
@@ -218,5 +219,11 @@ export function createCatalogView({ root, openSite, openReader, addShortcut, has
   }
 
   render();
-  return { search, surprise, syncShortcuts, syncSaved };
+  return {
+    search, surprise, syncShortcuts, syncSaved,
+    showSavedSites() {
+      if (!savedOnly) setSavedView(true);
+      heading.focus();
+    },
+  };
 }

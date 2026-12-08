@@ -1,0 +1,316 @@
+/* A compact keyboard launcher in TurboBrowser's warm, local-first palette. */
+.command-menu {
+  position: fixed;
+  inset: 0 0 auto;
+  width: min(570px, calc(100% - 32px));
+  max-width: none;
+  max-height: min(640px, calc(90dvh - 20px));
+  margin: max(20px, 10dvh) auto 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #c7cfbb;
+  border-radius: 18px;
+  color: var(--ink, #1b2940);
+  background: #fffdf5;
+  box-shadow: 0 24px 80px #1b29403d, 0 5px 0 #dce0ce;
+}
+
+.command-menu[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.command-menu::backdrop {
+  background: #1b294080;
+  backdrop-filter: blur(3px);
+}
+
+.command-menu [cmdk-root] {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.command-menu-heading {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 13px 8px 20px;
+}
+
+.command-menu .command-menu-title {
+  margin: 0;
+  color: #526149;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+.command-menu-close {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-width: 58px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #4c6043;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.command-menu-close:hover {
+  border-color: #d0d8c3;
+  background: #edf1e4;
+}
+
+.command-menu [cmdk-input] {
+  display: block;
+  flex-shrink: 0;
+  width: calc(100% - 32px);
+  min-width: 0;
+  min-height: 50px;
+  margin: 0 16px 10px;
+  padding: 12px 14px;
+  border: 1px solid #b9c5ab;
+  border-radius: 10px;
+  color: var(--ink, #1b2940);
+  background: #f5f5eb;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  caret-color: #a84b25;
+}
+
+.command-menu [cmdk-input]::placeholder {
+  color: #65715c;
+  opacity: 1;
+}
+
+.command-menu [cmdk-input]:focus {
+  border-color: #275cd4;
+  outline: 2px solid #275cd4;
+  outline-offset: 1px;
+  background: #fffefa;
+}
+
+.command-menu [cmdk-list] {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 390px;
+  padding: 0 10px 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #acbc9c transparent;
+}
+
+.command-menu [cmdk-group-heading] {
+  padding: 12px 12px 8px;
+  color: #626b55;
+  font-size: 11px;
+  line-height: 1.6;
+  font-weight: 750;
+  letter-spacing: .95px;
+  text-transform: uppercase;
+}
+
+.command-menu [cmdk-group] + [cmdk-group] {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid #e0e5d4;
+}
+
+.command-menu [cmdk-item] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+  min-height: 50px;
+  margin: 3px 0;
+  padding: 11px 13px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--ink, #1b2940);
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+}
+
+.command-menu [cmdk-item][data-selected='true'] {
+  border-color: #aec59c;
+  background: #e0edd7;
+  box-shadow: inset 3px 0 0 #a94b26;
+}
+
+.command-menu [cmdk-item][data-disabled='true'] {
+  color: #6f7867;
+  opacity: .65;
+  cursor: default;
+}
+
+.command-menu-label {
+  flex: 1 1 0;
+  min-width: 0;
+  color: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.command-menu-detail {
+  flex: 0 1 auto;
+  max-width: 44%;
+  min-width: 0;
+  color: #5b6a51;
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: 400;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.command-menu [cmdk-empty] {
+  padding: 32px 18px;
+  color: #5a6850;
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.command-menu-footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 15px;
+  margin: 0;
+  padding: 12px 20px;
+  border-top: 1px solid #dce2cf;
+  color: #606c54;
+  background: #f0f2e6;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.command-menu-footer > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.command-menu kbd,
+.command-menu-trigger kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 1px 5px;
+  border: 1px solid #c4ceba;
+  border-radius: 4px;
+  color: #526148;
+  background: #fffdf5;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.command-menu :focus-visible,
+.command-menu-trigger:focus-visible {
+  outline: 3px solid #275cd4;
+  outline-offset: 2px;
+}
+
+.command-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 1px solid #c4ceba;
+  border-radius: 9px;
+  color: #405737;
+  background: #fffdf5;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.command-menu-trigger:hover {
+  border-color: #a1b690;
+  background: #e8efdc;
+}
+
+@media (max-width: 480px) {
+  .command-menu {
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+    margin-top: 12px;
+    border-radius: 14px;
+  }
+
+  .command-menu-heading {
+    padding-left: 16px;
+  }
+
+  .command-menu [cmdk-input] {
+    width: calc(100% - 24px);
+    margin-inline: 12px;
+    padding-inline: 12px;
+  }
+
+  .command-menu [cmdk-list] {
+    max-height: 420px;
+    padding-inline: 8px;
+  }
+
+  .command-menu [cmdk-item] {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 2px;
+    min-height: 50px;
+    padding-block: 10px;
+  }
+
+  .command-menu-label,
+  .command-menu-detail {
+    flex: none;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .command-menu-footer {
+    gap: 6px 11px;
+    padding-inline: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .command-menu,
+  .command-menu *,
+  .command-menu-trigger {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

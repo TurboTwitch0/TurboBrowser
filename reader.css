@@ -6,6 +6,11 @@
 }
 
 .reader-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px 24px;
   margin-bottom: 20px;
 }
 
@@ -21,6 +26,30 @@
   color: var(--muted, #62675f);
   font-size: .9rem;
   line-height: 1.55;
+}
+
+.reader-import {
+  max-width: min(100%, 320px);
+}
+
+.reader-import-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reader-heading .reader-import-help,
+.reader-heading .reader-import-status {
+  margin: 5px 0 0;
+  font-size: .8rem;
+}
+
+.reader-heading .reader-import-status {
+  color: #3e5346;
+}
+
+.reader-import-status:empty {
+  margin: 0;
 }
 
 .reader-filters {
@@ -166,6 +195,7 @@
 
 .reader-toggle,
 .reader-clear,
+.reader-import-button,
 .reader-close,
 .reader-source-link {
   display: inline-flex;
@@ -189,9 +219,14 @@
 
 .reader-toggle:hover,
 .reader-clear:hover,
+.reader-import-button:hover,
 .reader-close:hover,
 .reader-source-link:hover {
   background: #e6eee2;
+}
+
+.reader-import-button[aria-disabled='true'] {
+  cursor: progress;
 }
 
 .reader-dialog {
@@ -275,7 +310,12 @@
   overflow-wrap: anywhere;
 }
 
-.reader-verse p {
+.reader-title + .reader-content {
+  margin-top: 20px;
+}
+
+.reader-verse p,
+.reader-imported-text p {
   white-space: pre-line;
 }
 

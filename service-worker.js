@@ -2,14 +2,15 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `turbobrowser:${scope.pathname}:`;
 // Change this revision when the app shell changes so older tabs retain their full prior copy.
-const shellCache = `${cachePrefix}shell-v6`;
+const shellCache = `${cachePrefix}shell-v7`;
 const feedCache = `${cachePrefix}public-feed-v1`;
 const assetPaths = [
   'index.html',
-  'styles.css', 'brand.css', 'showcase.css', 'catalog.css', 'reader.css',
+  'styles.css', 'brand.css', 'showcase.css', 'catalog.css', 'reader.css', 'command-menu.css',
   'app.js', 'browser-core.mjs', 'catalog.mjs', 'catalog-order.mjs', 'catalog-search.mjs', 'catalog-view.mjs',
   'collection-backup.mjs', 'collection-store.mjs', 'daily-media.mjs',
-  'reader-content.mjs', 'reader-library.mjs', 'reader.mjs', 'related-sites.mjs', 'showcase.mjs', 'offline.mjs',
+  'reader-content.mjs', 'reader-import.mjs', 'reader-library.mjs', 'reader.mjs', 'related-sites.mjs', 'showcase.mjs', 'offline.mjs',
+  'vendor/command-menu.mjs', 'vendor/orama.mjs', 'vendor/readability.mjs',
   'manifest.webmanifest', 'favicon.svg', 'brand/icon-orange-512.svg',
 ];
 const shellURLs = new Set(assetPaths.map(path => new URL(path, scope).href));

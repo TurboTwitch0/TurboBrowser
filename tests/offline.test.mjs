@@ -93,7 +93,7 @@ test('offline worker keeps a private, complete app snapshot and last valid daily
   await host.dispatch('install');
   await host.dispatch('activate');
   const snapshot = [...host.stores.values()].find(entries => entries.has(url('index.html')));
-  for (const asset of ['app.js', 'catalog.mjs', 'reader-content.mjs', 'offline.mjs', 'styles.css', 'manifest.webmanifest']) {
+  for (const asset of ['app.js', 'catalog.mjs', 'reader-content.mjs', 'offline.mjs', 'styles.css', 'manifest.webmanifest', 'vendor/command-menu.mjs', 'vendor/orama.mjs', 'vendor/readability.mjs']) {
     assert.ok(snapshot.has(url(asset)), `${asset} is available with the offline entry point`);
   }
   const readAsset = address => readFile(new URL(address.slice(scope.href.length), new URL('../', import.meta.url)), 'utf8');

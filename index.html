@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="showcase.css" />
     <link rel="stylesheet" href="catalog.css" />
     <link rel="stylesheet" href="reader.css" />
+    <link rel="stylesheet" href="command-menu.css" />
     <script src="app.js" type="module"></script>
   </head>
   <body>
@@ -45,10 +46,11 @@
           </form>
           <div class="search-tools">
             <span class="catalog-mode">Local search · <span id="catalog-size">120</span> sites</span>
+            <button class="action-button" id="command-menu-trigger" type="button" aria-haspopup="dialog" title="Ctrl+K or Command+K">Quick launch</button>
             <button class="surprise-button" id="lucky-button" type="button"><span aria-hidden="true">✦</span> Surprise me</button>
           </div>
           <p id="search-status" class="search-note" role="status" hidden></p>
-          <p class="search-note">Search stays on your device. <span class="keyboard-hint">Press <kbd>/</kbd> or <kbd>⌘ / Ctrl K</kbd> to search.</span></p>
+          <p class="search-note">Search stays on your device. <span class="keyboard-hint">Press <kbd>/</kbd> to search or <kbd>⌘ / Ctrl K</kbd> to open Quick launch.</span></p>
         </div>
         <aside class="launchpad" aria-labelledby="shortcuts-title">
           <div class="launchpad-heading"><div><p class="eyebrow">YOUR CORNER OF THE WEB</p><h2 id="shortcuts-title">Your usual stops.</h2></div><button class="text-button" id="edit-shortcuts" type="button" hidden>Edit</button></div>
@@ -125,6 +127,7 @@
     </main>
     <footer class="footer page-width"><span>TurboBrowser <span class="footer-dot" aria-hidden="true">/</span> Make room for curiosity.</span><a href="https://www.wikipedia.org/" target="_blank" rel="noopener noreferrer">Discovery powered by Wikipedia <span aria-hidden="true"><svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a></footer>
     <p id="status-message" class="toast" role="status" hidden></p>
+    <dialog id="command-menu" class="command-menu"></dialog>
     <dialog id="reader-dialog" class="reader-dialog" aria-labelledby="reader-dialog-title"></dialog>
     <dialog id="address-dialog" class="address-dialog" aria-labelledby="address-title">
       <div class="dialog-heading"><h2 id="address-title" tabindex="-1">Open website</h2><button id="close-address" class="icon-button" type="button" aria-label="Close website dialog">×</button></div>

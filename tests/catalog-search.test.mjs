@@ -39,6 +39,20 @@ test('topic filtering applies before text matching, with stable unsearched order
   assert.notEqual(result, catalog);
 });
 
+test('full-text matches can span fields but stay within the requested collection', () => {
+  const typography = rankCatalog(catalog, 'design: typography', 'Design');
+  assert.ok(ids(typography).includes('typewolf'));
+  assert.ok(typography.every(site => site.category === 'Design' && site.tags.includes('typography')));
+
+  const saved = catalog.filter(site => ['cosmos', 'nealfun', 'typewolf'].includes(site.id));
+  assert.deepEqual(ids(rankCatalog(saved, 'design: typography', 'Design')), ['typewolf']);
+  assert.deepEqual(rankCatalog(saved, 'radio garden'), []);
+
+  const sameRelevance = { name:'Reference Desk', domain:'reference.example', description:'A catalog of journals.', category:'Learning', tags:['journals'] };
+  const sorted = [{ ...sameRelevance, id:'second' }, { ...sameRelevance, id:'first' }];
+  assert.deepEqual(ids(rankCatalog(sorted, 'reference desk')), ['second', 'first']);
+});
+
 test('short prefixes and simple plurals match, with conservative typo fallback', () => {
   const studio = { id:'studio', name:'Café d’Art', domain:'studio.example', description:'A collection of prints.', category:'Design', tags:['story', 'class'] };
   assert.deepEqual(rankCatalog([studio], "cafe d'art"), [studio]);

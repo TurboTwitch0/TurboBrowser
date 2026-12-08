@@ -1,0 +1,2 @@
+# Browser modules generated from the exact npm lockfile.
+vendor/*.mjs linguist-generated=true -whitespace

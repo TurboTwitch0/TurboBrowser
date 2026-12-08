@@ -1,5 +1,6 @@
 import { cleanDestination, parseAddressInput, normalizeUrl, normalizeArticle, normalizeShortcuts } from './browser-core.mjs';
 import { catalog } from './catalog.mjs';
+import { rankCatalog } from './catalog-search.mjs';
 import { relatedSites } from './related-sites.mjs';
 import { createCatalogView } from './catalog-view.mjs';
 import { createReaderLibrary } from './reader-library.mjs';
@@ -257,11 +258,83 @@ clearButton.addEventListener('click', () => {
 });
 $('#catalog').addEventListener('catalog-reset', clearSearch);
 $('#lucky-button').addEventListener('click', event => localCatalog.surprise(event.currentTarget));
-document.addEventListener('keydown', (event) => {
-  if (event.isComposing || document.querySelector('dialog[open]')) return;
+const commandDialog = $('#command-menu');
+const commandTrigger = $('#command-menu-trigger');
+let commandMenu;
+let openingCommandMenu = false;
+
+function focusHeading(selector) {
+  const heading = $(selector);
+  heading.tabIndex = -1;
+  heading.focus();
+}
+
+function getCommands(value) {
+  const query = value.trim().slice(0, 200);
+  const actions = [
+    { id: 'search', label: 'Search the catalog', detail: 'Focus the address bar', run: () => input.focus() },
+    { id: 'sites', label: 'Browse sites', detail: 'Open the directory', run: () => focusHeading('#catalog-title') },
+    { id: 'saved', label: 'Saved sites', detail: 'Find your bookmarks', run: () => localCatalog.showSavedSites() },
+    { id: 'reader', label: 'Open Reader', detail: 'Find a read or import an article', run: () => focusHeading('#reader-library-title') },
+    { id: 'reading-list', label: 'Reading list', detail: 'Open saved daily picks', run: () => { setFeedFilter(true); focusHeading('#daily-title'); } },
+  ];
+  const searchTerms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = (...fields) => searchTerms.every(term => fields.some(field => field.toLowerCase().includes(term)));
+  const actionCommands = actions.filter(action => matches(action.label, action.detail)).map(action => ({ ...action, group: 'Actions' }));
+  const shortcutCommands = shortcuts.filter(shortcut => matches(shortcut.name, shortcut.url)).slice(0, 4).map(shortcut => ({
+    id: `shortcut:${shortcut.url}`, group: 'Shortcuts', label: shortcut.name, detail: new URL(shortcut.url).hostname,
+    run: opener => openAddress(cleanDestination(shortcut.url), { opener }),
+  }));
+  const siteCommands = rankCatalog(catalog, query).slice(0, query ? 6 : 3).map(site => ({
+    id: `site:${site.id}`, group: 'Sites', label: site.name, detail: site.domain,
+    run: opener => openCatalogAddress(site, opener),
+  }));
+  const destination = parseAddressInput(query);
+  if (destination.kind === 'address' && !siteCommands.length && !shortcutCommands.length) {
+    return [{ id: 'address', group: 'Address', label: 'Open website address', detail: new URL(destination.url).hostname,
+      run: opener => openAddress(destination, { opener }) }];
+  }
+  // Typed queries favor destinations. The empty menu provides a map of the app.
+  return query ? [...shortcutCommands, ...siteCommands, ...actionCommands] : [...actionCommands, ...shortcutCommands, ...siteCommands];
+}
+
+async function toggleCommandMenu(opener) {
+  if (commandMenu?.isOpen()) {
+    commandMenu.close();
+    return;
+  }
+  if (openingCommandMenu || document.querySelector('dialog[open]')) return;
+  openingCommandMenu = true;
+  try {
+    if (!commandMenu) {
+      const { createCommandMenu } = await import('./vendor/command-menu.mjs');
+      commandMenu = createCommandMenu({ dialog: commandDialog, getCommands });
+    }
+    if (!document.querySelector('dialog[open]')) commandMenu.open(opener);
+  } catch {
+    input.focus();
+    notify('Quick launch couldn’t open. You can still search here.');
+  } finally {
+    openingCommandMenu = false;
+  }
+}
+
+commandTrigger.addEventListener('click', () => toggleCommandMenu(commandTrigger));
+document.addEventListener('keydown', event => {
+  if (event.isComposing) return;
+  const openDialog = document.querySelector('dialog[open]');
+  const launchShortcut = event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey;
+  if (launchShortcut && (!openDialog || openDialog === commandDialog)) {
+    event.preventDefault();
+    if (!event.repeat) void toggleCommandMenu(document.activeElement);
+    return;
+  }
   const typing = event.target.closest('input, textarea, select, [contenteditable]');
-  const searchShortcut = (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) || (event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey) && !event.altKey);
-  if (searchShortcut) { event.preventDefault(); input.focus(); input.select(); }
+  if (!openDialog && event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    event.preventDefault();
+    input.focus();
+    input.select();
+  }
 });
 
 function makeLink(url, className) {

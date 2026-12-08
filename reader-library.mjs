@@ -1,6 +1,7 @@
 import {findReaderArticle, readerArticles} from './reader.mjs';
+import {importReaderFile, ReaderImportError} from './reader-import.mjs';
 
-const typeLabels = {guide: 'Guide', poem: 'Poem', excerpt: 'Excerpt'};
+const typeLabels = {guide: 'Guide', poem: 'Poem', excerpt: 'Excerpt', imported: 'Imported article'};
 const textSizes = {standard: 'Standard', large: 'Large', 'extra-large': 'Extra large'};
 const textSizeKey = 'turbobrowser-reader-text-size';
 const previewCount = 4;
@@ -13,6 +14,7 @@ export function createReaderLibrary({root, dialog}) {
   const document = root.ownerDocument;
   let returnFocus;
   let expanded = false;
+  let importedArticle;
   let textSize = 'standard';
   try {
     const saved = document.defaultView.localStorage.getItem(textSizeKey);
@@ -57,6 +59,11 @@ export function createReaderLibrary({root, dialog}) {
   function open(id, opener = document.activeElement) {
     const article = findReaderArticle(id);
     if (!article) return false;
+    openArticle(article, opener);
+    return true;
+  }
+
+  function openArticle(article, opener) {
     if (!dialog.open) returnFocus = opener;
 
     const toolbar = element('div', 'reader-toolbar');
@@ -82,34 +89,91 @@ export function createReaderLibrary({root, dialog}) {
     const title = element('h2', 'reader-title', article.title);
     title.id = 'reader-dialog-title';
     title.tabIndex = -1;
-    const author = element('p', 'reader-byline', `By ${article.author}`);
     const content = element('div', 'reader-content');
     if (article.type === 'poem') content.classList.add('reader-verse');
+    if (article.type === 'imported') content.classList.add('reader-imported-text');
     for (const paragraph of article.paragraphs) {
       content.append(element('p', '', paragraph));
     }
 
     const source = element('footer', 'reader-source');
-    const link = element('a', 'reader-source-link', `Open ${article.source}`);
-    link.href = article.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.referrerPolicy = 'no-referrer';
-    link.append(element('span', 'reader-new-tab', ' (new tab)'));
-    source.append(element('p', 'reader-credit', article.attribution), link);
-    page.append(title, author, content, source);
+    source.append(element('p', 'reader-credit', article.attribution));
+    if (article.url) {
+      const link = element('a', 'reader-source-link', `Open ${article.source}`);
+      link.href = article.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.referrerPolicy = 'no-referrer';
+      link.append(element('span', 'reader-new-tab', ' (new tab)'));
+      source.append(link);
+    }
+    page.append(title);
+    if (article.author) page.append(element('p', 'reader-byline', `By ${article.author}`));
+    page.append(content, source);
     dialog.replaceChildren(toolbar, page);
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     title.focus({preventScroll: true});
-    return true;
+  }
+
+  function importControls() {
+    const wrapper = element('div', 'reader-import');
+    const buttons = element('div', 'reader-import-actions');
+    const input = element('input');
+    input.type = 'file';
+    input.accept = '.html,.htm,.txt';
+    input.hidden = true;
+    const help = element('p', 'reader-import-help', 'HTML or text file, up to 2 MB.');
+    help.id = 'reader-import-help';
+    const choose = button('reader-import-button', 'Import article');
+    choose.setAttribute('aria-describedby', help.id);
+    const reopen = button('reader-import-button', 'Open last import');
+    reopen.hidden = !importedArticle;
+    const status = element('p', 'reader-import-status');
+    status.setAttribute('role', 'status');
+    let importing = false;
+
+    choose.addEventListener('click', () => {
+      if (!importing) input.click();
+    });
+    reopen.addEventListener('click', () => openArticle(importedArticle, reopen));
+    input.addEventListener('change', async () => {
+      const file = input.files?.[0];
+      input.value = '';
+      if (!file || importing) return;
+      importing = true;
+      choose.setAttribute('aria-disabled', 'true');
+      status.textContent = 'Preparing article…';
+      try {
+        importedArticle = await importReaderFile(file, document);
+        reopen.hidden = false;
+        status.textContent = 'Imported for this tab.';
+        const focus = document.activeElement;
+        if (choose.isConnected && (focus === choose || focus === document.body) && !document.querySelector('dialog[open]')) {
+          openArticle(importedArticle, choose);
+        }
+      } catch (error) {
+        status.textContent = error instanceof ReaderImportError
+          ? error.message
+          : 'Could not open this article. Try saving a fresh HTML or text copy.';
+      } finally {
+        importing = false;
+        choose.removeAttribute('aria-disabled');
+      }
+    });
+
+    buttons.append(choose, reopen);
+    wrapper.append(buttons, input, help, status);
+    return wrapper;
   }
 
   function render() {
     const heading = element('div', 'reader-heading');
+    const introduction = element('div');
     const title = element('h2', '', 'Read here');
     title.id = 'reader-library-title';
-    heading.append(title, element('p', '', 'Short guides and public-domain classics you can read inside TurboBrowser.'));
+    introduction.append(title, element('p', '', 'Short guides and public-domain classics you can read inside TurboBrowser.'));
+    heading.append(introduction, importControls());
 
     const filters = element('div', 'reader-filters');
     const searchLabel = element('label', 'reader-search');
