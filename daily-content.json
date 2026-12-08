@@ -1,7 +1,7 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-08T02:10:27.538Z",
+  "updatedAt": "2026-12-08T23:36:39.834Z",
   "items": [
     {
       "kind": "Featured article",
@@ -11,45 +11,45 @@
       "thumbnail": "https://upload.wikimedia.org/wikipedia/en/b/b4/Hilda_Dajc_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
-      "kind": "In the news",
-      "title": "2026 Papua riots",
-      "url": "https://en.wikipedia.org/wiki/2026_Papua_riots",
-      "description": "An ongoing series of demonstrations that escalated into riots began in Western New Guinea on 2 December 2026. The riots followed a confrontation between pro-independence Papuan students, a pro-Indonesian mob, and Indonesian security forces on 1 December in Southeast Sulawesi that left one student dead. Following the clash, rumours that 18 Papuan students had"
+      "kind": "Most read",
+      "title": "Killing of Jacky Jie Cai Liang",
+      "url": "https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang",
+      "description": "On the night of November 25, 2026, Jacky Jie Cai Liang, a 42-year-old Chinese citizen and chef who moved to New York City in 2022, was fatally attacked by three adolescents while riding the New York City Subway. He suffered severe blunt force injuries to the head and died at Maimonides Medical Center on December 4, after spending nine days in a coma while pa",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
-      "kind": "In the news",
-      "title": "2019 Bougainvillean independence referendum",
-      "url": "https://en.wikipedia.org/wiki/2019_Bougainvillean_independence_referendum",
-      "description": "A non-binding independence referendum was held in Bougainville, an autonomous region of Papua New Guinea, between 23 November and 7 December 2019. The referendum question presented a choice between greater autonomy within Papua New Guinea and full independence; voters voted overwhelmingly for independence.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Flag_of_Bougainville.svg/330px-Flag_of_Bougainville.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "Most read",
+      "title": "Eetha",
+      "url": "https://en.wikipedia.org/wiki/Eetha",
+      "description": "Eetha is a 2026 Indian Hindi-language musical dance biographical film directed by Laxman Utekar, who also co-produced with Dinesh Vijan and Karishma Sharma under Maddock Films and Kathputli Creations. It stars Shraddha Kapoor in the titular role as the Tamasha and Lavani artist Vithabai Bhau Mang Narayangaonkar, alongside Randeep Hooda, Mohammed Zeeshan Ayyu",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/3/31/Eetha_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
-      "kind": "In the news",
-      "title": "Warren Buffett",
-      "url": "https://en.wikipedia.org/wiki/Warren_Buffett",
-      "description": "Warren Edward Buffett was an American investor and philanthropist who was the chairman and CEO of the conglomerate holding company Berkshire Hathaway. Buffett was dubbed one of the greatest investors of all time. According to Forbes, Buffett's estimated net worth made him the richest person in the world for a year and the seventh-richest person in the world ",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_%28cropped%29.jpg/330px-Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "Most read",
+      "title": "Ramayana (2026 film)",
+      "url": "https://en.wikipedia.org/wiki/Ramayana_(2026_film)",
+      "description": "Ramayana is a 2026 Indian Hindi-language epic mythological film directed by Nitesh Tiwari, who co-wrote the screenplay with Shridhar Raghavan. Produced by Namit Malhotra and Yash, the film is based on the eponymous Hindu epic Ramayana by Valmiki. It is the first installment of a two-part film series, with Part 1 being based on the first three kāṇḍa (chapters",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/4/48/Ramayana_Part_1_%28poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
-      "kind": "In the news",
-      "title": "Michael Caine",
-      "url": "https://en.wikipedia.org/wiki/Michael_Caine",
-      "description": "Sir Michael Caine was an English actor. Known for his distinctive leading man roles, he acted in more than 130 films over a career that spanned nine decades and was a major figure in British culture. His accolades include two Academy Awards, an Actor Award, two BAFTA Awards and three Golden Globe Awards as well as nominations for three Emmy Awards. Caine was",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Michael_Caine_1967_further_crop.tif/lossless-page1-330px-Michael_Caine_1967_further_crop.tif.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "Most read",
+      "title": "Deaths in 2026",
+      "url": "https://en.wikipedia.org/wiki/Deaths_in_2026",
+      "description": "The following notable deaths occurred in 2026. Names are reported under the date of death, in alphabetical order. A typical entry reports information in the following sequence:Name, age, country of citizenship at birth, subsequent nationality, what subject was noted for, cause of death, and a reference."
     },
     {
-      "kind": "On this day",
-      "title": "Syrian civil war",
-      "url": "https://en.wikipedia.org/wiki/Syrian_civil_war",
-      "description": "The Syrian civil war was an armed conflict that began with the Syrian revolution in March 2011, when popular discontent with the Ba'athist regime ruled by Bashar al-Assad triggered large-scale protests and pro-democracy rallies across Syria, as part of the wider Arab Spring. The Assad regime responded to the protests with lethal force, which led to a series ",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Bombed_out_vehicles_Aleppo.jpg/330px-Bombed_out_vehicles_Aleppo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "Most read",
+      "title": "Maatrubhumi: May War Rest in Peace",
+      "url": "https://en.wikipedia.org/wiki/Maatrubhumi%3A_May_War_Rest_in_Peace",
+      "description": "Maatrubhumi: May War Rest in Peace,, is a 2026 Indian Hindi-language war film directed by Apoorva Lakhia and produced by Salman Khan under Salman Khan Films banner. The film stars Salman Khan in the lead role, alongside Chitrangada Singh, Anoop Bikram Shahi, Zeyn Shaw and Prashant Tamang in his final film appearance following his death in January 2026.",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/f/f0/Maatrubhumi_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
-      "kind": "On this day",
-      "title": "Little India, Singapore",
-      "url": "https://en.wikipedia.org/wiki/Little_India%2C_Singapore",
-      "description": "Little India is an ethnic enclave in Singapore located east of the Singapore River, across from Chinatown, and north of Kampong Glam. Little India is commonly known as Tekka among the Indian Singaporean community. The precinct is notable for its markets, including the Tekka Market, and the festivals it hosts throughout the year, such as Deepavali and Thaipus",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Little_India_%284048444495%29.jpg/330px-Little_India_%284048444495%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "Most read",
+      "title": "Nidal Hasan",
+      "url": "https://en.wikipedia.org/wiki/Nidal_Hasan",
+      "description": "Nidal Malik Hasan was an American mass murderer, U.S. Army officer, and terrorist who perpetrated the 2009 Fort Hood shooting, where he killed 13 people and wounded 32 others. At the time of the shooting, he was a psychiatrist in the U.S. Army Medical Corps with the rank of major.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Nidal_Hasan%2C_2007.jpg/330px-Nidal_Hasan%2C_2007.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     }
   ]
 }
