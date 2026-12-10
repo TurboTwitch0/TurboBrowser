@@ -1,7 +1,7 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-10T02:41:06.682Z",
+  "updatedAt": "2026-12-10T03:12:39.135Z",
   "items": [
     {
       "kind": "Featured article",
@@ -28,7 +28,7 @@
       "kind": "In the news",
       "title": "2026–2027 El Niño event",
       "url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
-      "description": "The 2026–2027 El Niño is an ongoing El Niño event, with its onset declared on 2 June 2026 by the World Meteorological Organization (WMO). It is the strongest El Niño on record, with it being classified as a \"very strong El Niño\", also known as a Super El Niño, and rarely called a \"behemoth\" El Niño. The 2026–2027 El Niño is expected to peak in December 2026 ",
+      "description": "The 2026–2027 El Niño is an ongoing El Niño event, with its onset declared on 2 June 2026 by the World Meteorological Organization (WMO). It is the strongest El Niño on record, with it being classified as a \"very strong El Niño\", also known as a Super El Niño, and occasionally called a \"behemoth\" El Niño. The 2026–2027 El Niño is expected to peak in December",
       "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/2026%E2%80%9327_El_Ni%C3%B1o_loop_%28slow%29.gif/330px-2026%E2%80%9327_El_Ni%C3%B1o_loop_%28slow%29.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
