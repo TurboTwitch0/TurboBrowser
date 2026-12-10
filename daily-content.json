@@ -1,55 +1,56 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-08T23:36:39.834Z",
+  "updatedAt": "2026-12-10T02:41:06.682Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "Hilda Dajč",
-      "url": "https://en.wikipedia.org/wiki/Hilda_Daj%C4%8D",
-      "description": "Hilda Dajč was a Yugoslav Jewish student and Holocaust victim. Her letters from the Sajmište concentration camp are effectively the only surviving documents written by Jewish prisoners held there, and represent one of the few surviving first-person accounts from German-occupied Serbia during the Holocaust.",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/b/b4/Hilda_Dajc_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "Louis Slotin",
+      "url": "https://en.wikipedia.org/wiki/Louis_Slotin",
+      "description": "Louis Alexander Slotin was a Canadian physicist and chemist who took part in the Manhattan Project. Born and raised in the North End of Winnipeg, Manitoba, Slotin earned both his Bachelor of Science and Master of Science degrees from the University of Manitoba, and his doctorate in physical chemistry at King's College London in 1936. Afterwards, he joined th",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/4/42/Slotin_Los_Alamos.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
-      "kind": "Most read",
-      "title": "Killing of Jacky Jie Cai Liang",
-      "url": "https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang",
-      "description": "On the night of November 25, 2026, Jacky Jie Cai Liang, a 42-year-old Chinese citizen and chef who moved to New York City in 2022, was fatally attacked by three adolescents while riding the New York City Subway. He suffered severe blunt force injuries to the head and died at Maimonides Medical Center on December 4, after spending nine days in a coma while pa",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "kind": "In the news",
+      "title": "2026 Gambian presidential election",
+      "url": "https://en.wikipedia.org/wiki/2026_Gambian_presidential_election",
+      "description": "Presidential elections were held in The Gambia on 5 December 2026. Incumbent president Adama Barrow of the National People's Party was re-elected to a third term, receiving 39.25% of the vote and narrowly defeating United Democratic Party candidate Ousainou Darboe and five other candidates.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/2026_Gambian_Election_Results_by_Constituency.svg/330px-2026_Gambian_Election_Results_by_Constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "Most read",
-      "title": "Eetha",
-      "url": "https://en.wikipedia.org/wiki/Eetha",
-      "description": "Eetha is a 2026 Indian Hindi-language musical dance biographical film directed by Laxman Utekar, who also co-produced with Dinesh Vijan and Karishma Sharma under Maddock Films and Kathputli Creations. It stars Shraddha Kapoor in the titular role as the Tamasha and Lavani artist Vithabai Bhau Mang Narayangaonkar, alongside Randeep Hooda, Mohammed Zeeshan Ayyu",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/3/31/Eetha_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "kind": "In the news",
+      "title": "2026 Papua riots",
+      "url": "https://en.wikipedia.org/wiki/2026_Papua_riots",
+      "description": "An ongoing series of demonstrations that escalated into riots began in Western New Guinea on 2 December 2026. The riots followed a confrontation between pro-independence Papuan students, a pro-Indonesian mob, and Indonesian security forces on 1 December in Southeast Sulawesi that left one student dead. Following the clash, rumours that 18 Papuan students had",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Manokwari_riots_3_December.png/330px-Manokwari_riots_3_December.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "Most read",
-      "title": "Ramayana (2026 film)",
-      "url": "https://en.wikipedia.org/wiki/Ramayana_(2026_film)",
-      "description": "Ramayana is a 2026 Indian Hindi-language epic mythological film directed by Nitesh Tiwari, who co-wrote the screenplay with Shridhar Raghavan. Produced by Namit Malhotra and Yash, the film is based on the eponymous Hindu epic Ramayana by Valmiki. It is the first installment of a two-part film series, with Part 1 being based on the first three kāṇḍa (chapters",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/4/48/Ramayana_Part_1_%28poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "kind": "In the news",
+      "title": "2026–2027 El Niño event",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "description": "The 2026–2027 El Niño is an ongoing El Niño event, with its onset declared on 2 June 2026 by the World Meteorological Organization (WMO). It is the strongest El Niño on record, with it being classified as a \"very strong El Niño\", also known as a Super El Niño, and rarely called a \"behemoth\" El Niño. The 2026–2027 El Niño is expected to peak in December 2026 ",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/2026%E2%80%9327_El_Ni%C3%B1o_loop_%28slow%29.gif/330px-2026%E2%80%9327_El_Ni%C3%B1o_loop_%28slow%29.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "Most read",
-      "title": "Deaths in 2026",
-      "url": "https://en.wikipedia.org/wiki/Deaths_in_2026",
-      "description": "The following notable deaths occurred in 2026. Names are reported under the date of death, in alphabetical order. A typical entry reports information in the following sequence:Name, age, country of citizenship at birth, subsequent nationality, what subject was noted for, cause of death, and a reference."
+      "kind": "In the news",
+      "title": "2019 Bougainvillean independence referendum",
+      "url": "https://en.wikipedia.org/wiki/2019_Bougainvillean_independence_referendum",
+      "description": "A non-binding independence referendum was held in Bougainville, an autonomous region of Papua New Guinea, between 23 November and 7 December 2019. The referendum question presented a choice between greater autonomy within Papua New Guinea and full independence; voters voted overwhelmingly for independence.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Flag_of_Bougainville.svg/330px-Flag_of_Bougainville.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "Most read",
-      "title": "Maatrubhumi: May War Rest in Peace",
-      "url": "https://en.wikipedia.org/wiki/Maatrubhumi%3A_May_War_Rest_in_Peace",
-      "description": "Maatrubhumi: May War Rest in Peace,, is a 2026 Indian Hindi-language war film directed by Apoorva Lakhia and produced by Salman Khan under Salman Khan Films banner. The film stars Salman Khan in the lead role, alongside Chitrangada Singh, Anoop Bikram Shahi, Zeyn Shaw and Prashant Tamang in his final film appearance following his death in January 2026.",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/f/f0/Maatrubhumi_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "kind": "On this day",
+      "title": "Edwardsville Amazon warehouse collapse",
+      "url": "https://en.wikipedia.org/wiki/Edwardsville_Amazon_warehouse_collapse",
+      "description": "On the evening of December 10, 2021, the Amazon Logistics DLI4 delivery facility in Edwardsville, Illinois collapsed after being struck by an EF3 tornado, killing 6 workers in the facility and injuring 4. The building was constructed with a storm shelter, but its location was not properly communicated to workers, and workers sheltering in a different part of",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Destroyed_Amazon_warehouse_in_Edwardsville%2C_Illinois.jpg/330px-Destroyed_Amazon_warehouse_in_Edwardsville%2C_Illinois.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "Most read",
-      "title": "Nidal Hasan",
-      "url": "https://en.wikipedia.org/wiki/Nidal_Hasan",
-      "description": "Nidal Malik Hasan was an American mass murderer, U.S. Army officer, and terrorist who perpetrated the 2009 Fort Hood shooting, where he killed 13 people and wounded 32 others. At the time of the shooting, he was a psychiatrist in the U.S. Army Medical Corps with the rank of major.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Nidal_Hasan%2C_2007.jpg/330px-Nidal_Hasan%2C_2007.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "On this day",
+      "title": "Doom (1993 video game)",
+      "url": "https://en.wikipedia.org/wiki/Doom_(1993_video_game)",
+      "description": "Doom is a 1993 first-person shooter game developed and published by id Software for MS-DOS. It is the first installment in the Doom franchise. The player assumes the role of a space marine, later unofficially referred to as Doomguy, fighting through hordes of undead humans and invading demons. The game begins on the moons of Mars and finishes in hell, with t",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/5/57/Doom_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     }
   ]
 }
