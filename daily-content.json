@@ -1,56 +1,54 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-10T03:12:39.135Z",
+  "updatedAt": "2026-12-11T05:55:45.848Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "Louis Slotin",
-      "url": "https://en.wikipedia.org/wiki/Louis_Slotin",
-      "description": "Louis Alexander Slotin was a Canadian physicist and chemist who took part in the Manhattan Project. Born and raised in the North End of Winnipeg, Manitoba, Slotin earned both his Bachelor of Science and Master of Science degrees from the University of Manitoba, and his doctorate in physical chemistry at King's College London in 1936. Afterwards, he joined th",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/4/42/Slotin_Los_Alamos.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "Robert de Chesney",
+      "url": "https://en.wikipedia.org/wiki/Robert_de_Chesney",
+      "description": "Robert de Chesney was a medieval English Bishop of Lincoln. He was the brother of an important royal official, William de Chesney, and the uncle of Gilbert Foliot, successively Bishop of Hereford and Bishop of London. Educated at Oxford or Paris, Chesney was Archdeacon of Leicester before he was elected bishop in December 1148."
     },
     {
-      "kind": "In the news",
-      "title": "2026 Gambian presidential election",
-      "url": "https://en.wikipedia.org/wiki/2026_Gambian_presidential_election",
-      "description": "Presidential elections were held in The Gambia on 5 December 2026. Incumbent president Adama Barrow of the National People's Party was re-elected to a third term, receiving 39.25% of the vote and narrowly defeating United Democratic Party candidate Ousainou Darboe and five other candidates.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/2026_Gambian_Election_Results_by_Constituency.svg/330px-2026_Gambian_Election_Results_by_Constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "Most read",
+      "title": "Eamonn Holmes",
+      "url": "https://en.wikipedia.org/wiki/Eamonn_Holmes",
+      "description": "Eamonn Holmes was a Northern Irish broadcaster and journalist.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Eamon_Holmes_%28cropped%29.jpg/330px-Eamon_Holmes_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "In the news",
-      "title": "2026 Papua riots",
-      "url": "https://en.wikipedia.org/wiki/2026_Papua_riots",
-      "description": "An ongoing series of demonstrations that escalated into riots began in Western New Guinea on 2 December 2026. The riots followed a confrontation between pro-independence Papuan students, a pro-Indonesian mob, and Indonesian security forces on 1 December in Southeast Sulawesi that left one student dead. Following the clash, rumours that 18 Papuan students had",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Manokwari_riots_3_December.png/330px-Manokwari_riots_3_December.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "Most read",
+      "title": "Gadi Eisenkot",
+      "url": "https://en.wikipedia.org/wiki/Gadi_Eisenkot",
+      "description": "Gad \"Gadi\" Eisenkot is an Israeli politician and former military officer who has served as prime minister of Israel since 10 December 2026. He was the 21st chief of staff of the Israel Defense Forces (IDF) from 2015 to 2019, before entering politics. In 2023, he was appointed a minister without portfolio in the war cabinet formed after the October 7 attacks.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Gadi_Eisenkot_2_%28cropped%29.jpg/330px-Gadi_Eisenkot_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "In the news",
-      "title": "2026–2027 El Niño event",
-      "url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
-      "description": "The 2026–2027 El Niño is an ongoing El Niño event, with its onset declared on 2 June 2026 by the World Meteorological Organization (WMO). It is the strongest El Niño on record, with it being classified as a \"very strong El Niño\", also known as a Super El Niño, and occasionally called a \"behemoth\" El Niño. The 2026–2027 El Niño is expected to peak in December",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/2026%E2%80%9327_El_Ni%C3%B1o_loop_%28slow%29.gif/330px-2026%E2%80%9327_El_Ni%C3%B1o_loop_%28slow%29.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "Most read",
+      "title": "Don McLean",
+      "url": "https://en.wikipedia.org/wiki/Don_McLean",
+      "description": "Donald McLean was an American musician. Known as the \"American Troubadour\" or \"King of the Trail\", he was best known for his 1971 hit \"American Pie\", an eight-and-a-half-minute folk rock song that has been referred to as a \"cultural touchstone\". His other hit singles include \"Vincent\", \"Dreidel\", \"Castles in the Air\", and \"Wonderful Baby\", as well as renditi",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Don_McLean_1976.JPG/330px-Don_McLean_1976.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "In the news",
-      "title": "2019 Bougainvillean independence referendum",
-      "url": "https://en.wikipedia.org/wiki/2019_Bougainvillean_independence_referendum",
-      "description": "A non-binding independence referendum was held in Bougainville, an autonomous region of Papua New Guinea, between 23 November and 7 December 2019. The referendum question presented a choice between greater autonomy within Papua New Guinea and full independence; voters voted overwhelmingly for independence.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Flag_of_Bougainville.svg/330px-Flag_of_Bougainville.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "Most read",
+      "title": "Killing of Jacky Jie Cai Liang",
+      "url": "https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang",
+      "description": "On November 25, 2026, Jie Cai \"Jacky\" Liang, a 42-year-old Chinese citizen, and chef who had moved to New York City in 2022, was attacked and killed by three adolescents while riding the New York City Subway. Beaten unconscious, he suffered severe blunt force injuries to the head and died at Maimonides Medical Center on December 4, after spending nine days i",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
-      "kind": "On this day",
-      "title": "Edwardsville Amazon warehouse collapse",
-      "url": "https://en.wikipedia.org/wiki/Edwardsville_Amazon_warehouse_collapse",
-      "description": "On the evening of December 10, 2021, the Amazon Logistics DLI4 delivery facility in Edwardsville, Illinois collapsed after being struck by an EF3 tornado, killing 6 workers in the facility and injuring 4. The building was constructed with a storm shelter, but its location was not properly communicated to workers, and workers sheltering in a different part of",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Destroyed_Amazon_warehouse_in_Edwardsville%2C_Illinois.jpg/330px-Destroyed_Amazon_warehouse_in_Edwardsville%2C_Illinois.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "kind": "Most read",
+      "title": "Benjamin Netanyahu",
+      "url": "https://en.wikipedia.org/wiki/Benjamin_Netanyahu",
+      "description": "Benjamin \"Bibi\" Netanyahu is an Israeli politician and diplomat who served as prime minister of Israel from 1996 to 1999, from 2009 to 2021, and from 2022 to 2026. He is Israel's longest-serving prime minister.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Benjamin_Netanyahu%2C_February_2023_%28cropped%29%28b%29.jpg/330px-Benjamin_Netanyahu%2C_February_2023_%28cropped%29%28b%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "kind": "On this day",
-      "title": "Doom (1993 video game)",
-      "url": "https://en.wikipedia.org/wiki/Doom_(1993_video_game)",
-      "description": "Doom is a 1993 first-person shooter game developed and published by id Software for MS-DOS. It is the first installment in the Doom franchise. The player assumes the role of a space marine, later unofficially referred to as Doomguy, fighting through hordes of undead humans and invading demons. The game begins on the moons of Mars and finishes in hell, with t",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/5/57/Doom_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "kind": "Most read",
+      "title": "Deaths in 2026",
+      "url": "https://en.wikipedia.org/wiki/Deaths_in_2026",
+      "description": "The following notable deaths occurred in 2026. Names are reported under the date of death, in alphabetical order. A typical entry reports information in the following sequence:Name, age, country of citizenship at birth, subsequent nationality, what subject was noted for, cause of death, and a reference."
     }
   ]
 }
