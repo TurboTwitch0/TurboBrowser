@@ -1,27 +1,21 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-13T04:34:05.126Z",
+  "updatedAt": "2026-12-14T03:48:59.739Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "1995–96 Gillingham F.C. season",
-      "url": "https://en.wikipedia.org/wiki/1995%E2%80%9396_Gillingham_F.C._season",
-      "description": "During the 1995–96 English football season, Gillingham F.C. competed in the Football League Third Division, the fourth tier of the English football league system. It was the 64th season in which Gillingham competed in the Football League, and the 46th since the club was voted back into the league in 1950. After being in severe financial difficulties for seve"
+      "title": "Rugrats: Search for Reptar",
+      "url": "https://en.wikipedia.org/wiki/Rugrats%3A_Search_for_Reptar",
+      "description": "Rugrats: Search for Reptar is a 1998 platform video game developed by n-Space and published by THQ. It was released in North America in the last quarter of 1998 and the PAL region in November 1998, exclusively for the PlayStation. Based on the television show Rugrats, the game follows the show's main character, Tommy Pickles, who has lost pieces of his Repta",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/f/fc/Rugrats_-_Search_for_Reptar_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "kind": "Most read",
-      "title": "Anthony Joshua",
-      "url": "https://en.wikipedia.org/wiki/Anthony_Joshua",
-      "description": "Anthony Oluwafemi Olaseni Joshua is a British professional boxer. He is a three-time heavyweight champion, having held the World Boxing Association (WBA) title since December 2026. He previously held the unified heavyweight championship twice between 2017 and 2021. He also held the International Boxing Organization (IBO) title during his reigns as champion. ",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Anthony_Joshua_Press_Conference_%28cropped%29.jpg/330px-Anthony_Joshua_Press_Conference_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "kind": "Most read",
-      "title": "Tyson Fury",
-      "url": "https://en.wikipedia.org/wiki/Tyson_Fury",
-      "description": "Tyson Luke Fury is a British professional boxer. He has held multiple world heavyweight championships, including unified titles from 2015 to 2016, the Ring magazine title twice between 2015 and 2022, and the World Boxing Council (WBC) title from 2020 to 2024. He also held the International Boxing Organization (IBO) title during his first reign as champion.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Tyson_Fury_at_Place_Bell%2C_Laval_Quebec%2C_Canada_-_Dec_16_2017_%28cropped%29.jpg/330px-Tyson_Fury_at_Place_Bell%2C_Laval_Quebec%2C_Canada_-_Dec_16_2017_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "title": "Lee Majors",
+      "url": "https://en.wikipedia.org/wiki/Lee_Majors",
+      "description": "Harvey Lee Yeary, known professionally as Lee Majors, was an American actor. He portrayed the characters of Heath Barkley on the American television Western series The Big Valley (1965–1969), Colonel Steve Austin on the American television science-fiction action series The Six Million Dollar Man (1973–1978), and Colt Seavers on the American television action",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lee_Majors_1973.JPG/330px-Lee_Majors_1973.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
@@ -32,23 +26,30 @@
     },
     {
       "kind": "Most read",
-      "title": "Martin Bakole",
-      "url": "https://en.wikipedia.org/wiki/Martin_Bakole",
-      "description": "Martin Bakole Ilunga is a Congolese professional boxer. He has challenged once for the WBO interim heavyweight world title in 2025. He is the younger brother of former cruiserweight boxing world champion, Ilunga Makabu."
+      "title": "UFC 335",
+      "url": "https://en.wikipedia.org/wiki/UFC_335",
+      "description": "UFC 335: Oliveira vs. Lopes was a mixed martial arts event produced by the Ultimate Fighting Championship that took place on December 12, 2026, at the T-Mobile Arena in Paradise, Nevada, part of the Las Vegas Valley, United States.",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/5/55/UFC_335_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "kind": "Most read",
-      "title": "Deontay Wilder",
-      "url": "https://en.wikipedia.org/wiki/Deontay_Wilder",
-      "description": "Deontay Leshun Wilder is an American professional boxer. He held the World Boxing Council (WBC) heavyweight title from 2015 to 2020. By winning the title, Wilder became the first American world heavyweight champion since 2007, which was the longest period of time in boxing history without an American heavyweight champion.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Deontay_Wilder_2018_%28cropped%29.jpg/330px-Deontay_Wilder_2018_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "title": "Deen Castronovo",
+      "url": "https://en.wikipedia.org/wiki/Deen_Castronovo",
+      "description": "Deen Joseph Castronovo was an American drummer and singer best known for being a member of hard rock acts Bad English, Hardline and Journey. He played drums and sang for the bands Generation Radio and Revolution Saints. He also played for Ozzy Osbourne, Steve Vai, Paul Rodgers, and GZR, with Black Sabbath's Geezer Butler.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Deen_Castronovo_2018_%28cropped%29.png/330px-Deen_Castronovo_2018_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
-      "title": "Wrestlepalooza (2026)",
-      "url": "https://en.wikipedia.org/wiki/Wrestlepalooza_(2026)",
-      "description": "The 2026 Wrestlepalooza, also promoted as Wrestlepalooza: Perth, was a professional wrestling premium live event (PLE) produced by the American company WWE, held for wrestlers from the promotion's main roster brands, Raw and SmackDown. It was WWE's second annual Wrestlepalooza, and the sixth Wrestlepalooza overall, and took place on Saturday, December 12, 20",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/6/65/WWE_Wrestlepalooza_2026_Poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "Deaths in 2026",
+      "url": "https://en.wikipedia.org/wiki/Deaths_in_2026",
+      "description": "The following notable deaths occurred in 2026. Names are reported under the date of death, in alphabetical order. A typical entry reports information in the following sequence:Name, age, country of citizenship at birth, subsequent nationality, what subject was noted for, cause of death, and a reference."
+    },
+    {
+      "kind": "Most read",
+      "title": "Killing of Jacky Jie Cai Liang",
+      "url": "https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang",
+      "description": "On November 25, 2026, Jie Cai \"Jacky\" Liang, a 42-year-old Chinese citizen, was attacked and killed by three adolescents while riding the New York City Subway. Beaten unconscious, he suffered severe blunt force injuries to the head and died at Maimonides Medical Center on December 4, after spending nine days in a coma while paralyzed following the attack. Li",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     }
   ]
 }
