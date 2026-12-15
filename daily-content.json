@@ -1,14 +1,14 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-14T03:48:59.739Z",
+  "updatedAt": "2026-12-15T10:07:42.506Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "Rugrats: Search for Reptar",
-      "url": "https://en.wikipedia.org/wiki/Rugrats%3A_Search_for_Reptar",
-      "description": "Rugrats: Search for Reptar is a 1998 platform video game developed by n-Space and published by THQ. It was released in North America in the last quarter of 1998 and the PAL region in November 1998, exclusively for the PlayStation. Based on the television show Rugrats, the game follows the show's main character, Tommy Pickles, who has lost pieces of his Repta",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/f/fc/Rugrats_-_Search_for_Reptar_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "Brian Eaton",
+      "url": "https://en.wikipedia.org/wiki/Brian_Eaton",
+      "description": "Air Vice-Marshal Brian Alexander Eaton, was a senior commander in the Royal Australian Air Force (RAAF). Born in Tasmania and raised in Victoria, he joined the RAAF in 1936 and was promoted to flight lieutenant on the outbreak of World War II. He held training positions before being posted to No. 3 Squadron at the beginning of 1943, flying P‑40 Kittyhawk fig",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/1/1d/MALTA0154EatonPortrait1954Cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "kind": "Most read",
@@ -26,10 +26,10 @@
     },
     {
       "kind": "Most read",
-      "title": "UFC 335",
-      "url": "https://en.wikipedia.org/wiki/UFC_335",
-      "description": "UFC 335: Oliveira vs. Lopes was a mixed martial arts event produced by the Ultimate Fighting Championship that took place on December 12, 2026, at the T-Mobile Arena in Paradise, Nevada, part of the Las Vegas Valley, United States.",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/5/55/UFC_335_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "Avengers: Doomsday",
+      "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
+      "description": "Avengers: Doomsday is a 2026 American superhero film based on the Marvel Comics superhero team the Avengers. Produced by Marvel Studios and distributed by Walt Disney Studios Motion Pictures, it is intended to be the sequel to Avengers: Endgame (2019) and the 39th film in the Marvel Cinematic Universe (MCU). Directed by Anthony and Joe Russo, and written by ",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "kind": "Most read",
@@ -46,10 +46,9 @@
     },
     {
       "kind": "Most read",
-      "title": "Killing of Jacky Jie Cai Liang",
-      "url": "https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang",
-      "description": "On November 25, 2026, Jie Cai \"Jacky\" Liang, a 42-year-old Chinese citizen, was attacked and killed by three adolescents while riding the New York City Subway. Beaten unconscious, he suffered severe blunt force injuries to the head and died at Maimonides Medical Center on December 4, after spending nine days in a coma while paralyzed following the attack. Li",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "The Lord of the Rings: The Hunt for Gollum",
+      "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings%3A_The_Hunt_for_Gollum",
+      "description": "The Lord of the Rings: The Hunt for Gollum is an upcoming fantasy film directed by Andy Serkis, written by Fran Walsh, Philippa Boyens, Phoebe Gittins, and Arty Papageorgiou, and based on characters created by J. R. R. Tolkien. Expanding on producer Peter Jackson's The Lord of the Rings (2001–2003) and The Hobbit (2012–2014) film trilogies, it follows Stride"
     }
   ]
 }
