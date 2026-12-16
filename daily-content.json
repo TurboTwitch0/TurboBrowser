@@ -1,7 +1,7 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-16T05:58:58.078Z",
+  "updatedAt": "2026-12-16T21:09:04.862Z",
   "items": [
     {
       "kind": "Featured article",
@@ -14,14 +14,14 @@
       "kind": "Most read",
       "title": "Avengers: Doomsday",
       "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
-      "description": "Avengers: Doomsday is a 2026 American superhero film based on the Marvel Comics superhero team the Avengers. Produced by Marvel Studios and distributed by Walt Disney Studios Motion Pictures, it is intended to be the sequel to Avengers: Endgame (2019) and the 39th film in the Marvel Cinematic Universe (MCU). Directed by Anthony and Joe Russo, and written by ",
+      "description": "Avengers: Doomsday is a 2026 American superhero film based on the Marvel Comics superhero team the Avengers. Produced by Marvel Studios and distributed by Walt Disney Studios Motion Pictures, it is the sequel to Avengers: Endgame (2019) and the 39th film in the Marvel Cinematic Universe (MCU). Directed by Anthony and Joe Russo, and written by Stephen McFeely",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "kind": "Most read",
       "title": "Killing of JonBenét Ramsey",
       "url": "https://en.wikipedia.org/wiki/Killing_of_JonBen%C3%A9t_Ramsey",
-      "description": "Late on the night of December 25 or during the early morning hours of December 26, 1996, six‑year‑old JonBenét Patricia Ramsey was murdered in her family's home at 755 15th Street in Boulder, Colorado. She was reported missing early on December 26, and her body was found about seven hours later in the basement of the house. Her skull had an 8.5 inches (220 m",
+      "description": "Late on the night of December 25 or during the early morning hours of December 26, 1996, six‑year‑old JonBenét Patricia Ramsey was murdered in her family's home at 755 15th Street in Boulder, Colorado. She was reported missing early on December 26, and her body was found about seven hours later in the basement of the house. Her skull had an 8.5 in (220 mm) f",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/en/8/88/Jonbenet-ramsey.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
@@ -38,10 +38,10 @@
     },
     {
       "kind": "Most read",
-      "title": "Killing of Jacky Jie Cai Liang",
-      "url": "https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang",
-      "description": "On November 25, 2026, Jie Cai \"Jacky\" Liang, a 42-year-old Chinese citizen who worked as a chef in New York City, was fatally attacked while riding the the subway. Two boys, ages 12 and 17, were accused of beating Liang unconscious at the Fort Hamilton Parkway station. Liang died of his injuries on December 4, after spending nine days paralyzed and in a coma",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "Killing of Jacky Liang",
+      "url": "https://en.wikipedia.org/wiki/Killing_of_Jacky_Liang",
+      "description": "On November 25, 2026, Jacky Liang, a 42-year-old Chinese citizen who worked as a chef in New York City, was fatally attacked while riding the New York City Subway. Two boys, ages 12 and 17, were accused of beating Liang unconscious and stomping on his head. Liang died of his injuries on December 4, after spending nine days paralyzed and in a coma.",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/6/62/Jacky_Liang_head_stomp_by_attacker.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "kind": "Most read",
