@@ -1,28 +1,14 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-15T10:07:42.506Z",
+  "updatedAt": "2026-12-16T05:58:58.078Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "Brian Eaton",
-      "url": "https://en.wikipedia.org/wiki/Brian_Eaton",
-      "description": "Air Vice-Marshal Brian Alexander Eaton, was a senior commander in the Royal Australian Air Force (RAAF). Born in Tasmania and raised in Victoria, he joined the RAAF in 1936 and was promoted to flight lieutenant on the outbreak of World War II. He held training positions before being posted to No. 3 Squadron at the beginning of 1943, flying P‑40 Kittyhawk fig",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/1/1d/MALTA0154EatonPortrait1954Cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    {
-      "kind": "Most read",
-      "title": "Lee Majors",
-      "url": "https://en.wikipedia.org/wiki/Lee_Majors",
-      "description": "Harvey Lee Yeary, known professionally as Lee Majors, was an American actor. He portrayed the characters of Heath Barkley on the American television Western series The Big Valley (1965–1969), Colonel Steve Austin on the American television science-fiction action series The Six Million Dollar Man (1973–1978), and Colt Seavers on the American television action",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lee_Majors_1973.JPG/330px-Lee_Majors_1973.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "kind": "Most read",
-      "title": "Killing of JonBenét Ramsey",
-      "url": "https://en.wikipedia.org/wiki/Killing_of_JonBen%C3%A9t_Ramsey",
-      "description": "Late on the night of December 25 or during the early morning hours of December 26, 1996, six‑year‑old JonBenét Patricia Ramsey was murdered in her family's home at 755 15th Street in Boulder, Colorado. She was reported missing early on December 26, and her body was found about seven hours later in the basement of the house. Her skull had an 8.5 inch fracture",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/8/88/Jonbenet-ramsey.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "Anna Anderson",
+      "url": "https://en.wikipedia.org/wiki/Anna_Anderson",
+      "description": "Anna Anderson was an impostor who claimed to be Grand Duchess Anastasia Nikolaevna of Russia. Anastasia, the youngest daughter of the last Tsar and Tsarina of Russia, Nicholas II and Alexandra, was murdered along with her parents and siblings on 17 July 1918 by Bolshevik revolutionaries in Yekaterinburg, Russia, but the location of her body was unknown until",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/a/a1/AnnaAnderson1922.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "kind": "Most read",
@@ -33,10 +19,10 @@
     },
     {
       "kind": "Most read",
-      "title": "Deen Castronovo",
-      "url": "https://en.wikipedia.org/wiki/Deen_Castronovo",
-      "description": "Deen Joseph Castronovo was an American drummer and singer best known for being a member of hard rock acts Bad English, Hardline and Journey. He played drums and sang for the bands Generation Radio and Revolution Saints. He also played for Ozzy Osbourne, Steve Vai, Paul Rodgers, and GZR, with Black Sabbath's Geezer Butler.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Deen_Castronovo_2018_%28cropped%29.png/330px-Deen_Castronovo_2018_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "title": "Killing of JonBenét Ramsey",
+      "url": "https://en.wikipedia.org/wiki/Killing_of_JonBen%C3%A9t_Ramsey",
+      "description": "Late on the night of December 25 or during the early morning hours of December 26, 1996, six‑year‑old JonBenét Patricia Ramsey was murdered in her family's home at 755 15th Street in Boulder, Colorado. She was reported missing early on December 26, and her body was found about seven hours later in the basement of the house. Her skull had an 8.5 inches (220 m",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/8/88/Jonbenet-ramsey.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "kind": "Most read",
@@ -49,6 +35,20 @@
       "title": "The Lord of the Rings: The Hunt for Gollum",
       "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings%3A_The_Hunt_for_Gollum",
       "description": "The Lord of the Rings: The Hunt for Gollum is an upcoming fantasy film directed by Andy Serkis, written by Fran Walsh, Philippa Boyens, Phoebe Gittins, and Arty Papageorgiou, and based on characters created by J. R. R. Tolkien. Expanding on producer Peter Jackson's The Lord of the Rings (2001–2003) and The Hobbit (2012–2014) film trilogies, it follows Stride"
+    },
+    {
+      "kind": "Most read",
+      "title": "Killing of Jacky Jie Cai Liang",
+      "url": "https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang",
+      "description": "On November 25, 2026, Jie Cai \"Jacky\" Liang, a 42-year-old Chinese citizen who worked as a chef in New York City, was fatally attacked while riding the the subway. Two boys, ages 12 and 17, were accused of beating Liang unconscious at the Fort Hamilton Parkway station. Liang died of his injuries on December 4, after spending nine days paralyzed and in a coma",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "kind": "Most read",
+      "title": "Jeff Bezos",
+      "url": "https://en.wikipedia.org/wiki/Jeff_Bezos",
+      "description": "Jeffrey Preston Bezos is an American businessman, and the founder, executive chairman, and former president and CEO of Amazon, the world's largest e-commerce and cloud computing company. According to the Bloomberg Billionaires Index and Forbes, he was the world's wealthiest person from 2017 to 2021, and in 2026, his net worth was approximately US$284 billion",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg/330px-260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     }
   ]
 }
