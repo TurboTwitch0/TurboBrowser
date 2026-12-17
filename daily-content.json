@@ -1,21 +1,28 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-16T21:09:04.862Z",
+  "updatedAt": "2026-12-17T17:56:44.261Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "Anna Anderson",
-      "url": "https://en.wikipedia.org/wiki/Anna_Anderson",
-      "description": "Anna Anderson was an impostor who claimed to be Grand Duchess Anastasia Nikolaevna of Russia. Anastasia, the youngest daughter of the last Tsar and Tsarina of Russia, Nicholas II and Alexandra, was murdered along with her parents and siblings on 17 July 1918 by Bolshevik revolutionaries in Yekaterinburg, Russia, but the location of her body was unknown until",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/a/a1/AnnaAnderson1922.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "SMS Schleswig-Holstein",
+      "url": "https://en.wikipedia.org/wiki/SMS_Schleswig-Holstein",
+      "description": "SMS Schleswig-Holstein was the last of the five pre-dreadnought-type Deutschland-class battleships built by the German Kaiserliche Marine. The ship, named for the province of Schleswig-Holstein, was laid down in the Germaniawerft shipyard in Kiel in August 1905 and commissioned into the fleet nearly three years later in July 1908. The ships of her class were",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/1/14/Bundesarchiv_DVM_10_Bild-23-63-47%2C_Linienschiff_%22Schleswig-Holstein%22.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "kind": "Most read",
       "title": "Avengers: Doomsday",
       "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
-      "description": "Avengers: Doomsday is a 2026 American superhero film based on the Marvel Comics superhero team the Avengers. Produced by Marvel Studios and distributed by Walt Disney Studios Motion Pictures, it is the sequel to Avengers: Endgame (2019) and the 39th film in the Marvel Cinematic Universe (MCU). Directed by Anthony and Joe Russo, and written by Stephen McFeely",
+      "description": "Avengers: Doomsday is a 2026 American superhero film based on the Marvel Comics superhero team the Avengers. Produced by Marvel Studios and AGBO, and distributed by Walt Disney Studios Motion Pictures, it is the sequel to Avengers: Endgame (2019) and the 39th film in the Marvel Cinematic Universe (MCU). Directed by Anthony and Joe Russo, and written by Steph",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "kind": "Most read",
+      "title": "Ah Meng",
+      "url": "https://en.wikipedia.org/wiki/Ah_Meng",
+      "description": "Ah Meng was a female Sumatran orangutan and a tourism icon of Singapore. Ah Meng was originally from Indonesia and was kept illegally in Singapore as a domestic pet before being recovered by a veterinarian in 1971. She was then eleven years old and was given a home at the Singapore Zoo.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/AhMeng_%28cropped%29.JPG/330px-AhMeng_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
@@ -26,29 +33,24 @@
     },
     {
       "kind": "Most read",
-      "title": "Deaths in 2026",
-      "url": "https://en.wikipedia.org/wiki/Deaths_in_2026",
-      "description": "The following notable deaths occurred in 2026. Names are reported under the date of death, in alphabetical order. A typical entry reports information in the following sequence:Name, age, country of citizenship at birth, subsequent nationality, what subject was noted for, cause of death, and a reference."
+      "title": "Dune: Part Three",
+      "url": "https://en.wikipedia.org/wiki/Dune%3A_Part_Three",
+      "description": "Dune: Part Three is a 2026 American epic space opera film directed by Denis Villeneuve, from a screenplay he wrote with Brian K. Vaughan. Based on the Dune novels by Frank Herbert, it is the sequel to Dune: Part Two (2024) and the final installment of a trilogy of films developed by Legendary Pictures. Villeneuve produced the film with his wife and business ",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/7/7b/Dune_Part_Three_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "kind": "Most read",
-      "title": "The Lord of the Rings: The Hunt for Gollum",
-      "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings%3A_The_Hunt_for_Gollum",
-      "description": "The Lord of the Rings: The Hunt for Gollum is an upcoming fantasy film directed by Andy Serkis, written by Fran Walsh, Philippa Boyens, Phoebe Gittins, and Arty Papageorgiou, and based on characters created by J. R. R. Tolkien. Expanding on producer Peter Jackson's The Lord of the Rings (2001–2003) and The Hobbit (2012–2014) film trilogies, it follows Stride"
+      "title": "Anna's Archive",
+      "url": "https://en.wikipedia.org/wiki/Anna's_Archive",
+      "description": "Anna's Archive was an open-source search engine for shadow libraries that was launched by the pseudonymous Anna, shortly after law enforcement efforts to shut down Z-Library in 2022. The site aggregated records from Z-Library, Sci-Hub, and Library Genesis (LibGen), among other sources. It called itself \"the largest truly open library in human history\", and h",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Annasarchivehome_1.15.25.png/330px-Annasarchivehome_1.15.25.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
-      "title": "Killing of Jacky Liang",
-      "url": "https://en.wikipedia.org/wiki/Killing_of_Jacky_Liang",
-      "description": "On November 25, 2026, Jacky Liang, a 42-year-old Chinese citizen who worked as a chef in New York City, was fatally attacked while riding the New York City Subway. Two boys, ages 12 and 17, were accused of beating Liang unconscious and stomping on his head. Liang died of his injuries on December 4, after spending nine days paralyzed and in a coma.",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/6/62/Jacky_Liang_head_stomp_by_attacker.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    {
-      "kind": "Most read",
-      "title": "Jeff Bezos",
-      "url": "https://en.wikipedia.org/wiki/Jeff_Bezos",
-      "description": "Jeffrey Preston Bezos is an American businessman, and the founder, executive chairman, and former president and CEO of Amazon, the world's largest e-commerce and cloud computing company. According to the Bloomberg Billionaires Index and Forbes, he was the world's wealthiest person from 2017 to 2021, and in 2026, his net worth was approximately US$284 billion",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg/330px-260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "title": "Avengers: Secret Wars",
+      "url": "https://en.wikipedia.org/wiki/Avengers%3A_Secret_Wars",
+      "description": "Avengers: Secret Wars is an upcoming American superhero film based on the Marvel Comics superhero team the Avengers. Produced by Marvel Studios and AGBO, and distributed by Walt Disney Studios Motion Pictures, it is intended to be a direct sequel to Avengers: Doomsday (2026) and the 40th film in the Marvel Cinematic Universe (MCU). Directed by Anthony and Jo",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Avengers_Secret_Wars_logo.jpg/330px-Avengers_Secret_Wars_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     }
   ]
 }
