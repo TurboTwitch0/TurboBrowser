@@ -1,20 +1,20 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-19T17:09:25.293Z",
+  "updatedAt": "2026-12-20T17:22:50.516Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "Martinique macaw",
-      "url": "https://en.wikipedia.org/wiki/Martinique_macaw",
-      "description": "The Martinique macaw or orange-bellied macaw is a hypothetical extinct species of macaw which may have lived on the Lesser Antillean island of Martinique, in the eastern Caribbean Sea. It was scientifically described by Walter Rothschild in 1905, based on a 1630s description of blue and orange-yellow macaws by Jacques Bouton. No other evidence of its existen",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Ara_martinica.jpg/960px-Ara_martinica.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "title": "In Memory of Theo Faiss",
+      "url": "https://en.wikipedia.org/wiki/In_Memory_of_Theo_Faiss",
+      "description": "In Memory of Theo Faiss is the name of two related 1921 reliefs by the English sculptor Edith Maryon. A close associate of Anthroposophical Society leader Rudolf Steiner, Maryon made the work to commemorate the seven-year-old Theo Faiss, who was killed by an overturned horse-drawn wagon in 1914. Faiss had been well liked by the community in Dornach, Switzerl",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/In_Memory_of_Theo_Faiss_by_Edith_Maryon_%28version_1%29.jpg/960px-In_Memory_of_Theo_Faiss_by_Edith_Maryon_%28version_1%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
       "title": "Avengers: Doomsday",
       "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
-      "description": "Avengers: Doomsday is a 2026 American superhero film based on Marvel Comics featuring the superhero team the Avengers. Produced by Marvel Studios and AGBO, and distributed by Walt Disney Studios Motion Pictures, it is the sequel to Avengers: Endgame (2019) and the 39th film in the Marvel Cinematic Universe (MCU). Directed by Anthony and Joe Russo and written",
+      "description": "Avengers: Doomsday is a 2026 American superhero film based on Marvel Comics featuring the superhero team the Avengers. Produced by Marvel Studios and AGBO, and distributed by Walt Disney Studios Motion Pictures, it is the sequel to Avengers: Endgame (2019) and the 39th film in the Marvel Cinematic Universe (MCU). Directed by Anthony and Joe Russo, and writte",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
@@ -23,6 +23,12 @@
       "url": "https://en.wikipedia.org/wiki/Dune%3A_Part_Three",
       "description": "Dune: Part Three is a 2026 American epic space opera film directed by Denis Villeneuve, from a screenplay he wrote with Brian K. Vaughan. Based on the Dune novels by Frank Herbert, it is the sequel to Dune: Part Two (2024) and the final installment of a trilogy of films developed by Legendary Pictures. Villeneuve produced the film with his wife and business ",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/en/7/7b/Dune_Part_Three_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "kind": "Most read",
+      "title": "Going postal",
+      "url": "https://en.wikipedia.org/wiki/Going_postal",
+      "description": "Going postal is an American English slang phrase referring to becoming extremely angry or uncontrollable, often to the point of violence, and usually in a workplace environment. The expression derives from a series of incidents in which United States Postal Service (USPS) workers shot and killed people in acts of mass murder. Between 1970 and 1997, more than"
     },
     {
       "kind": "Most read",
@@ -40,15 +46,10 @@
     },
     {
       "kind": "Most read",
-      "title": "Deaths in 2026",
-      "url": "https://en.wikipedia.org/wiki/Deaths_in_2026",
-      "description": "The following notable deaths occurred in 2026. Names are reported under the date of death, in alphabetical order. A typical entry reports information in the following sequence:Name, age, country of citizenship at birth, subsequent nationality, what subject was noted for, cause of death, and a reference."
-    },
-    {
-      "kind": "Most read",
-      "title": "Harvest now, decrypt later",
-      "url": "https://en.wikipedia.org/wiki/Harvest_now%2C_decrypt_later",
-      "description": "In cryptography, harvest now, decrypt later (HNDL) is a surveillance strategy that relies on the acquisition and long-term storage of currently unreadable encrypted data awaiting possible breakthroughs in decryption technology that would render it readable in the future. A cited historical precedent for HNDL is the Venona project, a U.S. counterintelligence "
+      "title": "Luigi Mangione",
+      "url": "https://en.wikipedia.org/wiki/Luigi_Mangione",
+      "description": "Luigi Nicholas Mangione is an American man who shot and killed Brian Thompson, the CEO of UnitedHealthcare, in 2024.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Suspect_in_Brian_Thompson_killing_at_hotel_01.png/330px-Suspect_in_Brian_Thompson_killing_at_hotel_01.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     }
   ]
 }
