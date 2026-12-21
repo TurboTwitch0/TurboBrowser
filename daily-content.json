@@ -1,14 +1,14 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-20T17:22:50.516Z",
+  "updatedAt": "2026-12-21T21:07:29.468Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "In Memory of Theo Faiss",
-      "url": "https://en.wikipedia.org/wiki/In_Memory_of_Theo_Faiss",
-      "description": "In Memory of Theo Faiss is the name of two related 1921 reliefs by the English sculptor Edith Maryon. A close associate of Anthroposophical Society leader Rudolf Steiner, Maryon made the work to commemorate the seven-year-old Theo Faiss, who was killed by an overturned horse-drawn wagon in 1914. Faiss had been well liked by the community in Dornach, Switzerl",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/In_Memory_of_Theo_Faiss_by_Edith_Maryon_%28version_1%29.jpg/960px-In_Memory_of_Theo_Faiss_by_Edith_Maryon_%28version_1%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "title": "Fredonian Rebellion",
+      "url": "https://en.wikipedia.org/wiki/Fredonian_Rebellion",
+      "description": "The Fredonian Rebellion or Texan revolt of 1826 was the first attempt by Anglo-American settlers in Texas to secede from Mexico. The settlers, led by empresario Haden Edwards, declared independence from Mexican Texas and created the Republic of Fredonia near Nacogdoches. The short-lived republic encompassed the land the Mexican government had granted to Edwa",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Map_of_Texas_highlighting_Nacogdoches_County.svg/960px-Map_of_Texas_highlighting_Nacogdoches_County.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
@@ -19,16 +19,17 @@
     },
     {
       "kind": "Most read",
+      "title": "Bigg Boss (Hindi TV series) season 20",
+      "url": "https://en.wikipedia.org/wiki/Bigg_Boss_(Hindi_TV_series)_season_20",
+      "description": "Bigg Boss 20, also known as Bigg Boss: Tathas-two, was the twentieth season of the Indian Hindi-language reality television series Bigg Boss. It premiered on 6 September 2026 on Colors TV and streams digitally on JioHotstar. Salman Khan is hosted the show for the seventeenth consecutive season. The grand finale aired on 20 December 2026 where Yung DSA won th",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2a/Bigg_Boss_Hindi_Season_20.1_logo.jpg/330px-Bigg_Boss_Hindi_Season_20.1_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "kind": "Most read",
       "title": "Dune: Part Three",
       "url": "https://en.wikipedia.org/wiki/Dune%3A_Part_Three",
       "description": "Dune: Part Three is a 2026 American epic space opera film directed by Denis Villeneuve, from a screenplay he wrote with Brian K. Vaughan. Based on the Dune novels by Frank Herbert, it is the sequel to Dune: Part Two (2024) and the final installment of a trilogy of films developed by Legendary Pictures. Villeneuve produced the film with his wife and business ",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/en/7/7b/Dune_Part_Three_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    {
-      "kind": "Most read",
-      "title": "Going postal",
-      "url": "https://en.wikipedia.org/wiki/Going_postal",
-      "description": "Going postal is an American English slang phrase referring to becoming extremely angry or uncontrollable, often to the point of violence, and usually in a workplace environment. The expression derives from a series of incidents in which United States Postal Service (USPS) workers shot and killed people in acts of mass murder. Between 1970 and 1997, more than"
     },
     {
       "kind": "Most read",
@@ -46,10 +47,10 @@
     },
     {
       "kind": "Most read",
-      "title": "Luigi Mangione",
-      "url": "https://en.wikipedia.org/wiki/Luigi_Mangione",
-      "description": "Luigi Nicholas Mangione is an American man who shot and killed Brian Thompson, the CEO of UnitedHealthcare, in 2024.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Suspect_in_Brian_Thompson_killing_at_hotel_01.png/330px-Suspect_in_Brian_Thompson_killing_at_hotel_01.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "title": "Antti Niemi (ice hockey)",
+      "url": "https://en.wikipedia.org/wiki/Antti_Niemi_(ice_hockey)",
+      "description": "Antti Niemi was a Finnish professional ice hockey player who played as a goaltender. During the 2009–10 season as a member of the Chicago Blackhawks, he became the first Finnish goaltender to win the Stanley Cup, and also played for the San Jose Sharks, Dallas Stars, Pittsburgh Penguins, Florida Panthers, and Montreal Canadiens.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Antti_Niemi_4_2017-10-04.jpg/330px-Antti_Niemi_4_2017-10-04.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     }
   ]
 }
