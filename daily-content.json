@@ -1,14 +1,13 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-21T21:07:29.468Z",
+  "updatedAt": "2026-12-22T19:24:23.421Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "Fredonian Rebellion",
-      "url": "https://en.wikipedia.org/wiki/Fredonian_Rebellion",
-      "description": "The Fredonian Rebellion or Texan revolt of 1826 was the first attempt by Anglo-American settlers in Texas to secede from Mexico. The settlers, led by empresario Haden Edwards, declared independence from Mexican Texas and created the Republic of Fredonia near Nacogdoches. The short-lived republic encompassed the land the Mexican government had granted to Edwa",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Map_of_Texas_highlighting_Nacogdoches_County.svg/960px-Map_of_Texas_highlighting_Nacogdoches_County.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "title": "Title (song)",
+      "url": "https://en.wikipedia.org/wiki/Title_(song)",
+      "description": "\"Title\" is a song by American singer-songwriter Meghan Trainor from her 2014 debut extended play recording of the same name. She wrote the track with its producer, Kevin Kadish. Epic Records considered it for release as Trainor's second single but eventually decided on \"Lips Are Movin\" (2014). The song is in a doo-wop style with Caribbean influences. Lyrical"
     },
     {
       "kind": "Most read",
@@ -19,17 +18,30 @@
     },
     {
       "kind": "Most read",
-      "title": "Bigg Boss (Hindi TV series) season 20",
-      "url": "https://en.wikipedia.org/wiki/Bigg_Boss_(Hindi_TV_series)_season_20",
-      "description": "Bigg Boss 20, also known as Bigg Boss: Tathas-two, was the twentieth season of the Indian Hindi-language reality television series Bigg Boss. It premiered on 6 September 2026 on Colors TV and streams digitally on JioHotstar. Salman Khan is hosted the show for the seventeenth consecutive season. The grand finale aired on 20 December 2026 where Yung DSA won th",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2a/Bigg_Boss_Hindi_Season_20.1_logo.jpg/330px-Bigg_Boss_Hindi_Season_20.1_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "title": "Frankie Valli",
+      "url": "https://en.wikipedia.org/wiki/Frankie_Valli",
+      "description": "Francesco Stephen Castelluccio, better known by his stage name Frankie Valli, was an American singer who was the lead vocalist of the Four Seasons as well as a successful solo artist. He was known for his countertenor voice.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Frankie_Valli_Liverpool_03.jpg/330px-Frankie_Valli_Liverpool_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "kind": "Most read",
+      "title": "Lance Henriksen",
+      "url": "https://en.wikipedia.org/wiki/Lance_Henriksen",
+      "description": "Lance James Henriksen was an American actor. He was known for his roles in various science fiction, action and horror genre productions, including Bishop in the Alien film franchise and Frank Black in the television series Millennium (1996–1999), for which he received three Golden Globe Awards nominations, and The X-Files (1999).",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Lance_Henriksen_Dragon_Con_%28cropped%29.jpg/330px-Lance_Henriksen_Dragon_Con_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
       "title": "Dune: Part Three",
       "url": "https://en.wikipedia.org/wiki/Dune%3A_Part_Three",
-      "description": "Dune: Part Three is a 2026 American epic space opera film directed by Denis Villeneuve, from a screenplay he wrote with Brian K. Vaughan. Based on the Dune novels by Frank Herbert, it is the sequel to Dune: Part Two (2024) and the final installment of a trilogy of films developed by Legendary Pictures. Villeneuve produced the film with his wife and business ",
+      "description": "Dune: Part Three is a 2026 epic space opera film directed by Denis Villeneuve, from a screenplay he wrote with Brian K. Vaughan. Based on the Dune novels by Frank Herbert, it is the sequel to Dune: Part Two (2024) and the final installment of a trilogy of films developed by Legendary Pictures. Villeneuve produced the film with his wife and business partner T",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/en/7/7b/Dune_Part_Three_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "kind": "Most read",
+      "title": "Deaths in 2026",
+      "url": "https://en.wikipedia.org/wiki/Deaths_in_2026",
+      "description": "The following notable deaths occurred in 2026. Names are reported under the date of death, in alphabetical order. A typical entry reports information in the following sequence:Name, age, country of citizenship at birth, subsequent nationality, what subject was noted for, cause of death, and a reference."
     },
     {
       "kind": "Most read",
@@ -37,20 +49,6 @@
       "url": "https://en.wikipedia.org/wiki/Avengers%3A_Secret_Wars",
       "description": "Avengers: Secret Wars is an upcoming American superhero film based on the Marvel Comics superhero team the Avengers. Produced by Marvel Studios and AGBO, and distributed by Walt Disney Studios Motion Pictures, it is intended to be the sequel to Avengers: Doomsday (2026) and the 40th film in the Marvel Cinematic Universe (MCU). Directed by Anthony and Joe Rus",
       "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Avengers_Secret_Wars_logo.jpg/330px-Avengers_Secret_Wars_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "kind": "Most read",
-      "title": "Killing of JonBenét Ramsey",
-      "url": "https://en.wikipedia.org/wiki/Killing_of_JonBen%C3%A9t_Ramsey",
-      "description": "Late on the night of December 25 or during the early morning hours of December 26, 1996, six‑year‑old JonBenét Patricia Ramsey was murdered in her family's home at 755 15th Street in Boulder, Colorado. She was reported missing early on December 26, and her body was found about seven hours later in the basement of the house. Her skull had an 8.5 in (220 mm) f",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/8/88/Jonbenet-ramsey.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    {
-      "kind": "Most read",
-      "title": "Antti Niemi (ice hockey)",
-      "url": "https://en.wikipedia.org/wiki/Antti_Niemi_(ice_hockey)",
-      "description": "Antti Niemi was a Finnish professional ice hockey player who played as a goaltender. During the 2009–10 season as a member of the Chicago Blackhawks, he became the first Finnish goaltender to win the Stanley Cup, and also played for the San Jose Sharks, Dallas Stars, Pittsburgh Penguins, Florida Panthers, and Montreal Canadiens.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Antti_Niemi_4_2017-10-04.jpg/330px-Antti_Niemi_4_2017-10-04.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     }
   ]
 }
