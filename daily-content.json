@@ -1,13 +1,14 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-22T19:24:23.421Z",
+  "updatedAt": "2026-12-23T19:03:23.219Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "Title (song)",
-      "url": "https://en.wikipedia.org/wiki/Title_(song)",
-      "description": "\"Title\" is a song by American singer-songwriter Meghan Trainor from her 2014 debut extended play recording of the same name. She wrote the track with its producer, Kevin Kadish. Epic Records considered it for release as Trainor's second single but eventually decided on \"Lips Are Movin\" (2014). The song is in a doo-wop style with Caribbean influences. Lyrical"
+      "title": "Richard Thomas Glyn",
+      "url": "https://en.wikipedia.org/wiki/Richard_Thomas_Glyn",
+      "description": "Lieutenant-General Richard Thomas Glyn was a British Army officer. He joined the 82nd Regiment of Foot in 1850 after his father purchased him an ensign's commission. Glyn served with the regiment in the Crimean War and rose in rank to captain before transferring to the 24th Regiment of Foot in 1856. He served with that regiment during the Indian Mutiny and w",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Richard_Thomas_Glyn.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "kind": "Most read",
@@ -18,37 +19,38 @@
     },
     {
       "kind": "Most read",
-      "title": "Frankie Valli",
-      "url": "https://en.wikipedia.org/wiki/Frankie_Valli",
-      "description": "Francesco Stephen Castelluccio, better known by his stage name Frankie Valli, was an American singer who was the lead vocalist of the Four Seasons as well as a successful solo artist. He was known for his countertenor voice.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Frankie_Valli_Liverpool_03.jpg/330px-Frankie_Valli_Liverpool_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "kind": "Most read",
-      "title": "Lance Henriksen",
-      "url": "https://en.wikipedia.org/wiki/Lance_Henriksen",
-      "description": "Lance James Henriksen was an American actor. He was known for his roles in various science fiction, action and horror genre productions, including Bishop in the Alien film franchise and Frank Black in the television series Millennium (1996–1999), for which he received three Golden Globe Awards nominations, and The X-Files (1999).",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Lance_Henriksen_Dragon_Con_%28cropped%29.jpg/330px-Lance_Henriksen_Dragon_Con_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "title": "Tommy DeVito (American football)",
+      "url": "https://en.wikipedia.org/wiki/Tommy_DeVito_(American_football)",
+      "description": "Thomas Nicholas DeVito Jr. is an American professional football quarterback for the New England Patriots of the National Football League (NFL). He played his first five seasons of college football with the Syracuse Orange and his last with the Illinois Fighting Illini. DeVito signed with the New York Giants as an undrafted free agent in 2023. He joined the P",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Tommy_DeVito_Jun_2024.png/330px-Tommy_DeVito_Jun_2024.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
       "title": "Dune: Part Three",
       "url": "https://en.wikipedia.org/wiki/Dune%3A_Part_Three",
-      "description": "Dune: Part Three is a 2026 epic space opera film directed by Denis Villeneuve, from a screenplay he wrote with Brian K. Vaughan. Based on the Dune novels by Frank Herbert, it is the sequel to Dune: Part Two (2024) and the final installment of a trilogy of films developed by Legendary Pictures. Villeneuve produced the film with his wife and business partner T",
+      "description": "Dune: Part Three is a 2026 American epic space opera film directed by Denis Villeneuve, from a screenplay he wrote with Brian K. Vaughan. Based on the Dune novels by Frank Herbert, it is the sequel to Dune: Part Two (2024) and the final installment of a trilogy of films developed by Villeneuve and Legendary Pictures. Villeneuve produced the film with his wif",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/en/7/7b/Dune_Part_Three_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "kind": "Most read",
-      "title": "Deaths in 2026",
-      "url": "https://en.wikipedia.org/wiki/Deaths_in_2026",
-      "description": "The following notable deaths occurred in 2026. Names are reported under the date of death, in alphabetical order. A typical entry reports information in the following sequence:Name, age, country of citizenship at birth, subsequent nationality, what subject was noted for, cause of death, and a reference."
+      "title": "Frankie Valli",
+      "url": "https://en.wikipedia.org/wiki/Frankie_Valli",
+      "description": "Francesco Stephen Castelluccio, better known by his stage name Frankie Valli, was an American singer who was the lead vocalist of the Four Seasons as well as a successful solo artist. He was known for his countertenor voice.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Frankie_Valli..._Is_the_Word_%281978_Warner_publicity_photo%29_%28fxd%29.jpg/330px-Frankie_Valli..._Is_the_Word_%281978_Warner_publicity_photo%29_%28fxd%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
-      "title": "Avengers: Secret Wars",
-      "url": "https://en.wikipedia.org/wiki/Avengers%3A_Secret_Wars",
-      "description": "Avengers: Secret Wars is an upcoming American superhero film based on the Marvel Comics superhero team the Avengers. Produced by Marvel Studios and AGBO, and distributed by Walt Disney Studios Motion Pictures, it is intended to be the sequel to Avengers: Doomsday (2026) and the 40th film in the Marvel Cinematic Universe (MCU). Directed by Anthony and Joe Rus",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Avengers_Secret_Wars_logo.jpg/330px-Avengers_Secret_Wars_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "title": "The Legend of Zelda (film)",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda_(film)",
+      "description": "The Legend of Zelda is an upcoming fantasy adventure film based on the video game series by Nintendo. It is directed by Wes Ball and written by T. S. Nowlin from a story by Derek Connolly. The film stars Bo Bragason, Benjamin Evan Ainsworth, Uli Latukefu, Dichen Lachman, Simon Helberg, and Sam Neill in one of his final film appearances.",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/d/d5/The_Legend_of_Zelda_film_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "kind": "Most read",
+      "title": "Richard Portnow",
+      "url": "https://en.wikipedia.org/wiki/Richard_Portnow",
+      "description": "Richard Portnow was an American actor known for such films and television series as Good Morning, Vietnam, Barton Fink, Kindergarten Cop, Sister Act, Bogus, Law Abiding Citizen, Private Parts, The Sopranos, Trumbo, Find Me Guilty, and Boston Legal.",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/d/d6/Richard_Portnow_in_Suits_%28TV_Series%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     }
   ]
 }
