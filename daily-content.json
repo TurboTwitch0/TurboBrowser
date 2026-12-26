@@ -1,28 +1,28 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-25T18:45:55.434Z",
+  "updatedAt": "2026-12-26T17:42:42.501Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "Unser Mund sei voll Lachens, BWV 110",
-      "url": "https://en.wikipedia.org/wiki/Unser_Mund_sei_voll_Lachens%2C_BWV_110",
-      "description": "Unser Mund sei voll Lachens, BWV 110, is a church cantata by Johann Sebastian Bach. He composed the Christmas cantata in Leipzig for Christmas Day and first performed it on 25 December 1725.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Page_5_from_Unser_Mund_sei_voll_Lachens%2C_BWV_110_by_J.S._Bach_I1%29.jpg/960px-Page_5_from_Unser_Mund_sei_voll_Lachens%2C_BWV_110_by_J.S._Bach_I1%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "kind": "Most read",
-      "title": "Clint Eastwood",
-      "url": "https://en.wikipedia.org/wiki/Clint_Eastwood",
-      "description": "Clinton Eastwood Jr. was an American actor and filmmaker. After achieving success in the Western television series Rawhide (1959–1965), Eastwood rose to international fame with his role as the \"Man with No Name\" in Sergio Leone's Dollars Trilogy of spaghetti Westerns during the mid-1960s, and as antihero police officer Harry Callahan in the five Dirty Harry ",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Clint_Eastwood_-_Dirty_Harry_NBC_press_photo.webp/330px-Clint_Eastwood_-_Dirty_Harry_NBC_press_photo.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "title": "Downtown Line",
+      "url": "https://en.wikipedia.org/wiki/Downtown_Line",
+      "description": "The Downtown Line (DTL) is a rail line on the Singapore Mass Rapid Transit (MRT) system. Operated by SBS Transit, the line runs from Bukit Panjang station in the north-west of the country towards Sungei Bedok station in the east, while also making a loop around the city centre. Coloured blue on the rail map, the DTL is the fifth MRT line on the network.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/%28SGP-Singapore%29_Stevens_MRT_Station_Platform_B_2025-02-28.jpg/960px-%28SGP-Singapore%29_Stevens_MRT_Station_Platform_B_2025-02-28.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
       "title": "King (2026 film)",
       "url": "https://en.wikipedia.org/wiki/King_(2026_film)",
-      "description": "King is a 2026 Indian Hindi-language action thriller film directed by Siddharth Anand, who also co-wrote the screenplay with Sujoy Ghosh and Suresh Nair. Produced by Gauri Khan and Mamta Anand under Red Chillies Entertainment and Marflix Pictures, the film stars Shah Rukh Khan in the titular role alongside, Suhana Khan, Deepika Padukone, Anil Kapoor, Abhishe",
+      "description": "King is a 2026 Indian Hindi-language action thriller film co-written and directed by Siddharth Anand. Produced by Gauri Khan and Mamta Anand under Red Chillies Entertainment and Marflix Pictures, the film stars Shah Rukh Khan in the titular role alongside Suhana Khan, Abhishek Bachchan, Jaideep Ahlawat, Raghav Juyal, Jackie Shroff, Arshad Warsi, Abhay Verma ",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/en/f/fd/King_%28Hindi_film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "kind": "Most read",
+      "title": "Harry Potter (TV series)",
+      "url": "https://en.wikipedia.org/wiki/Harry_Potter_(TV_series)",
+      "description": "Harry Potter is a fantasy television series developed by Francesca Gardiner for HBO, based on the book series by J. K. Rowling. It is the second screen adaptation of the books, following the film series distributed by Warner Bros. Pictures, and is part of the Wizarding World franchise. Produced by HBO Entertainment, Brontë Film & TV, Heyday Television, and W",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Harry_Potter_TV_series_logo.png/330px-Harry_Potter_TV_series_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
@@ -33,23 +33,23 @@
     },
     {
       "kind": "Most read",
-      "title": "The Further Mis-Adventures of Cliff Booth",
-      "url": "https://en.wikipedia.org/wiki/The_Further_Mis-Adventures_of_Cliff_Booth",
-      "description": "The Further Mis-Adventures of Cliff Booth is a 2026 American crime comedy drama film directed by David Fincher and written by Quentin Tarantino. Produced by Peter Mavromates, Ceán Chaffin, and Brad Pitt, it is a spin-off to Once Upon a Time in Hollywood (2019), with Pitt reprising his role as stunt double Cliff Booth. The cast also features Elizabeth Debicki",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/a/a2/The_Further_Mis-Adventures_of_Cliff_Booth_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "Clint Eastwood",
+      "url": "https://en.wikipedia.org/wiki/Clint_Eastwood",
+      "description": "Clinton Eastwood Jr. was an American actor and filmmaker. After achieving success in the Western television series Rawhide (1959–1965), Eastwood rose to international fame with his role as the \"Man with No Name\" in Sergio Leone's Dollars Trilogy of spaghetti Westerns during the mid-1960s, and as antihero police officer Harry Callahan in the five Dirty Harry ",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg/330px-Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
-      "title": "Clint Eastwood filmography",
-      "url": "https://en.wikipedia.org/wiki/Clint_Eastwood_filmography",
-      "description": "Clint Eastwood (1930–2026) was an American actor, director, producer, singer, composer, and lyricist. He appeared in over 60 films over a 72-year career that began with small, uncredited film roles and television appearances, including the eight-season series Rawhide (1959–1965). His breakout film role was as the Man with No Name in the Sergio Leone–directed",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Clint_Eastwood_1976_%28cropped%29.jpg/330px-Clint_Eastwood_1976_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "title": "Saturday night special",
+      "url": "https://en.wikipedia.org/wiki/Saturday_night_special",
+      "description": "Saturday night special is a colloquial term in the United States and Canada for inexpensive, compact, small-caliber handguns made of poor-quality metal. Sometimes known as junk guns, some states define these guns by means of composition or material strength. In the late 19th century and early 20th century, they were commonly referred to as suicide specials.",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/R%C3%B6hm_RG-14_at_Regan_Presidential_Library.jpg/330px-R%C3%B6hm_RG-14_at_Regan_Presidential_Library.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
       "title": "Werwulf",
       "url": "https://en.wikipedia.org/wiki/Werwulf",
-      "description": "Werwulf is a 2026 period gothic supernatural folk horror film directed by Robert Eggers from a screenplay he co-wrote with Sjón. The film stars Aaron Taylor-Johnson, Willem Dafoe, and Lily-Rose Depp. Set in 14th-century England, the film follows a town haunted by a beast that threatens the safety of a man and his family.",
+      "description": "Werwulf is a 2026 period gothic supernatural folk horror film directed by Robert Eggers from a screenplay he co-wrote with Sjón. It stars Aaron Taylor-Johnson, Willem Dafoe, and Lily-Rose Depp. Set in fourteenth-century England, the film follows a village haunted by a beast that threatens the safety of a man and his family.",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/en/7/73/Werwulf_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     }
   ]
