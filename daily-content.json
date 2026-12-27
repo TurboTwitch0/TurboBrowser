@@ -1,14 +1,14 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-26T17:42:42.501Z",
+  "updatedAt": "2026-12-27T18:06:14.999Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "Downtown Line",
-      "url": "https://en.wikipedia.org/wiki/Downtown_Line",
-      "description": "The Downtown Line (DTL) is a rail line on the Singapore Mass Rapid Transit (MRT) system. Operated by SBS Transit, the line runs from Bukit Panjang station in the north-west of the country towards Sungei Bedok station in the east, while also making a loop around the city centre. Coloured blue on the rail map, the DTL is the fifth MRT line on the network.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/%28SGP-Singapore%29_Stevens_MRT_Station_Platform_B_2025-02-28.jpg/960px-%28SGP-Singapore%29_Stevens_MRT_Station_Platform_B_2025-02-28.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "title": "Deadalive",
+      "url": "https://en.wikipedia.org/wiki/Deadalive",
+      "description": "\"Deadalive\" is the fifteenth episode of the eighth season of the science fiction television series The X-Files. It was written by executive producers Chris Carter and Frank Spotnitz, and was directed by Tony Wharmby. It explores the series' alien mythology story arc. Following its North American premiere on April 1, 2001, it received a Nielsen household rati",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/d/d9/Deadalive_TXF.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "kind": "Most read",
@@ -29,28 +29,28 @@
       "title": "Avengers: Doomsday",
       "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
       "description": "Avengers: Doomsday is a 2026 American superhero film based on Marvel Comics featuring the superhero team the Avengers. Produced by Marvel Studios and AGBO, and distributed by Walt Disney Studios Motion Pictures, it is the sequel to Avengers: Endgame (2019) and the 39th film in the Marvel Cinematic Universe (MCU). Directed by Anthony and Joe Russo, and writte",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    {
-      "kind": "Most read",
-      "title": "Clint Eastwood",
-      "url": "https://en.wikipedia.org/wiki/Clint_Eastwood",
-      "description": "Clinton Eastwood Jr. was an American actor and filmmaker. After achieving success in the Western television series Rawhide (1959–1965), Eastwood rose to international fame with his role as the \"Man with No Name\" in Sergio Leone's Dollars Trilogy of spaghetti Westerns during the mid-1960s, and as antihero police officer Harry Callahan in the five Dirty Harry ",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg/330px-Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "kind": "Most read",
-      "title": "Saturday night special",
-      "url": "https://en.wikipedia.org/wiki/Saturday_night_special",
-      "description": "Saturday night special is a colloquial term in the United States and Canada for inexpensive, compact, small-caliber handguns made of poor-quality metal. Sometimes known as junk guns, some states define these guns by means of composition or material strength. In the late 19th century and early 20th century, they were commonly referred to as suicide specials.",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/R%C3%B6hm_RG-14_at_Regan_Presidential_Library.jpg/330px-R%C3%B6hm_RG-14_at_Regan_Presidential_Library.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ee/Avengers_Doomsday_poster.jpg/330px-Avengers_Doomsday_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
       "title": "Werwulf",
       "url": "https://en.wikipedia.org/wiki/Werwulf",
-      "description": "Werwulf is a 2026 period gothic supernatural folk horror film directed by Robert Eggers from a screenplay he co-wrote with Sjón. It stars Aaron Taylor-Johnson, Willem Dafoe, and Lily-Rose Depp. Set in fourteenth-century England, the film follows a village haunted by a beast that threatens the safety of a man and his family.",
+      "description": "Werwulf is a 2026 gothic horror film directed by Robert Eggers from a screenplay he co-wrote with Sjón. It stars Aaron Taylor-Johnson, Willem Dafoe, and Lily-Rose Depp. Set in fourteenth-century England, the film follows a village haunted by a beast that threatens the safety of a man and his family.",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/en/7/73/Werwulf_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "kind": "Most read",
+      "title": "Clint Eastwood",
+      "url": "https://en.wikipedia.org/wiki/Clint_Eastwood",
+      "description": "Clinton Eastwood Jr. was an American actor and filmmaker. He was known as one of Hollywood's most recognizable film stars through his distinct tough but quiet leading man roles in Westerns and crime dramas before establishing himself as an acclaimed film director. Eastwood is an enduring cultural icon of masculinity. His accolades include four Academy Awards",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg/330px-Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "kind": "Most read",
+      "title": "The Further Mis-Adventures of Cliff Booth",
+      "url": "https://en.wikipedia.org/wiki/The_Further_Mis-Adventures_of_Cliff_Booth",
+      "description": "The Further Mis-Adventures of Cliff Booth is a 2026 American black comedy crime film directed by David Fincher and written by Quentin Tarantino. Produced by Peter Mavromates, Ceán Chaffin, and Brad Pitt, it is a standalone sequel and spin-off to Once Upon a Time in Hollywood (2019), with Pitt reprising his role as stunt double Cliff Booth. The cast also feat",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/a/a2/The_Further_Mis-Adventures_of_Cliff_Booth_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     }
   ]
 }
