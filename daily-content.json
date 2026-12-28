@@ -1,14 +1,14 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-27T18:06:14.999Z",
+  "updatedAt": "2026-12-28T22:34:40.940Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "Deadalive",
-      "url": "https://en.wikipedia.org/wiki/Deadalive",
-      "description": "\"Deadalive\" is the fifteenth episode of the eighth season of the science fiction television series The X-Files. It was written by executive producers Chris Carter and Frank Spotnitz, and was directed by Tony Wharmby. It explores the series' alien mythology story arc. Following its North American premiere on April 1, 2001, it received a Nielsen household rati",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/d/d9/Deadalive_TXF.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "Ice core",
+      "url": "https://en.wikipedia.org/wiki/Ice_core",
+      "description": "An ice core is a core sample that is typically removed from an ice sheet or a high mountain glacier. Since the ice forms from the incremental buildup of annual layers of snow, lower layers are older than upper ones, and an ice core contains ice formed over a range of years. Cores are drilled with hand augers or powered drills; they can reach depths of over 3",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Icecore_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "kind": "Most read",
@@ -19,6 +19,13 @@
     },
     {
       "kind": "Most read",
+      "title": "Avengers: Doomsday",
+      "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
+      "description": "Avengers: Doomsday is a 2026 American superhero film based on Marvel Comics featuring the superhero team the Avengers. Produced by Marvel Studios and AGBO, and distributed by Walt Disney Studios Motion Pictures, it is the sequel to Avengers: Endgame (2019) and the 39th film in the Marvel Cinematic Universe (MCU). Directed by Anthony and Joe Russo, and writte",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "kind": "Most read",
       "title": "Harry Potter (TV series)",
       "url": "https://en.wikipedia.org/wiki/Harry_Potter_(TV_series)",
       "description": "Harry Potter is a fantasy television series developed by Francesca Gardiner for HBO, based on the book series by J. K. Rowling. It is the second screen adaptation of the books, following the film series distributed by Warner Bros. Pictures, and is part of the Wizarding World franchise. Produced by HBO Entertainment, Brontë Film & TV, Heyday Television, and W",
@@ -26,16 +33,9 @@
     },
     {
       "kind": "Most read",
-      "title": "Avengers: Doomsday",
-      "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
-      "description": "Avengers: Doomsday is a 2026 American superhero film based on Marvel Comics featuring the superhero team the Avengers. Produced by Marvel Studios and AGBO, and distributed by Walt Disney Studios Motion Pictures, it is the sequel to Avengers: Endgame (2019) and the 39th film in the Marvel Cinematic Universe (MCU). Directed by Anthony and Joe Russo, and writte",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ee/Avengers_Doomsday_poster.jpg/330px-Avengers_Doomsday_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "kind": "Most read",
       "title": "Werwulf",
       "url": "https://en.wikipedia.org/wiki/Werwulf",
-      "description": "Werwulf is a 2026 gothic horror film directed by Robert Eggers from a screenplay he co-wrote with Sjón. It stars Aaron Taylor-Johnson, Willem Dafoe, and Lily-Rose Depp. Set in fourteenth-century England, the film follows a village haunted by a beast that threatens the safety of a man and his family.",
+      "description": "Werwulf is a 2026 period gothic horror film directed by Robert Eggers from a screenplay he co-wrote with Sjón. It stars Aaron Taylor-Johnson, Willem Dafoe, and Lily-Rose Depp. Set in early fourteenth-century England, the film follows a village haunted by a beast that threatens the safety of a man and his family.",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/en/7/73/Werwulf_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
