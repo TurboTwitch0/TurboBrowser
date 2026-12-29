@@ -1,14 +1,21 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-28T22:34:40.940Z",
+  "updatedAt": "2026-12-29T20:03:07.512Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "Ice core",
-      "url": "https://en.wikipedia.org/wiki/Ice_core",
-      "description": "An ice core is a core sample that is typically removed from an ice sheet or a high mountain glacier. Since the ice forms from the incremental buildup of annual layers of snow, lower layers are older than upper ones, and an ice core contains ice formed over a range of years. Cores are drilled with hand augers or powered drills; they can reach depths of over 3",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Icecore_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "The Hand That Signed the Paper",
+      "url": "https://en.wikipedia.org/wiki/The_Hand_That_Signed_the_Paper",
+      "description": "The Hand That Signed the Paper is a 1994 novel and literary hoax. It was written by Helen Darville, and was published under the name Helen Demidenko. The novel tells the story of a Ukrainian family that collaborated with Nazi Germany during the Holocaust. While the novel initially received a positive reception and was the 1995 winner of Australia's top liter",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/4/40/The_Hand_that_Signed_the_Paper_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "kind": "Most read",
+      "title": "Avengers: Doomsday",
+      "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
+      "description": "Avengers: Doomsday is a 2026 American superhero film based on Marvel Comics featuring the superhero team the Avengers. Produced by Marvel Studios and AGBO, and distributed by Walt Disney Studios Motion Pictures, it is the sequel to Avengers: Endgame (2019) and the 39th film in the Marvel Cinematic Universe (MCU). Directed by Anthony and Joe Russo, and writte",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "kind": "Most read",
@@ -19,10 +26,10 @@
     },
     {
       "kind": "Most read",
-      "title": "Avengers: Doomsday",
-      "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
-      "description": "Avengers: Doomsday is a 2026 American superhero film based on Marvel Comics featuring the superhero team the Avengers. Produced by Marvel Studios and AGBO, and distributed by Walt Disney Studios Motion Pictures, it is the sequel to Avengers: Endgame (2019) and the 39th film in the Marvel Cinematic Universe (MCU). Directed by Anthony and Joe Russo, and writte",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "Cuba",
+      "url": "https://en.wikipedia.org/wiki/Cuba",
+      "description": "Cuba, officially the Republic of Cuba, is an island country in the Caribbean. It comprises the eponymous main island as well as 4,195 islands, islets, and cays. Situated at the convergence of the Caribbean Sea, Gulf of Mexico, and Atlantic Ocean, Cuba is located east of the Yucatán Peninsula, south of both Florida and the Bahamas, west of Hispaniola, and nor",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Flag_of_Cuba.svg/330px-Flag_of_Cuba.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
@@ -40,17 +47,10 @@
     },
     {
       "kind": "Most read",
-      "title": "Clint Eastwood",
-      "url": "https://en.wikipedia.org/wiki/Clint_Eastwood",
-      "description": "Clinton Eastwood Jr. was an American actor and filmmaker. He was known as one of Hollywood's most recognizable film stars through his distinct tough but quiet leading man roles in Westerns and crime dramas before establishing himself as an acclaimed film director. Eastwood is an enduring cultural icon of masculinity. His accolades include four Academy Awards",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg/330px-Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "kind": "Most read",
-      "title": "The Further Mis-Adventures of Cliff Booth",
-      "url": "https://en.wikipedia.org/wiki/The_Further_Mis-Adventures_of_Cliff_Booth",
-      "description": "The Further Mis-Adventures of Cliff Booth is a 2026 American black comedy crime film directed by David Fincher and written by Quentin Tarantino. Produced by Peter Mavromates, Ceán Chaffin, and Brad Pitt, it is a standalone sequel and spin-off to Once Upon a Time in Hollywood (2019), with Pitt reprising his role as stunt double Cliff Booth. The cast also feat",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/a/a2/The_Further_Mis-Adventures_of_Cliff_Booth_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "2026 United States attack on Cuba",
+      "url": "https://en.wikipedia.org/wiki/2026_United_States_attack_on_Cuba",
+      "description": "On December 28, 2026, the United States launched airstrikes on Havana Harbor in Cuba. The attack followed an almost one year-long fuel blockade on Cuba that caused a widespread economic and humanitarian crisis on the island. It is the most direct military action by the US against Cuba since the Bay of Pigs Invasion in 1961 and received widespread internation",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/2026_United_States_Attack_on_Cuba_Location_Map.svg/330px-2026_United_States_Attack_on_Cuba_Location_Map.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     }
   ]
 }
