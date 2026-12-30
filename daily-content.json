@@ -1,14 +1,14 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-29T20:03:07.512Z",
+  "updatedAt": "2026-12-30T23:17:09.728Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "The Hand That Signed the Paper",
-      "url": "https://en.wikipedia.org/wiki/The_Hand_That_Signed_the_Paper",
-      "description": "The Hand That Signed the Paper is a 1994 novel and literary hoax. It was written by Helen Darville, and was published under the name Helen Demidenko. The novel tells the story of a Ukrainian family that collaborated with Nazi Germany during the Holocaust. While the novel initially received a positive reception and was the 1995 winner of Australia's top liter",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/4/40/The_Hand_that_Signed_the_Paper_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "Love, Inc. (TV series)",
+      "url": "https://en.wikipedia.org/wiki/Love%2C_Inc._(TV_series)",
+      "description": "Love, Inc. is an American television sitcom created by Andrew Secunda, which originally aired for one season on UPN from September 22, 2005, to May 11, 2006. With an ensemble cast led by Busy Philipps, Vince Vieluf, Reagan Gomez-Preston, Ion Overman and Holly Robinson Peete, the show revolves around five matchmakers working at a dating agency. The series was",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/9/95/LoveIncIntertitle.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "kind": "Most read",
@@ -19,24 +19,16 @@
     },
     {
       "kind": "Most read",
+      "title": "National Payments Corporation of India",
+      "url": "https://en.wikipedia.org/wiki/National_Payments_Corporation_of_India",
+      "description": "National Payments Corporation of India (NPCI) is an Indian public sector company that operates retail payments and settlement systems in India. The organization is an initiative of the Reserve Bank of India (RBI) and the Indian Banks' Association (IBA) under the provisions of the Payment and Settlement Systems Act, 2007, for creating a robust payment and set"
+    },
+    {
+      "kind": "Most read",
       "title": "King (2026 film)",
       "url": "https://en.wikipedia.org/wiki/King_(2026_film)",
       "description": "King is a 2026 Indian Hindi-language action thriller film co-written and directed by Siddharth Anand. Produced by Gauri Khan and Mamta Anand under Red Chillies Entertainment and Marflix Pictures, the film stars Shah Rukh Khan in the titular role alongside Suhana Khan, Abhishek Bachchan, Jaideep Ahlawat, Raghav Juyal, Jackie Shroff, Arshad Warsi, Abhay Verma ",
       "thumbnail": "https://upload.wikimedia.org/wikipedia/en/f/fd/King_%28Hindi_film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    {
-      "kind": "Most read",
-      "title": "Cuba",
-      "url": "https://en.wikipedia.org/wiki/Cuba",
-      "description": "Cuba, officially the Republic of Cuba, is an island country in the Caribbean. It comprises the eponymous main island as well as 4,195 islands, islets, and cays. Situated at the convergence of the Caribbean Sea, Gulf of Mexico, and Atlantic Ocean, Cuba is located east of the Yucatán Peninsula, south of both Florida and the Bahamas, west of Hispaniola, and nor",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Flag_of_Cuba.svg/330px-Flag_of_Cuba.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "kind": "Most read",
-      "title": "Harry Potter (TV series)",
-      "url": "https://en.wikipedia.org/wiki/Harry_Potter_(TV_series)",
-      "description": "Harry Potter is a fantasy television series developed by Francesca Gardiner for HBO, based on the book series by J. K. Rowling. It is the second screen adaptation of the books, following the film series distributed by Warner Bros. Pictures, and is part of the Wizarding World franchise. Produced by HBO Entertainment, Brontë Film & TV, Heyday Television, and W",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Harry_Potter_TV_series_logo.png/330px-Harry_Potter_TV_series_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
@@ -47,10 +39,17 @@
     },
     {
       "kind": "Most read",
-      "title": "2026 United States attack on Cuba",
-      "url": "https://en.wikipedia.org/wiki/2026_United_States_attack_on_Cuba",
-      "description": "On December 28, 2026, the United States launched airstrikes on Havana Harbor in Cuba. The attack followed an almost one year-long fuel blockade on Cuba that caused a widespread economic and humanitarian crisis on the island. It is the most direct military action by the US against Cuba since the Bay of Pigs Invasion in 1961 and received widespread internation",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/2026_United_States_Attack_on_Cuba_Location_Map.svg/330px-2026_United_States_Attack_on_Cuba_Location_Map.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "title": "Harry Potter (TV series)",
+      "url": "https://en.wikipedia.org/wiki/Harry_Potter_(TV_series)",
+      "description": "Harry Potter is a fantasy television series developed by Francesca Gardiner for HBO, based on the book series by J. K. Rowling. It is the second screen adaptation of the books, following the film series distributed by Warner Bros. Pictures, and is part of the Wizarding World franchise. Produced by HBO Entertainment, Brontë Film & TV, Heyday Television, and W",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Harry_Potter_TV_series_logo.png/330px-Harry_Potter_TV_series_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "kind": "Most read",
+      "title": "Cuba",
+      "url": "https://en.wikipedia.org/wiki/Cuba",
+      "description": "Cuba, officially known as the Republic of Cuba, is an island country in the Caribbean. It comprises the eponymous main island as well as 4,195 islands, islets, and cays. Situated at the convergence of the Caribbean Sea, Gulf of Mexico, and Atlantic Ocean, Cuba is located east of the Yucatán Peninsula, south of both Florida and the Bahamas, west of Hispaniola",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Flag_of_Cuba.svg/330px-Flag_of_Cuba.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     }
   ]
 }
