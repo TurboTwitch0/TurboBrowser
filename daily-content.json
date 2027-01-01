@@ -1,14 +1,14 @@
 {
   "source": "Wikipedia",
   "description": "Featured articles, most-read pages, current events and moments from history, refreshed daily from Wikipedia.",
-  "updatedAt": "2026-12-31T19:55:45.495Z",
+  "updatedAt": "2027-01-01T19:56:26.134Z",
   "items": [
     {
       "kind": "Featured article",
-      "title": "U.S. Route 31 in Michigan",
-      "url": "https://en.wikipedia.org/wiki/U.S._Route_31_in_Michigan",
-      "description": "US Highway 31 (US 31) is a part of the United States Numbered Highway System that runs from Alabama to the northern tip of the Lower Peninsula of the US state of Michigan. In Michigan, it is a state trunkline highway that runs along the western portion of the Lower Peninsula, from the Indiana–Michigan state line at Bertrand Township north to its terminus at ",
-      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/US_31.svg/960px-US_31.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "title": "York Park",
+      "url": "https://en.wikipedia.org/wiki/York_Park",
+      "description": "York Park is an oval-shaped stadium located in the Inveresk and York Park Precinct in Launceston, Tasmania, Australia. The stadium is primarily used as an Australian rules football ground and hosts regular matches in the Australian Football League (AFL). The stadium will become the shared home ground of the Tasmania Football Club, upon their accession to the",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/York_Park_2018.jpg/960px-York_Park_2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "kind": "Most read",
@@ -26,12 +26,6 @@
     },
     {
       "kind": "Most read",
-      "title": "National Payments Corporation of India",
-      "url": "https://en.wikipedia.org/wiki/National_Payments_Corporation_of_India",
-      "description": "National Payments Corporation of India (NPCI) is an Indian public sector company that operates retail payments and settlement systems in India. The organization is an initiative of the Reserve Bank of India (RBI) and the Indian Banks' Association (IBA) under the provisions of the Payment and Settlement Systems Act, 2007, for creating a robust payment and set"
-    },
-    {
-      "kind": "Most read",
       "title": "Werwulf",
       "url": "https://en.wikipedia.org/wiki/Werwulf",
       "description": "Werwulf is a 2026 period gothic horror film directed by Robert Eggers from a screenplay he co-wrote with Sjón. It stars Aaron Taylor-Johnson, Willem Dafoe, and Lily-Rose Depp. Set in early fourteenth-century England, the film follows a village haunted by a beast that threatens the safety of a man and his family.",
@@ -39,10 +33,16 @@
     },
     {
       "kind": "Most read",
-      "title": "Diógenes (footballer, born 2001)",
-      "url": "https://en.wikipedia.org/wiki/Di%C3%B3genes_(footballer%2C_born_2001)",
-      "description": "Diógenes Vinicius da Silva, better known mononymously as Diógenes, was a Brazilian footballer who played as a goalkeeper.",
-      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/1/14/Diogenes_Santos_2023_-_4.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+      "title": "Lists of deaths by year",
+      "url": "https://en.wikipedia.org/wiki/Lists_of_deaths_by_year",
+      "description": "This is a list of lists of deaths of notable people, organized by year. New deaths articles are added to their respective month and then linked below."
+    },
+    {
+      "kind": "Most read",
+      "title": "Irandu Vaanam",
+      "url": "https://en.wikipedia.org/wiki/Irandu_Vaanam",
+      "description": "Irandu Vaanam is a 2026 Indian Tamil-language romantic fantasy drama film written and directed by Ram Kumar. Produced by Sathya Jyothi Films, the film stars Vishnu Vishal and Mamitha Baiju as a teacher and a radio jockey who form an unlikely bond through a community radio station, helping each other navigate life's challenges.",
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/en/d/d1/Irandu_Vaanam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "kind": "Most read",
